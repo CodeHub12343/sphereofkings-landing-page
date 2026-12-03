@@ -429,7 +429,9 @@ export default function SponsorshipPanel({ availability, tiers }: Props) {
       <Grid $single={tiers.length === 1}>
         {tiers.map((t) => {
           const avail = availability[t.id];
-          const soldOut = avail.remaining <= 0;
+          // Open-enrollment (membership) tiers never sell out and never
+          // show a scarcity slot count.
+          const soldOut = t.openEnrollment ? false : avail.remaining <= 0;
           const open = activeDetails === t.id;
           // Render a single-tier offer with the premium (gold) styling —
           // it's the only thing on the page, so make it look premium.
@@ -437,7 +439,9 @@ export default function SponsorshipPanel({ availability, tiers }: Props) {
           return (
             <Card key={t.id} $gold={isGold}>
               <Eyebrow $gold={isGold}>
-                {tiers.length === 1
+                {t.openEnrollment
+                  ? "Official Annual Sponsorship"
+                  : tiers.length === 1
                   ? "Premier Sponsorship"
                   : isGold
                   ? "Premium Partnership"
@@ -451,7 +455,9 @@ export default function SponsorshipPanel({ availability, tiers }: Props) {
               </Price>
               <Avail $soldOut={soldOut} aria-live="polite">
                 <Dot $soldOut={soldOut} />
-                {soldOut
+                {t.openEnrollment
+                  ? "Now enrolling · Founding Sponsors"
+                  : soldOut
                   ? `All ${avail.total} slots claimed — join the waitlist`
                   : `${avail.remaining} of ${avail.total} slots available`}
               </Avail>

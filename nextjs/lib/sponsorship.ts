@@ -1,12 +1,20 @@
 // Sponsorship program configuration — single source of truth for the
 // public /sponsorship page, server actions, Stripe webhook, and admin.
 //
-// James (owner) decided on 2026-11-11 to collapse to a single
-// $5,000 Premier Sponsorship offer with 10 available slots. The old
-// Silver / Gold split is retired; the legacy ids remain in the type
-// union only so any DB rows, Stripe metadata, or admin tooling that
-// already recorded tier="silver" / tier="gold" from the previous
-// configuration continue to parse without a migration.
+// James (owner) set a single, accessible Official Annual Sponsorship
+// (open enrollment) in place of the earlier $5,000 Premier offer — a
+// smaller entry point so more businesses can take part and revenue
+// starts coming in ahead of the Dec 15, 2026 Kickstarter launch. Price
+// set to $1,500 / year on 2026-12-03 (was $500). Bigger / equity-style
+// commitments are handled separately through the Investment Partners
+// track.
+//
+// The legacy "silver" / "gold" ids remain in the type union so any DB
+// rows, Stripe metadata, or admin tooling that already recorded those
+// tiers continues to parse without a migration. Each sponsorship row
+// stores its own priceMinor at creation time, so sponsorships reserved
+// under the old $5,000 price keep that amount — only new reservations
+// use the $1,500 price below.
 
 export type SponsorshipTierId = "silver" | "gold";
 
@@ -20,91 +28,105 @@ export type SponsorshipTier = {
   summary: string;
   highlights: string[];
   benefits: Array<{ heading: string; items: string[] }>;
+  // When true the tier is an open, membership-style program: the public
+  // panel shows "Now enrolling" instead of a scarcity slot count and
+  // never flips to the sold-out / waitlist state. totalSlots is then just
+  // a soft safety cap for the availability query, not a marketing claim.
+  openEnrollment?: boolean;
 };
 
 export const KICKSTARTER_LAUNCH_DATE = "December 15, 2026";
 
-// The one live tier. The internal id stays "silver" to keep legacy
-// rows (if any ever get inserted before the DB is cleared) compatible.
-// Everything the shopper sees is the new Premier branding, price and
-// benefits.
-const PREMIER: SponsorshipTier = {
+// The one live tier. The internal id stays "silver" to keep legacy rows
+// compatible. Everything the shopper sees is the $1,500 Official Annual
+// Sponsorship branding, price and benefits.
+const ANNUAL: SponsorshipTier = {
   id: "silver",
-  name: "Premier Sphere of Kings Sponsorship",
-  priceDisplay: "$5,000",
-  priceMinor: 500_000,
-  totalSlots: 10,
-  tagline: "90–120-day multi-channel promotional partnership",
+  name: "Official Annual Sponsorship",
+  priceDisplay: "$1,500",
+  priceMinor: 150_000,
+  // Open membership program — large soft cap, not a scarcity claim.
+  totalSlots: 10_000,
+  openEnrollment: true,
+  tagline: "$1,500 / year · 12-month promotional partnership",
   summary:
-    "One flat $5,000 sponsorship with a 1,000,000 combined promotional view commitment across Kickstarter advertising with Jellop, targeted retail outreach through PostcardMania, and our own social media channels.",
+    "Become an official Sphere of Kings Game Boards sponsor for one flat $1,500 a year — about $4.11 a day. A 12-month promotional partnership: your logo and business on our website and sponsor directory, year-round social media and video promotion, and recognition through our December 15, 2026 Kickstarter campaign.",
   highlights: [
-    "1,000,000 combined promotional view commitment",
-    "90–120 days of marketing exposure",
-    "Jellop Kickstarter advertising on Meta, Google, YouTube, Reddit and email",
-    "PostcardMania direct-mail outreach to toy, hobby and board-game retailers",
-    "Up to 3 Sphere of Kings social posts per day across Facebook, Instagram, TikTok and YouTube",
-    "Official Sphere of Kings sponsor recognition on the website and campaign content",
-    "Campaign performance reporting with the agreed measurement metric",
+    "Official sponsor recognition for a full 12 months",
+    "Your logo, business description and clickable link on our website",
+    "Listing in the official Sphere of Kings sponsor directory",
+    "Promotional videos featuring your business across our social channels",
+    "Sponsor shoutouts on Facebook, Instagram, TikTok, YouTube and LinkedIn",
+    "Recognition through our December 15, 2026 Kickstarter campaign",
+    "Founding Sponsor recognition when you join before the Kickstarter launch",
   ],
   benefits: [
     {
-      heading: "Jellop — Professional Kickstarter Advertising",
+      heading: "What You Receive for $1,500 / Year",
       items: [
-        "Facebook advertising targeted at gaming enthusiasts, crowdfunding audiences and potential backers.",
-        "Instagram advertising aimed at tabletop gamers, families and entertainment audiences.",
-        "Google Search advertising reaching people actively searching for games, puzzles and crowdfunding projects.",
-        "Google Display advertising across eligible websites and placements.",
-        "YouTube video advertising showcasing Sphere of Kings to relevant viewers.",
-        "Reddit advertising inside relevant gaming, tabletop and crowdfunding communities.",
-        "Permission-based email marketing to relevant audiences.",
-        "Retargeting campaigns that re-engage interested viewers across eligible platforms.",
-        "Audience optimization using live performance data to improve efficiency.",
-        "Kickstarter conversion marketing directing warm traffic to our campaign.",
+        "Official Sponsor recognition as a supporter of Sphere of Kings Game Boards.",
+        "Your business logo displayed on our official website and designated promotional materials.",
+        "A dedicated business description introducing your products and services to our audience.",
+        "A direct, clickable link to your website or online store.",
+        "Promotional video content featuring your business across our active social media platforms.",
+        "Sponsor shoutouts across Facebook, Instagram, TikTok, YouTube, LinkedIn and other active channels.",
+        "Inclusion in our online sponsor directory, where visitors can discover and support participating businesses.",
+        "Opportunities to showcase your products, services, special offers and discounts.",
+        "A digital sponsorship certificate and an official sponsor badge for your own website and social media.",
+        "Year-round brand exposure across the full 12-month sponsorship term.",
       ],
     },
     {
-      heading: "PostcardMania — Targeted Retail Outreach",
+      heading: "Proposed Annual Deliverables (Minimum Commitments)",
       items: [
-        "Direct-mail campaigns to toy stores and independent toy retailers.",
-        "Outreach to board-game stores, hobby shops and tabletop gaming stores.",
-        "Mailing to specialty game stores, puzzle stores and educational-toy retailers.",
-        "Postcards sent to family entertainment retailers, comic/collectible stores and gift shops.",
-        "Independent retailers, regional retail chains, game distributors and wholesale buyers.",
-        "Customized business mailing lists built with PostcardMania targeting store owners, purchasing departments and retail decision-makers.",
-        "Postcards promote Sphere of Kings, the Kickstarter campaign and participating sponsors where included in the approved creative.",
+        "Website logo placement — 365 days.",
+        "Business description and website link — 365 days.",
+        "Promotional videos — 4 per year.",
+        "Social media shoutouts — 12 per year.",
+        "Product or service spotlights — 4 per year.",
+        "Kickstarter recognition — 1 (Dec 15, 2026 campaign).",
+        "Digital sponsorship certificate — 1.",
+        "Official sponsor badge — 1.",
+        "Promotional performance reports — 4 per year.",
+        "Some promotions may feature multiple sponsors together to keep the program manageable as it grows.",
       ],
     },
     {
-      heading: "Sphere of Kings Social Media Marketing",
+      heading: "Recognition Through Our Kickstarter Campaign",
       items: [
-        "Facebook posts, videos and reels.",
-        "Instagram posts, stories and reels.",
-        "TikTok promotional videos.",
-        "YouTube videos and Shorts.",
-        "Kickstarter campaign updates.",
-        "Influencer and creator collaborations.",
-        "Promotional partnerships and sponsor recognition.",
-        "Planned publishing cadence of up to three posts per day across selected platforms.",
+        "Recognition during our December 15, 2026 Kickstarter campaign through permitted campaign content and promotional materials.",
+        "Opportunities to be recognized as we introduce additional Sphere of Kings Game Boards.",
+        "Founding Sponsor recognition for sponsors who join before the Kickstarter launch — special recognition as founding supporters.",
+        "Kickstarter recognition is subject to Kickstarter's platform policies.",
       ],
     },
     {
-      heading: "What Our $5,000 Sponsors Receive",
+      heading: "Who Can Become a Sponsor",
       items: [
-        "Commitment to deliver at least 1,000,000 combined promotional content views. If the target is not reached during the initial campaign period, we intend to continue the agreed promotional activities until it is.",
-        "90–120 days of marketing exposure through our planned campaign activities.",
-        "Recognition as an official Sphere of Kings sponsor — website, promotional content and campaign placements as agreed.",
-        "Exposure opportunities tied to our digital, social, Kickstarter and direct-mail strategy.",
-        "Opportunities to introduce your business to gamers, families, crowdfunding supporters and prospective retail partners.",
-        "Updates on measurable promotional performance, including reported content views and applicable advertising metrics.",
+        "Small and large businesses, local and national companies.",
+        "Independent entrepreneurs, online retailers and manufacturers.",
+        "Restaurants and service providers.",
+        "Content creators and influencers.",
+        "Nonprofit organizations and individuals who believe in innovation.",
       ],
     },
     {
-      heading: "Campaign Terms & Verification",
+      heading: "What Your Sponsorship Supports",
       items: [
-        "Advertising impressions, video views and unique viewers are different metrics; only the agreed metric will count toward the 1,000,000-view commitment.",
-        "Retail outreach does not guarantee retail placement or distribution.",
-        "Specific sponsor placements, advertising budgets, campaign schedules, measurement methods and view-guarantee remedies are set out in the final written sponsorship agreement delivered after payment.",
-        "Jellop advertises primarily through Meta, Google, Reddit, YouTube and email; PostcardMania builds the customized retail mailing lists for toy, hobby and board-game outreach.",
+        "Innovative game board development, 3D printing and manufacturing.",
+        "Research, prototyping and new product development.",
+        "Kickstarter marketing and advertising.",
+        "Business growth, expansion and future employment opportunities.",
+        "Our broader mission of building a network of businesses that support one another's success.",
+      ],
+    },
+    {
+      heading: "Sponsorship Terms",
+      items: [
+        "Annual sponsorship: $1,500 USD · duration 12 months · approximately $4.11 per day.",
+        "Sponsorship is a promotional partnership, not an equity investment.",
+        "Advertising reach, sales and campaign results are not guaranteed.",
+        "Proposed deliverable quantities above are minimum commitments for the program; specific scheduling and content approvals are confirmed after payment.",
       ],
     },
   ],
@@ -118,15 +140,15 @@ const RETIRED_GOLD: SponsorshipTier = {
   priceDisplay: "$10,000",
   priceMinor: 1_000_000,
   totalSlots: 0,
-  tagline: "Retired — see the $5,000 Premier Sponsorship",
+  tagline: "Retired — see the $1,500 Official Annual Sponsorship",
   summary:
-    "The old $10,000 Gold Premier tier has been retired. The current sponsorship offer is a single $5,000 Premier Sponsorship with 10 slots.",
+    "This tier has been retired. The current public offer is the $1,500 Official Annual Sponsorship.",
   highlights: [],
   benefits: [],
 };
 
 export const SPONSORSHIP_TIERS: Record<SponsorshipTierId, SponsorshipTier> = {
-  silver: PREMIER,
+  silver: ANNUAL,
   gold: RETIRED_GOLD,
 };
 
@@ -172,10 +194,10 @@ export function tier(id: SponsorshipTierId): SponsorshipTier {
   return SPONSORSHIP_TIERS[id];
 }
 
-// Public-facing list — only the live Premier tier. Legacy Gold is
+// Public-facing list — only the live Annual tier. Legacy Gold is
 // deliberately excluded.
 export function allTiers(): SponsorshipTier[] {
-  return [PREMIER];
+  return [ANNUAL];
 }
 
 export function isTierId(x: unknown): x is SponsorshipTierId {

@@ -236,30 +236,32 @@ export default function SponsorshipBandClient({
     <Section id="sponsorship">
       <Wrap>
         <Head>
-          <SectionEyebrow>Official Kickstarter Sponsorship</SectionEyebrow>
+          <SectionEyebrow>Official Annual Sponsorship</SectionEyebrow>
           <Heading>Partner with the launch.</Heading>
           <Lede>
-            Our Kickstarter launches <strong>{launchDate}</strong>. One flat{" "}
-            <strong>$5,000 Premier Sponsorship</strong> — a 90–120-day
-            multi-channel partnership with a{" "}
-            <strong>1,000,000 promotional-view commitment</strong> across Jellop
-            Kickstarter advertising, PostcardMania retail outreach, and our own
-            social media. Only <strong>{tiers[0].totalSlots} slots</strong>{" "}
-            available.
+            Our Kickstarter launches <strong>{launchDate}</strong>. Become an
+            official Sphere of Kings Game Boards sponsor for one flat{" "}
+            <strong>$1,500 a year</strong> — about <strong>$4.11 a day</strong>.
+            A 12-month promotional partnership: your logo and business on our
+            website and sponsor directory, year-round social media and video
+            promotion, and recognition through the campaign. Join before launch
+            for <strong>Founding Sponsor</strong> recognition.
           </Lede>
         </Head>
 
         <Grid $single={tiers.length === 1}>
           {tiers.map((t) => {
             const a = availability[t.id];
-            const soldOut = a.remaining <= 0;
+            const soldOut = t.openEnrollment ? false : a.remaining <= 0;
             // Single-tier offer renders in premium gold styling.
             const isGold = t.id === "gold" || tiers.length === 1;
             return (
               <Card key={t.id} $gold={isGold}>
-                {tiers.length === 1 && <Ribbon>1,000,000 Views</Ribbon>}
+                {tiers.length === 1 && <Ribbon>$4.11 / Day</Ribbon>}
                 <Eyebrow $gold={isGold}>
-                  {tiers.length === 1
+                  {t.openEnrollment
+                    ? "Official Annual Sponsorship"
+                    : tiers.length === 1
                     ? "Premier Sponsorship"
                     : isGold
                     ? "Premium Partnership"
@@ -268,11 +270,13 @@ export default function SponsorshipBandClient({
                 <Name>{t.name}</Name>
                 <Price>
                   <Amount>{t.priceDisplay}</Amount>
-                  <PriceTag>· 90–120 days</PriceTag>
+                  <PriceTag>· {t.openEnrollment ? "per year" : "90–120 days"}</PriceTag>
                 </Price>
                 <Avail $soldOut={soldOut}>
                   <Dot $soldOut={soldOut} />
-                  {soldOut
+                  {t.openEnrollment
+                    ? "Now enrolling · Founding Sponsors"
+                    : soldOut
                     ? `All ${a.total} slots claimed`
                     : `${a.remaining} of ${a.total} slots available`}
                 </Avail>
@@ -281,13 +285,10 @@ export default function SponsorshipBandClient({
                     <Hi key={h}>{h}</Hi>
                   ))}
                 </Highlights>
-                <PrimaryCTA
-                  href={soldOut ? "/sponsorship" : "/sponsorship"}
-                  $gold={isGold}
-                >
+                <PrimaryCTA href="/sponsorship" $gold={isGold}>
                   {soldOut
                     ? "Join the waitlist"
-                    : `Sponsor at ${t.priceDisplay}`}
+                    : `Sponsor at ${t.priceDisplay}/yr`}
                 </PrimaryCTA>
               </Card>
             );

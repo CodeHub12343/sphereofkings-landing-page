@@ -10,9 +10,9 @@ import { getSponsorshipAvailability } from "./actions";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Official Kickstarter Sponsorship · Sphere of Kings",
+  title: "Official Annual Sponsorship · Sphere of Kings",
   description:
-    "Become an official Sphere of Kings sponsor. One flat $5,000 Premier Sponsorship with 10 available slots — a 90–120-day promotional partnership with a 1,000,000 view commitment across Jellop Kickstarter advertising, PostcardMania retail outreach and our own social media.",
+    "Become an official Sphere of Kings Game Boards sponsor for $1,500 a year — about $4.11 a day. A 12-month promotional partnership: logo and business listing on our website and sponsor directory, year-round social media and video promotion, and recognition through our December 15, 2026 Kickstarter campaign.",
 };
 
 export default async function SponsorshipPage() {
@@ -48,7 +48,7 @@ export default async function SponsorshipPage() {
                   margin: "0 0 12px",
                 }}
               >
-                Official Kickstarter Sponsorship
+                Official Annual Sponsorship
               </p>
               <h1
                 style={{
@@ -75,22 +75,21 @@ export default async function SponsorshipPage() {
                   margin: 0,
                 }}
               >
-                One flat <strong style={{ color: "#f5f0e8" }}>$5,000</strong>{" "}
-                Premier Sponsorship with{" "}
-                <strong style={{ color: "#f5f0e8" }}>
-                  {tiers[0].totalSlots} slots
-                </strong>{" "}
-                available. A 90–120-day multi-channel partnership built around
-                our Kickstarter launch on{" "}
+                One flat <strong style={{ color: "#f5f0e8" }}>$1,500 a year</strong>{" "}
+                — about{" "}
+                <strong style={{ color: "#f5f0e8" }}>$4.11 a day</strong>. A
+                12-month promotional partnership: your logo, business
+                description and link on our website and sponsor directory,
+                year-round social media and video promotion, and recognition
+                through our Kickstarter launch on{" "}
                 <strong style={{ color: "#f5f0e8" }}>
                   {KICKSTARTER_LAUNCH_DATE}
                 </strong>
-                , with a{" "}
+                . Join before launch for{" "}
                 <strong style={{ color: "#f5f0e8" }}>
-                  1,000,000 promotional-view commitment
+                  Founding Sponsor
                 </strong>{" "}
-                across Jellop Kickstarter advertising, PostcardMania retail
-                outreach, and our own social channels.
+                recognition.
               </p>
             </div>
           </Wrap>
@@ -155,7 +154,7 @@ export default async function SponsorshipPage() {
                   maxWidth: 640,
                 }}
               >
-                Beyond the $5,000 Premier Sponsorship above, Sphere of Kings
+                Beyond the $1,500 Annual Sponsorship above, Sphere of Kings
                 runs a private track for strategic investors and sponsorship
                 partners — equity, revenue-share and naming-rights structures
                 with dividend eligibility and bigger-ROI terms, negotiated
