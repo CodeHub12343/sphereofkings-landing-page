@@ -127,7 +127,7 @@ export default function DeliveryNotice({
         <Eye $variant="kickstarter">Kickstarter pledges</Eye>
         <Title>Deliveries expected June 2027</Title>
         <Line>
-          Backers of the Kickstarter campaign (launching December 15, 2026) ship
+          Backers of the Kickstarter campaign (launching January 19, 2027) ship
           on a separate schedule.
         </Line>
         <Fine>

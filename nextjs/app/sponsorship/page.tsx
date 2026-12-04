@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Official Annual Sponsorship · Sphere of Kings",
   description:
-    "Become an official Sphere of Kings Game Boards sponsor for $1,500 a year — about $4.11 a day. A 12-month promotional partnership: logo and business listing on our website and sponsor directory, year-round social media and video promotion, and recognition through our December 15, 2026 Kickstarter campaign.",
+    "Become an official Sphere of Kings Game Boards sponsor for $1,500 a year — about $4.11 a day. A 12-month promotional partnership: logo and business listing on our website and sponsor directory, year-round social media and video promotion, and recognition through our January 19, 2027 Kickstarter campaign.",
 };
 
 export default async function SponsorshipPage() {

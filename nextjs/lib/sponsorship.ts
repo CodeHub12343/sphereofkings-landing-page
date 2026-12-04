@@ -4,7 +4,7 @@
 // James (owner) set a single, accessible Official Annual Sponsorship
 // (open enrollment) in place of the earlier $5,000 Premier offer — a
 // smaller entry point so more businesses can take part and revenue
-// starts coming in ahead of the Dec 15, 2026 Kickstarter launch. Price
+// starts coming in ahead of the Jan 19, 2027 Kickstarter launch. Price
 // set to $1,500 / year on 2026-12-03 (was $500). Bigger / equity-style
 // commitments are handled separately through the Investment Partners
 // track.
@@ -35,7 +35,7 @@ export type SponsorshipTier = {
   openEnrollment?: boolean;
 };
 
-export const KICKSTARTER_LAUNCH_DATE = "December 15, 2026";
+export const KICKSTARTER_LAUNCH_DATE = "January 19, 2027";
 
 // The one live tier. The internal id stays "silver" to keep legacy rows
 // compatible. Everything the shopper sees is the $1,500 Official Annual
@@ -50,14 +50,14 @@ const ANNUAL: SponsorshipTier = {
   openEnrollment: true,
   tagline: "$1,500 / year · 12-month promotional partnership",
   summary:
-    "Become an official Sphere of Kings Game Boards sponsor for one flat $1,500 a year — about $4.11 a day. A 12-month promotional partnership: your logo and business on our website and sponsor directory, year-round social media and video promotion, and recognition through our December 15, 2026 Kickstarter campaign.",
+    "Become an official Sphere of Kings Game Boards sponsor for one flat $1,500 a year — about $4.11 a day. A 12-month promotional partnership: your logo and business on our website and sponsor directory, year-round social media and video promotion, and recognition through our January 19, 2027 Kickstarter campaign.",
   highlights: [
     "Official sponsor recognition for a full 12 months",
     "Your logo, business description and clickable link on our website",
     "Listing in the official Sphere of Kings sponsor directory",
     "Promotional videos featuring your business across our social channels",
     "Sponsor shoutouts on Facebook, Instagram, TikTok, YouTube and LinkedIn",
-    "Recognition through our December 15, 2026 Kickstarter campaign",
+    "Recognition through our January 19, 2027 Kickstarter campaign",
     "Founding Sponsor recognition when you join before the Kickstarter launch",
   ],
   benefits: [
@@ -84,7 +84,7 @@ const ANNUAL: SponsorshipTier = {
         "Promotional videos — 4 per year.",
         "Social media shoutouts — 12 per year.",
         "Product or service spotlights — 4 per year.",
-        "Kickstarter recognition — 1 (Dec 15, 2026 campaign).",
+        "Kickstarter recognition — 1 (Jan 19, 2027 campaign).",
         "Digital sponsorship certificate — 1.",
         "Official sponsor badge — 1.",
         "Promotional performance reports — 4 per year.",
@@ -94,7 +94,7 @@ const ANNUAL: SponsorshipTier = {
     {
       heading: "Recognition Through Our Kickstarter Campaign",
       items: [
-        "Recognition during our December 15, 2026 Kickstarter campaign through permitted campaign content and promotional materials.",
+        "Recognition during our January 19, 2027 Kickstarter campaign through permitted campaign content and promotional materials.",
         "Opportunities to be recognized as we introduce additional Sphere of Kings Game Boards.",
         "Founding Sponsor recognition for sponsors who join before the Kickstarter launch — special recognition as founding supporters.",
         "Kickstarter recognition is subject to Kickstarter's platform policies.",

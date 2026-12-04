@@ -165,7 +165,7 @@ export default function Tiers() {
           first to hear about important campaign updates. The pledge tiers
           below are a preview — they go live when the campaign opens.
         </Intro>
-        <LaunchDate>Launching December 15, 2026</LaunchDate>
+        <LaunchDate>Launching January 19, 2027</LaunchDate>
         <Grid>
           {TIERS.map((t) => (
             <Card key={t.title}>

@@ -60,7 +60,7 @@ export default function LaunchAnnouncement({
       <p style={Lead}>
         If you prefer the Kickstarter route, the campaign launches on{" "}
         <strong style={{ color: palette.goldSoft }}>
-          December 15, 2026
+          January 19, 2027
         </strong>
         . Kickstarter deliveries are expected around June 2027 —
         an expectation, not a guarantee.

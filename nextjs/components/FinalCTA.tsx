@@ -38,7 +38,7 @@ export default function FinalCTA() {
         <Heading>Join the Kingdom Before Day One</Heading>
         <Sub>
           Early subscribers are the first to know when the campaign goes live on Kickstarter
-          on December 15, 2026.
+          on January 19, 2027.
         </Sub>
         <FormWrap>
           <SignupForm source="final" finePrint="No spam. Unsubscribe anytime." />

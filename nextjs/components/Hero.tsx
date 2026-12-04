@@ -375,7 +375,7 @@ export default function Hero() {
                   </svg>
                 </KsIcon>
                 Back on Kickstarter
-                <KsHint>Launches Dec 15, 2026</KsHint>
+                <KsHint>Launches Jan 19, 2027</KsHint>
               </KsBtn>
             </KickstarterStrip>
             <Benefits>
