@@ -35,3 +35,29 @@ nextjs/scripts/docs/~$*
 .env
 .env.*
 !.env.example
+
+# ---------------------------------------------------------------------
+# Kept out of the repository deliberately
+#
+# Internal notes, marked private by their own folder name. They hold a
+# reward-inventory workbook and review sheets that are working material,
+# not source. Keep them on the dev box or in Drive.
+SOK_INTERNAL_NOTES_PRIVATE/
+
+# Reward-asset bundles. The largest is 95 MB, which bloats every clone
+# for good and is close to GitHub's hard 100 MB per-file limit. The
+# unpacked folders are tracked where they are needed; the archives are
+# distribution copies and belong in Drive, not in git history.
+*.zip
+
+# Scratch copies made while drafting email and PDF deliverables. The
+# sources they were cut from are the tracked ones.
+/pf_backup.html
+/kit-email-*.html
+
+# WhatsApp exports of the client's own conversation. Working source for
+# the requirements audit, but a private conversation containing personal
+# details — it does not belong in a repository that gets pushed and
+# shared. The decisions drawn from it live in
+# SPHERE_OF_KINGS_CLIENT_REQUIREMENTS.md instead.
+chat*.md
