@@ -3,7 +3,7 @@ import { randomUUID } from "crypto";
 import { currentPlayer } from "@/lib/auth/player-session";
 import { getPostBySlug, insertComment, listCommentsForPost, BlogComment, ensureBlogIndexes } from "@/lib/db/collections/blog";
 import { moderateText } from "@/lib/moderation";
-import { canMessage, minorGateMessage } from "@/lib/safety-gates";
+import { guardPlayer } from "@/lib/trust/guard";
 
 export const runtime = "nodejs";
 
@@ -23,9 +23,8 @@ export async function POST(
   if (!me) return NextResponse.json({ error: "sign in to comment" }, { status: 401 });
   // Comments share the same gate as messaging — the moderation and
   // safety posture is identical to Phase 6's messaging surface.
-  if (!canMessage(me)) {
-    return NextResponse.json({ error: minorGateMessage("comment") }, { status: 403 });
-  }
+  const g = await guardPlayer(me, "chat");
+  if (!g.ok) return g.response;
 
   const post = await getPostBySlug(slug);
   if (!post || post.status !== "published") {

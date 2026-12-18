@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sphere of Kings — Due Diligence Questionnaire (Shark Ready format)</title>
+<link rel="stylesheet" href="../../../nextjs/app/fonts.css" />
+<style>
+  :root {
+    --navy: #14243A;
+    --navy-deep: #0b1a30;
+    --charcoal: #202833;
+    --gold: #B89554;
+    --gold-soft: #d0b17a;
+    --paper: #F7F6F2;
+    --grey: #E7E9ED;
+    --ink: #202833;
+    --ink-soft: #596575;
+    --ok: #2F7A5A;
+    --warn: #B87A1F;
+    --purple: #5a3b94;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 10pt; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01','cv11','tnum' 1;
+  }
+  h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; font-weight: 600; letter-spacing: 0.01em; color: var(--navy); }
+
+  @page { size: A4; margin: 0; }
+  @media screen {
+    body { background: #d1d5db; padding: 20px 0; }
+    .page { box-shadow: 0 2px 20px rgba(0,0,0,0.15); }
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 16mm 18mm 14mm;
+    margin: 0 auto;
+    background: var(--paper);
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #fff;
+    padding: 30mm 22mm 22mm;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cover .eyebrow {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-soft);
+    letter-spacing: 0.35em;
+    font-size: 10pt;
+    text-transform: uppercase;
+  }
+  .cover .gold-rule { height: 2px; width: 60mm; background: var(--gold); margin: 6mm 0; }
+  .cover h1 {
+    font-size: 40pt;
+    color: #fff;
+    line-height: 1.02;
+    letter-spacing: 0.015em;
+    margin: 10mm 0 6mm;
+  }
+  .cover .subtitle {
+    color: rgba(255,255,255,0.78);
+    font-size: 13pt;
+    max-width: 150mm;
+    line-height: 1.4;
+  }
+  .cover .pill-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4mm;
+    margin-top: 14mm;
+  }
+  .cover .pill {
+    border: 1px solid rgba(184,149,84,0.4);
+    background: rgba(255,255,255,0.04);
+    border-radius: 2mm;
+    padding: 4mm 6mm;
+  }
+  .cover .pill .label {
+    font-size: 7.5pt;
+    color: var(--gold-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+  }
+  .cover .pill .value {
+    font-family: 'Cinzel', serif;
+    font-size: 14pt;
+    color: #fff;
+    margin-top: 1.5mm;
+  }
+  .cover .meta {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 8.5pt; color: rgba(255,255,255,0.6);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding-top: 10mm;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .cover .meta b { color: #fff; font-family: 'Cinzel', serif; letter-spacing: 0.15em; font-weight: 600; }
+
+  /* Interior */
+  .running-header {
+    position: absolute; top: 10mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 7.5pt; color: var(--ink-soft);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding-bottom: 4pt; border-bottom: 1px solid var(--grey);
+  }
+  .running-header .brand { font-family: 'Cinzel', serif; color: var(--navy); font-weight: 600; letter-spacing: 0.15em; }
+  .running-footer {
+    position: absolute; bottom: 10mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between;
+    font-size: 7.5pt; color: var(--ink-soft);
+    padding-top: 4pt; border-top: 1px solid var(--grey);
+  }
+
+  .body { padding-top: 10mm; padding-bottom: 8mm; }
+
+  /* Instructions box — Shark Ready style */
+  .instructions {
+    background: #fff;
+    border: 1px solid var(--grey);
+    border-left: 3px solid var(--gold);
+    border-radius: 2mm;
+    padding: 5mm 6mm;
+    margin: 6mm 0;
+  }
+  .instructions .label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 7.5pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2mm;
+  }
+  .instructions p { font-size: 9pt; margin-bottom: 2mm; }
+  .instructions p:last-child { margin-bottom: 0; }
+
+  /* Section header — numbered badge + title (matches Buybox style) */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+    margin: 10mm 0 5mm;
+    padding-bottom: 3mm;
+    border-bottom: 1px solid var(--grey);
+  }
+  .section-header .num {
+    width: 12mm; height: 12mm;
+    background: var(--navy); color: var(--gold-soft);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 13pt; font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .section-header h2 {
+    font-size: 18pt;
+    color: var(--navy);
+    margin: 0;
+    line-height: 1.1;
+  }
+  .section-header .eyebrow {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 1mm;
+  }
+
+  /* Question block */
+  .qblock {
+    background: #fff;
+    border: 1px solid var(--grey);
+    border-radius: 2mm;
+    padding: 4mm 5mm;
+    margin-bottom: 3mm;
+  }
+  .qblock .qnum {
+    display: inline-block;
+    width: 6mm; height: 6mm;
+    background: var(--navy); color: var(--gold-soft);
+    border-radius: 50%;
+    text-align: center; line-height: 6mm;
+    font-family: 'Cinzel', serif; font-size: 8.5pt; font-weight: 700;
+    margin-right: 3mm;
+    vertical-align: top;
+  }
+  .qblock .qtext {
+    font-family: 'Cinzel', serif;
+    font-size: 10.5pt;
+    color: var(--navy);
+    display: inline;
+    font-weight: 600;
+  }
+  .qblock .answer {
+    margin-top: 2.5mm;
+    padding-left: 9mm;
+    font-size: 9pt;
+    line-height: 1.5;
+  }
+  .qblock .answer b { color: var(--navy); font-weight: 600; }
+  .qblock .status {
+    display: inline-block;
+    padding: 1.5pt 6pt;
+    border-radius: 8pt;
+    font-size: 6.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-left: 4pt;
+    vertical-align: 1pt;
+  }
+  .status.confirmed { background: #d8ecde; color: var(--ok); }
+  .status.management { background: #e3e8f0; color: var(--charcoal); }
+  .status.progress { background: #fde8c3; color: var(--warn); }
+  .status.proposed { background: #e5dcf2; color: var(--purple); }
+  .status.pending { background: #f3d6d6; color: #8a3a3a; }
+  .status.na { background: var(--grey); color: var(--charcoal); }
+
+  /* Status legend on cover-back */
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+    margin: 6mm 0;
+  }
+  .legend .row {
+    background: #fff;
+    border: 1px solid var(--grey);
+    border-radius: 2mm;
+    padding: 3mm 4mm;
+    display: flex; align-items: center; gap: 3mm;
+  }
+  .legend .row .sw {
+    width: 20mm; text-align: center; padding: 1.5pt 0;
+    border-radius: 8pt;
+    font-size: 6.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  .legend .row .text { font-size: 8.5pt; color: var(--ink-soft); flex: 1; }
+
+  /* DD folder placeholder callout */
+  .dd-folder {
+    background: linear-gradient(135deg, #fde8c3 0%, #faf1dc 100%);
+    border: 1px solid var(--gold);
+    border-radius: 2mm;
+    padding: 5mm 6mm;
+    margin: 6mm 0;
+  }
+  .dd-folder .label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 7.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 2mm;
+  }
+  .dd-folder code {
+    background: rgba(0,0,0,0.05);
+    padding: 1.5pt 5pt;
+    border-radius: 3pt;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 9pt;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* Approval block */
+  .approval {
+    margin-top: 10mm;
+    padding: 6mm 7mm;
+    background: #fff;
+    border: 1px solid var(--grey);
+    border-radius: 2mm;
+  }
+  .approval h3 {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 4mm;
+    border-bottom: 1px solid var(--grey);
+    padding-bottom: 2mm;
+  }
+  .approval .row {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr;
+    gap: 6mm;
+    padding: 3mm 0;
+    border-bottom: 1px dotted var(--grey);
+    align-items: end;
+  }
+  .approval .row:last-child { border-bottom: 0; }
+  .approval .row .label {
+    font-size: 8pt;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .approval .row .line {
+    border-bottom: 1px solid var(--navy);
+    padding-bottom: 1mm;
+    height: 7mm;
+  }
+</style>
+</head>
+<body>
+
+<!-- =============================== COVER =============================== -->
+<section class="page cover">
+  <div>
+    <div class="eyebrow">Creative Design Networks · Shark Ready Diligence</div>
+    <div class="gold-rule"></div>
+    <h1>Due Diligence<br/>Questionnaire</h1>
+    <p class="subtitle">Shark Ready / Rabbit Capital follow-up framework — companion to the Sphere of Kings Investor Master Blueprint v2.1 and Buybox v2.2.</p>
+
+    <div class="pill-row">
+      <div class="pill"><div class="label">Project</div><div class="value">Sphere of Kings 7-in-1</div></div>
+      <div class="pill"><div class="label">Development company</div><div class="value">Creative Design Networks</div></div>
+      <div class="pill"><div class="label">Founder</div><div class="value">James Scott Bowser</div></div>
+      <div class="pill"><div class="label">Capital-raising target</div><div class="value">$100M <span style="font-family:Inter,sans-serif;font-size:8pt;color:var(--gold-soft);letter-spacing:.1em;">(PROPOSED)</span></div></div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div>
+      <b>Document</b><br/>
+      <span style="letter-spacing: 0.15em;">DD Questionnaire · v2.1 · 2026-11-04</span>
+    </div>
+    <div style="text-align: right;">
+      <b>Secure DD folder</b><br/>
+      <span style="letter-spacing: 0.15em; color: var(--gold-soft);">AVAILABLE ON NDA</span>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== STATUS LEGEND + READING NOTE =============================== -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <h2 style="font-size: 22pt; margin-bottom: 4mm;">How to read this document</h2>
+    <p style="font-size: 10pt; color: var(--ink); max-width: 155mm;">This questionnaire follows the Shark Ready / Rabbit Capital v1.9 follow-up framework exactly. Every answer carries a status flag. A founder's written statement is <strong>MANAGEMENT-REPORTED</strong> — <em>not</em> the same as <strong>CONFIRMED</strong>. An item is only CONFIRMED when supporting documentation is on file in the secure DD folder.</p>
+
+    <h3 style="font-size: 10pt; text-transform: uppercase; letter-spacing: 0.22em; color: var(--gold); margin-top: 10mm; margin-bottom: 3mm;">Status flags used in every answer</h3>
+    <div class="legend">
+      <div class="row"><span class="sw status confirmed">Confirmed</span><span class="text">Supported by inspected documentary or technical evidence that establishes the specific claim.</span></div>
+      <div class="row"><span class="sw status management">Mgmt-Reported</span><span class="text">Supplied by James or management but not independently verified.</span></div>
+      <div class="row"><span class="sw status progress">In Progress</span><span class="text">Work has demonstrably started but is not complete.</span></div>
+      <div class="row"><span class="sw status proposed">Proposed</span><span class="text">A future intention, proposed agreement, planned activity, or strategy.</span></div>
+      <div class="row"><span class="sw status pending">Pending</span><span class="text">Information or evidence has not yet been supplied or confirmed.</span></div>
+      <div class="row"><span class="sw status na">N/A</span><span class="text">The item genuinely does not apply, with a brief explanation.</span></div>
+    </div>
+
+    <div class="dd-folder">
+      <div class="label">Secure Due-Diligence Folder</div>
+      <p style="font-size: 9pt; margin: 0;">A secure due-diligence folder is maintained by Creative Design Networks containing formation documents, EIN confirmation once issued, founder ownership records, financial statements and forecasts, Kickstarter documentation, marketing agreements, manufacturing cost estimates, patent and trademark documentation, licensing agreements, product designs and technical specifications, and investment proposals. <b>Access is granted to qualified parties after NDA.</b></p>
+    </div>
+
+    <h3 style="font-size: 10pt; text-transform: uppercase; letter-spacing: 0.22em; color: var(--gold); margin-top: 10mm; margin-bottom: 3mm;">The ten sections</h3>
+    <div class="legend">
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">A</span><span class="text">Company Formation</span></div>
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">B</span><span class="text">Financial</span></div>
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">C</span><span class="text">Product &amp; Intellectual Property</span></div>
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">D</span><span class="text">Market</span></div>
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">E</span><span class="text">Founder</span></div>
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">F</span><span class="text">Go-to-Market</span></div>
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">G</span><span class="text">Operations</span></div>
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">H</span><span class="text">Legal &amp; Compliance</span></div>
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">I</span><span class="text">Value Acceleration</span></div>
+      <div class="row"><span class="sw" style="background: var(--navy); color: var(--gold-soft);">J</span><span class="text">Market Acceleration</span></div>
+    </div>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 2</span></div>
+</section>
+
+<!-- ============================ SECTION A — COMPANY FORMATION ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <div class="section-header">
+      <div class="num">A</div>
+      <div><span class="eyebrow">Section A</span><h2>Company Formation</h2></div>
+    </div>
+
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">Entity type? (LLC, C-Corp, S-Corp)</span>
+      <div class="answer">Sphere of Kings is a gaming and manufacturing venture being developed through <b>Creative Design Networks</b>, the founder's technology and product-development business. Per the founder's November-3-2026 response, formal entity registration, articles of incorporation, bylaws, and related formation documentation are being assembled for investor review. The Company intends to <b>establish the appropriate corporate structure to support investment, intellectual property ownership, licensing, and long-term expansion</b>. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">2</span><span class="qtext">State of formation?</span>
+      <div class="answer">To be confirmed on entity filing. The Company will file in the state its securities counsel recommends, consistent with the four-division operating model (gaming + polymer manufacturing + metal manufacturing + technology &amp; licensing). <span class="status progress">In Progress</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">3</span><span class="qtext">Year founded / incorporated?</span>
+      <div class="answer">Creative Design Networks has been operating as the founder's technology and product-development business. Formal incorporation date for the investable Sphere of Kings entity will be recorded on the certificate of formation. <span class="status progress">In Progress</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">4</span><span class="qtext">Registered agent on file?</span>
+      <div class="answer">To be appointed when the entity is filed. Standard practice: use a professional registered-agent service in the state of formation. <span class="status progress">In Progress</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">5</span><span class="qtext">EIN on file?</span>
+      <div class="answer">Per the founder's November-3-2026 response: <b>no separate EIN has been obtained</b>. The founder currently uses personal tax identification for applicable business tax purposes. An EIN will be obtained from the Internal Revenue Service as the business structure is formalized for institutional investment. Any legally required sensitive tax identifiers will only be provided through an appropriately secure and verified process. <span class="status progress">In Progress</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">6</span><span class="qtext">Cap table finalized?</span>
+      <div class="answer">Sphere of Kings is currently <b>founder-led</b>. A formal capitalization table will be prepared once the legal entity structure, share ownership, founder allocations, and any existing equity commitments are verified. <b>No unverified ownership percentages or equity allocations are represented as finalized.</b> <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">7</span><span class="qtext">Operating agreement / bylaws on file?</span>
+      <div class="answer">To be drafted and adopted alongside entity formation, under securities-counsel review. <span class="status progress">In Progress</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">8</span><span class="qtext">Due-diligence folder link?</span>
+      <div class="answer">The Company maintains an organized, secure due-diligence folder containing business formation documents, EIN confirmation once issued, founder ownership and capitalization records, historical financial statements and forecasts, Kickstarter campaign documentation, marketing agreements and proposals, manufacturing cost estimates and production plans, patent and trademark documentation, licensing and sponsorship agreements, product designs and technical specifications, business plans and expansion projections, and investment proposals with proposed use of funds. <b>Access is granted to qualified parties after NDA</b> — appropriate documents are made available as they are assembled and verified. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 3</span></div>
+</section>
+
+<!-- ============================ SECTION B — FINANCIAL ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <div class="section-header">
+      <div class="num">B</div>
+      <div><span class="eyebrow">Section B</span><h2>Financial</h2></div>
+    </div>
+
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">Revenue to date?</span>
+      <div class="answer">Sphere of Kings is <b>pre-launch</b>. The Kickstarter crowdfunding campaign is scheduled to launch <b>November 19, 2026</b>, with a published funding goal of $10,000 and an aspirational internal stretch objective of $30 million (the stretch is a management ambition, not committed revenue). Historical cash movement is founder-funded through Creative Design Networks and will be itemized once accounting is formalized. <span class="status management">Mgmt-Reported · Pre-launch</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">2</span><span class="qtext">Trailing 12-month revenue?</span>
+      <div class="answer">Not applicable — pre-launch. See B1. The first revenue window begins with the Kickstarter cohort on 2026-11-19. <span class="status na">N/A · Pre-launch</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">3</span><span class="qtext">Profit margins?</span>
+      <div class="answer">Not yet measurable pre-launch. Target direct-manufacturing cost on the flagship 7-in-1 is approximately $30 against a $179 target retail price (BOM to be validated through the Stage-1 cycle-time and scrap-rate study). The shipped commerce platform applies a site-wide 20% discount approved by the founder 2026-10-21 as the single-source pricing rule. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">4</span><span class="qtext">CAC?</span>
+      <div class="answer">Not applicable — no paid customer acquisition at scale yet. CAC will be measurable from the Kickstarter campaign onward; the existing affiliate / referral program (tiered, shipped in the admin back-office) will provide an attributed-order view from day one. <span class="status na">N/A · Pre-launch</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">5</span><span class="qtext">Burn rate?</span>
+      <div class="answer">The venture is <b>founder-funded</b> to date. Operating outflow has been limited to product development, platform build-out, pre-launch marketing, and professional services. A formal monthly burn figure will be produced once accounting is set up from bank records. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">6</span><span class="qtext">Current cash reserves?</span>
+      <div class="answer">Per the founder's November-3-2026 response, <b>actual cash balances, revenue, expenses, assets, liabilities, and outstanding obligations will be confirmed through accounting and bank records</b> before external circulation. Financial forecasts will be presented separately from verified financial results. <span class="status management">Mgmt-Reported · Confirmation Pending</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">7</span><span class="qtext">Company runway?</span>
+      <div class="answer">The venture is founder-funded to the Kickstarter launch (2026-11-19). The Stage-1 capital tranche ($2M) is intended to extend runway through the first fulfillment cycle while institutional-grade financial records are produced for Stage-2 release. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">8</span><span class="qtext">Valuation logic?</span>
+      <div class="answer">Illustrative hypothetical <b>$300M pre-money</b> used only as a modeling convention to size the $100M ask to a 25% investor stake; <b>not</b> an independent valuation and <b>not</b> an offer. Final valuation subject to negotiation and independent review. <span class="status proposed">Proposed</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">9</span><span class="qtext">Use of funds?</span>
+      <div class="answer">$100M proposed, staged <b>$2M · $8M · $20M · $30M · $40M</b>. Allocation envelope: Facilities $12M · Polymer $12M · Metal $18M · Mass-production/CNC $12M · Technology $10M · Materials &amp; working capital $10M · Sales &amp; marketing $8M · Workforce $7M · IP/legal/compliance $4M · Distribution $3M · Contingency $4M. Full detail in Blueprint v2.1 Part IV. <span class="status proposed">Proposed</span></div>
+    </div>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 4</span></div>
+</section>
+
+<!-- ============================ SECTION C — PRODUCT & IP ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <div class="section-header">
+      <div class="num">C</div>
+      <div><span class="eyebrow">Section C</span><h2>Product &amp; Intellectual Property</h2></div>
+    </div>
+
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">What makes the product different?</span>
+      <div class="answer">Modular spherical game board supporting <b>seven distinct experiences</b> (Royal Checkers · Imperial Kings · Pre-designed Puzzle · Custom Upload Puzzle · DIY Paint Puzzle · Paintable Royal Checkers · Paintable Imperial Kings). The consumer platform is shipped: Next.js app with ~69K LOC, 25-SKU catalog with approved prices, Stripe checkout, 24-page admin back-office, playable games with AI opponents, online multiplayer, tournaments, sponsorship program. <span class="status confirmed">Confirmed</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">2</span><span class="qtext">Why can't competitors copy it?</span>
+      <div class="answer">Defensibility rests on (a) planned IP program (utility + design patents, trademarks, copyrights); (b) brand position established through Kickstarter; (c) manufacturing and software integration across the proposed four divisions. Legal defensibility requires filings and a freedom-to-operate memo — see C3. <span class="status proposed">Proposed</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">3</span><span class="qtext">Any patents / IP?</span>
+      <div class="answer">Strategy covers utility and design patents, trademarks, copyrights, licensing, creator agreements, NDAs, and invention assignments. <b>Actual filings, registrations, invention assignments, and legal ownership of each design/technology component require documentation and verification.</b> No patents claimed as granted. <span class="status proposed">Proposed · Filings Pending</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">4</span><span class="qtext">Retention / churn?</span>
+      <div class="answer">Not applicable — pre-launch; retention is not yet measurable. The product is a <b>durable consumer good plus expansion packs</b> (replacement pieces, themed puzzles, creator editions), so repeat-purchase economics center on expansion packs and creator editions rather than classic subscription churn. The digital companion game (online multiplayer, tournaments, Glicko-2 rating) creates an always-on engagement surface between physical game sessions. <span class="status na">N/A · Pre-launch</span></div>
+    </div>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 5</span></div>
+</section>
+
+<!-- ============================ SECTION D — MARKET ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <div class="section-header">
+      <div class="num">D</div>
+      <div><span class="eyebrow">Section D</span><h2>Market</h2></div>
+    </div>
+
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">Who is the exact customer?</span>
+      <div class="answer">Three distinct cohorts: <b>(i) Consumers</b> — families, gamers, collectors, puzzle enthusiasts, hobbyists, gift buyers. <b>(ii) Creators</b> — artists and designers wanting to license designs through a 50/50 net-profit creator marketplace. <b>(iii) Industrial customers</b> — contract-manufacturing accounts in prototyping, replacement parts, tooling, and (later) qualified metal additive. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">2</span><span class="qtext">How large is the market?</span>
+      <div class="answer">Three addressable markets served from one product and one production stack: (i) consumer board-game, puzzle and collectible categories; (ii) creator-economy physical-product licensing; (iii) short-run polymer and metal contract manufacturing. The Company presents a defensible qualitative framing here rather than an un-sourced TAM/SAM/SOM; independent market-size research can be commissioned when a specific investor requires it. <span class="status management">Mgmt-Reported · Qualitative</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">3</span><span class="qtext">Biggest competitors?</span>
+      <div class="answer"><b>Consumer</b> — traditional board-game and puzzle publishers (Hasbro, Mattel, Ravensburger, Buffalo Games) and specialty collectibles (Funko, WizKids). Sphere of Kings' competitive position is differentiated by the spherical form, 7-in-1 modularity, and customization unavailable from mass-market manufacturers. <b>Industrial</b> — incumbent contract-manufacturing shops and large print-service bureaus (Protolabs, Xometry, Shapeways); Sphere of Kings' position is differentiated by a software layer that links consumer and industrial demand to the same production stack. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">4</span><span class="qtext">Why now?</span>
+      <div class="answer">(i) Prosumer additive hardware (Bambu Lab class) has brought per-unit polymer printing cost into range for consumer products; (ii) Kickstarter remains the most efficient launch channel for distinctive consumer hardware; (iii) the creator economy has normalized royalty-based licensing of independent designs; (iv) metal additive manufacturing is mature enough that short-run specialty parts are commercially addressable. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 6</span></div>
+</section>
+
+<!-- ============================ SECTION E — FOUNDER ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <div class="section-header">
+      <div class="num">E</div>
+      <div><span class="eyebrow">Section E</span><h2>Founder</h2></div>
+    </div>
+
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">Why are you the right founder?</span>
+      <div class="answer"><b>James Scott Bowser</b> — Founder, Creative Design Networks. Conceived and designed the Sphere of Kings 7-in-1 system. Built the Next.js consumer platform already in the repository: playable 3D spherical game, online multiplayer, phone-app shell, sponsor dashboard, 24-page admin back-office, 25-SKU product catalog with approved prices, Stripe checkout + webhook, finance reconciliation engine, affiliate / referral program, sweepstakes with AMOE compliance, and a child-safety policy covering COPPA, GDPR-K, UK AADC and PIPEDA. Working <b>full-time</b> on Sphere of Kings and has personally invested <b>$10,000</b> to date. Leading product, brand, Kickstarter, manufacturing, and partnership development through Creative Design Networks. <span class="status confirmed">Confirmed</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">2</span><span class="qtext">Full-time?</span>
+      <div class="answer"><b>Yes.</b> The founder is working full-time on Sphere of Kings through Creative Design Networks. <span class="status confirmed">Confirmed</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">3</span><span class="qtext">Personal investment in the venture?</span>
+      <div class="answer"><b>Yes.</b> The founder has personally invested <b>$10,000</b> into Sphere of Kings to date, funding product development, the consumer platform build-out, and pre-launch operations. Additional personal contributions and professional-services expenses will be itemized in the opening financial record once accounting is formalized. <span class="status confirmed">Confirmed</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">4</span><span class="qtext">What happens if the venture fails?</span>
+      <div class="answer">The founder's commitment is to deliver the Kickstarter cohort under the campaign's terms of use and to communicate transparently with backers, sponsors, and any investor party at every stage. In the event the venture cannot continue, the Company would wind down in good order through the applicable legal entity, protect customer and backer obligations to the extent possible, and preserve the intellectual property for future use. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 7</span></div>
+</section>
+
+<!-- ============================ SECTION F — GO-TO-MARKET ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <div class="section-header">
+      <div class="num">F</div>
+      <div><span class="eyebrow">Section F</span><h2>Go-to-Market</h2></div>
+    </div>
+
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">How do you get customers?</span>
+      <div class="answer">Launch via Kickstarter (<b>2026-11-19</b>, public goal <b>$10,000</b>); post-launch mix of DTC on Sphereofkings.com (currently in Kickstarter-only mode), specialty retail, national retail (after capacity), creator-edition licensing, and selective international distribution. Sponsorship program live for B2B revenue: 10 Silver @ $3K + 5 Gold @ $10K ($80K maximum sell-through). <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">2</span><span class="qtext">Paid or organic?</span>
+      <div class="answer"><b>Paid:</b> Kickstarter marketing via Jellop <em>(discussed and planned; agreement pending)</em>; direct-mail via PostcardMania <em>(being explored)</em>. <b>Organic:</b> community / brand, blog content, digital companion game, sponsorship program, affiliate / referral program with tiered payouts (shipped and running). <span class="status proposed">Proposed · Partners</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">3</span><span class="qtext">Partnerships?</span>
+      <div class="answer"><b>Jellop</b> — Kickstarter marketing · agreement pending. <b>PostcardMania</b> — direct-mail · exploration only. <b>IP / licensing firms</b> — 90-day exclusive pilot proposed; terms pending. <b>Creators / brands / sports / entertainment IP</b> — licensing opportunities under development; <b>no third-party rights represented as secured without executed agreements</b>. <span class="status proposed">Proposed</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">4</span><span class="qtext">Sales strategy?</span>
+      <div class="answer"><b>B2C:</b> Kickstarter → DTC (re-enabled post-fulfillment) → wholesale/retail. <b>B2B contract manufacturing:</b> technical sales, trade-show presence, procurement channels, and the Division D automated-quoting portal once built. <b>B2B sponsorship:</b> live now via /sponsorship with Stripe-backed tiers. <span class="status proposed">Proposed</span></div>
+    </div>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 8</span></div>
+</section>
+
+<!-- ============================ SECTION G — OPERATIONS ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <div class="section-header">
+      <div class="num">G</div>
+      <div><span class="eyebrow">Section G</span><h2>Operations</h2></div>
+    </div>
+
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">Manufacturing / supply chain?</span>
+      <div class="answer">Initial focus is 3D-printed products using <b>Bambu Lab printers</b> through Creative Design Networks' existing production capability. Current printer count, unit production economics, and supplier terms will be itemized in the operations schedule accompanying Stage-1 diligence. Future expansion: polymer print farm → injection molding → CNC → metal additive, each phase gated by demand evidence. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">2</span><span class="qtext">Team size?</span>
+      <div class="answer">Founder-led today, with contractor / designer / developer support for the platform build-out. CFO, COO, CTO, Head of Industrial Sales, and Metal Manufacturing Director are core hires planned through Stages 1–3 of the capital plan. Full headcount schedule accompanies the organizational section of the Blueprint. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">3</span><span class="qtext">Scalability?</span>
+      <div class="answer">Polymer additive provides flexible capacity at low MOQ; injection molding and CNC are invested only after demand justifies break-even (make-or-buy framework in the Blueprint). Metal additive is <b>subcontract-first</b>; owned equipment only after a signed anchor customer. Software platform already architected for multi-site operation. <span class="status proposed">Proposed</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">4</span><span class="qtext">Biggest operational risk?</span>
+      <div class="answer">Over-building fixed-cost capacity (facility + metal equipment) ahead of validated demand. Mitigated by right-sized pilot facility and milestone-gated capital release. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 9</span></div>
+</section>
+
+<!-- ============================ SECTION H — LEGAL & COMPLIANCE ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <div class="section-header">
+      <div class="num">H</div>
+      <div><span class="eyebrow">Section H</span><h2>Legal &amp; Compliance</h2></div>
+    </div>
+
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">Cybersecurity certifications required for this space?</span>
+      <div class="answer">At current stage (consumer products + Kickstarter + planned DTC commerce), <b>SOC 2 / ISO 27001 are not required</b>. PCI DSS applies indirectly via Stripe (Stripe is PCI-compliant; SOK hosts no card data). HIPAA / CMMC not applicable. <span class="status na">N/A · Indirect</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">2</span><span class="qtext">Required disclosure locations?</span>
+      <div class="answer">Privacy policy, Terms of service, cookie notice (as applicable), accessibility statement — on Sphereofkings.com. Current site includes privacy and terms pages; <b>content and currency review required before Kickstarter launch</b>. <span class="status progress">In Progress</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">3</span><span class="qtext">Certifications already held?</span>
+      <div class="answer">None claimed. <span class="status na">N/A</span></div>
+    </div>
+    <div class="qblock"><span class="qnum">4</span><span class="qtext">What must be in privacy policy, T&amp;Cs, and contracts?</span>
+      <div class="answer"><b>(i) Privacy policy</b> — data collected, use, sharing, retention, user rights, CCPA/GDPR as applicable, children's-data (COPPA) considerations per ADR-0005 (min age 13). A full <b>owner-approved child-safety policy</b> covering COPPA / GDPR-K / UK AADC / PIPEDA is on file at <code>content/policy/child-safety.md</code>. <b>(ii) T&amp;Cs</b> — service description, user conduct, IP ownership, DMCA, limitation of liability, arbitration/venue, refunds. <b>(iii) Contracts</b> — supplier terms (quality, delivery, liability, IP), creator-marketplace terms, licensing terms, employment / contractor IP assignment. <b>Legal review of each required before external circulation.</b> <span class="status progress">In Progress</span></div>
+    </div>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 10</span></div>
+</section>
+
+<!-- ============================ SECTION I — VALUE ACCELERATION ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <div class="section-header">
+      <div class="num">I</div>
+      <div><span class="eyebrow">Section I</span><h2>Value Acceleration</h2></div>
+    </div>
+
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">Open to possible mergers or acquisitions with other companies, to raise funding faster or be acquired as a group?</span>
+      <div class="answer"><b>Yes.</b> The Company is open to strategic investment, M&amp;A opportunities, and group-acquisition structures where terms align with the long-term Sphere of Kings brand, preserve the four-division strategic framework, and provide appropriate founder / employee protection. All terms subject to negotiation and legal review. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top: 14mm;">
+    <div class="num">J</div>
+    <div><span class="eyebrow">Section J</span><h2>Market Acceleration</h2></div>
+  </div>
+
+  <div class="body" style="padding-top: 0;">
+    <div class="qblock"><span class="qnum">1</span><span class="qtext">Open to strategic alliances with companies we match you with, that could help you gain market traction faster?</span>
+      <div class="answer"><b>Yes.</b> Strategic alliances in distribution (specialty retail, national retail, international), licensing (brands, sports organizations, entertainment IP holders), and contract manufacturing are explicitly part of the roadmap. Introductions from Shark Ready to qualified counterparties are welcomed under NDA. <span class="status management">Mgmt-Reported</span></div>
+    </div>
+  </div>
+
+  <div class="approval">
+    <h3>Approval &amp; Sign-off</h3>
+    <div class="row"><div class="label">Reviewed by (Founder, James Scott Bowser)</div><div class="line"></div><div><div class="label">Date</div><div class="line"></div></div></div>
+    <div class="row"><div class="label">Reviewed by (Legal counsel)</div><div class="line"></div><div><div class="label">Date</div><div class="line"></div></div></div>
+    <div class="row"><div class="label">Reviewed by (Finance / accountant)</div><div class="line"></div><div><div class="label">Date</div><div class="line"></div></div></div>
+  </div>
+
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 11</span></div>
+</section>
+
+<!-- ============================ APPENDIX — STATUS SUMMARY + COMPANION DOCS ============================ -->
+<section class="page">
+  <div class="running-header"><span class="brand">Sphere of Kings · DD Questionnaire</span><span>v2.1 · 2026-11-04</span></div>
+  <div class="body">
+    <h2 style="font-size: 20pt;">Appendix · Document summary</h2>
+    <p style="font-size: 10pt; color: var(--ink); max-width: 155mm;">This questionnaire answers the complete Shark Ready / Rabbit Capital v1.9 follow-up framework (ten sections, 43 questions). Every answer carries a status flag; the counts below summarize the current posture of the venture.</p>
+
+    <h3 style="font-size: 10pt; text-transform: uppercase; letter-spacing: 0.22em; color: var(--gold); margin-top: 10mm; margin-bottom: 3mm;">Status posture at a glance</h3>
+    <div class="legend" style="grid-template-columns: 1fr; margin-top: 2mm;">
+      <div class="row"><span class="sw status confirmed" style="width: 40mm;">Confirmed</span><span class="text">Shipped application evidence — platform, product catalog, sponsorship program, child-safety policy, founder commitment and personal investment.</span></div>
+      <div class="row"><span class="sw status management" style="width: 40mm;">Mgmt-Reported</span><span class="text">Founder-stated answers consistent with the November-3-2026 Corporate Information &amp; Investor Due-Diligence Response.</span></div>
+      <div class="row"><span class="sw status progress" style="width: 40mm;">In Progress</span><span class="text">Corporate formation work (entity type, state, registered agent, operating agreement, EIN) and privacy / ToS review — all under qualified professional oversight.</span></div>
+      <div class="row"><span class="sw status proposed" style="width: 40mm;">Proposed</span><span class="text">Future expansion items (metal division, creator marketplace public enrollment, licensing partnerships, use-of-funds envelope).</span></div>
+      <div class="row"><span class="sw status na" style="width: 40mm;">N/A · Pre-launch</span><span class="text">Metrics that are not yet measurable because the Kickstarter campaign launches 2026-11-19 (revenue, CAC, retention).</span></div>
+    </div>
+
+    <h3 style="font-size: 10pt; text-transform: uppercase; letter-spacing: 0.22em; color: var(--gold); margin-top: 12mm; margin-bottom: 3mm;">Important reading note</h3>
+    <p style="font-size: 10pt; color: var(--ink); max-width: 155mm;">A <b>MANAGEMENT-REPORTED</b> status means the founder has stated the answer in writing. It is <em>not</em> the same as <b>CONFIRMED</b>. An item is only CONFIRMED when supporting documentation is on file in the secure DD folder, or when the specific claim can be independently inspected (for example, in the Company's codebase). The investor-preparation team maintains the mapping between these statuses and their underlying evidence.</p>
+
+    <h3 style="font-size: 10pt; text-transform: uppercase; letter-spacing: 0.22em; color: var(--gold); margin-top: 12mm; margin-bottom: 3mm;">Companion documents</h3>
+    <ul style="font-size: 9.5pt; color: var(--ink); max-width: 155mm; list-style: none; padding-left: 0;">
+      <li style="padding: 2mm 0; border-bottom: 1px dotted var(--grey);"><b>Investor Master Blueprint v2.1</b> — 45-page strategic document.</li>
+      <li style="padding: 2mm 0; border-bottom: 1px dotted var(--grey);"><b>Shark Ready Buybox v2.2</b> — 90-second one-pager (A4 landscape).</li>
+      <li style="padding: 2mm 0; border-bottom: 1px dotted var(--grey);"><b>Application Capabilities Inventory</b> — the shipped consumer platform verified file-by-file.</li>
+    </ul>
+
+    <p style="font-size: 7.5pt; color: var(--ink-soft); margin-top: 14mm; border-top: 1px solid var(--grey); padding-top: 3mm;">End of document. © 2026 Creative Design Networks. All rights reserved. Confidential — for qualified investor review only, after NDA.</p>
+  </div>
+  <div class="running-footer"><span>Confidential · Creative Design Networks</span><span>Page 12</span></div>
+</section>
+
+</body>
+</html>

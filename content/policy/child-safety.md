@@ -48,10 +48,17 @@ We do **not** attempt to verify age technically beyond the self-attestation. We 
 
 Any account where `isMinor === true` ships with:
 
+> **Clarified 2026-11-30.** Parental consent is recorded **per capability**, not as one switch.
+> A parent who approves online play has not thereby approved private messaging, and the consent
+> record stores which capabilities were approved. Until messaging is approved specifically, a
+> minor's direct messages stay closed even with consent granted — the §4 flow shows the parent each
+> capability being requested, and this makes the record match what they were shown.
+
+
 | Setting | Default | Can override? |
 |---|---|---|
 | `profileVisibility` | `connections` | Yes, but no higher than `connections` without parent approval |
-| `allowMessages` | `none` | Opt-in requires parent approval |
+| `allowMessages` | `none` | Opt-in requires parent approval **for messaging specifically** |
 | `allowChallenges` | `connections` | Opt-in to `anyone` requires parent approval |
 | `showRanking` | `false` | Opt-in requires account holder confirmation only |
 | `showHistory` | `false` | Same as above |
@@ -106,9 +113,46 @@ We do **not** collect:
 - Phone number.
 - Home address (except through the physical-product checkout, which is a distinct commerce workflow).
 - Precise geolocation.
-- Facial, biometric, or ID data (unless a future verification tier is approved for prize comps).
+- Facial, biometric, or ID data, **except through the approved verification tier in §5.1**.
 
 Minor accounts additionally **cannot upload a facial avatar** at launch; they must use a generated monogram or an officially provided avatar from a safe gallery.
+
+### 5.1 Approved identity-verification tier
+
+> **Adopted 2026-11-30.** The clause above previously permitted ID data only "for prize comps",
+> while the platform also uses verification to gate video calling — a use this section did not
+> contemplate. This subsection names the tier, and bounds it.
+
+Identity verification is carried out by a third-party provider (Persona). It is required for, and
+only for, three capabilities, all of them adults-only:
+
+1. **Taking a video call** (§9).
+2. **Entering a paid-entry competition**, if one is ever approved (ADR-0003).
+3. **Receiving a prize** of material value.
+
+**What the provider sees** is the user's government ID and a selfie. **What Sphere of Kings
+stores** is only the six derived facts needed to operate the gate:
+
+| Stored | Not stored |
+|---|---|
+| Over 18 (true/false) | The document image |
+| Over 21 (true/false) | The selfie |
+| Country code | The document number |
+| Name matched (true/false) | Full date of birth |
+| Date verified | Residential address |
+| Re-check due | Anything biometric |
+
+No document image, selfie, document number, full date of birth or address ever reaches a Sphere of
+Kings database or log. The provider holds those under its own retention policy; we hold the six
+booleans and dates above.
+
+A user may decline verification. The consequence is that those three capabilities stay closed —
+never that their account is restricted, and never that they are asked again unprompted. A
+verification record is deleted on account deletion under §8, and a user may ask for it to be
+deleted on its own, which closes the three capabilities again.
+
+**No minor is ever verified.** All three capabilities are 18+ regardless, so there is no
+circumstance in which a 13–17-year-old is asked for an ID.
 
 ---
 
@@ -120,7 +164,21 @@ Every user-generated artefact — bios, usernames, custom puzzles, uploaded imag
    - Images → AWS Rekognition or Hive (unsafe content detection).
    - Text → Perspective API (toxicity / insult / threat scoring).
    - Immediate rejection above hard thresholds; soft flag between thresholds for human review.
-2. **Human review queue** at `/admin/reports`:
+2. **Human review queue** at `/admin/reports`, with a recorded response-time commitment —
+   **adopted 2026-11-30**, measured to a moderator *claiming* an item, not to resolving it:
+
+   | Lane | What lands there | Target |
+   |---|---|---|
+   | Urgent | child-safety reports · live A/V reports · flagged messages to a minor | **1 hour** |
+   | High | harassment · inappropriate content · every minor↔adult message | 24 hours |
+   | Normal | impersonation · cheating · uncategorised | 72 hours |
+   | Low | spam | 7 days |
+   | Appeals | a player disputing a restriction already in force | 72 hours |
+
+   Day-to-day moderation is owned by the fulfillment admin named in §10. Anything past its target
+   and unclaimed is counted as overdue in the queue header.
+
+
    - Any user can report any content with a one-click button.
    - Reports create entries in `moderationReports` with context.
    - Admin can suspend, redact, or dismiss. Every decision is audited.
@@ -151,7 +209,75 @@ Both are honoured within 30 days per GDPR Article 17 timelines.
 
 ---
 
-## 9. Workflow Owners
+## 9. Audio and Video
+
+> **Adopted 2026-11-30.** This policy previously did not mention audio or video anywhere, while
+> live one-to-one calling was fully built behind a feature flag. It travels with
+> `content/adr/0007-video-calling.md`, which records the engineering gates.
+
+Sphere of Kings offers live one-to-one video calling between players, inside a match in progress.
+It is the highest-risk surface on the platform and is governed more tightly than any other.
+
+### 9.1 Age
+
+**Audio and video calling is not available to any account under 18.** This is absolute. It is not
+unlocked by parental consent, by identity verification, or at a parent's written request. §3's
+table lists it in the "Not available until 18" column alongside payment forms.
+
+A parent cannot consent a 13–17-year-old into a live video call with someone they met in a game,
+and the platform does not offer them the option.
+
+### 9.2 Verification
+
+Both participants must hold a **live identity verification** at the moment of the call — not the
+caller alone. The tier and the data it retains are bounded by §5.1.
+
+### 9.3 Context
+
+A call can only happen **between two players in the same active match**. There is no directory, no
+calling from a profile, and no calling anyone who is not currently your opponent. A call ends when
+the match ends.
+
+### 9.4 Consent
+
+Consent to a call is **per call and mutual**. It is never a profile setting, and never implied by
+having accepted a previous call. No camera or microphone opens until both players have accepted
+*that* call, and each acceptance is recorded with a timestamp.
+
+A call request expires after 45 seconds. Either player may end a call at any moment, for any reason
+or none, and ending a call remains possible even when calling is disabled platform-wide.
+
+### 9.5 No recording
+
+**No call is recorded in any form.** The video and audio travel directly between the two players'
+devices and never reach Sphere of Kings servers. We hold no recording, no transcript, no still
+frame and no audio of any call, and we have no technical ability to produce one.
+
+What we keep, for **90 days**, is the fact of the call: who was in it, when, how long it lasted,
+who ended it and why, and whether it was reported — nothing about what was said or shown. A record
+attached to a report is kept until that report is resolved.
+
+### 9.6 Reporting a call
+
+Every call carries a **report control, visible throughout**. Using it **ends the call immediately**
+— the player does not have to stay in it while waiting for a human — and files the report in the
+highest-priority moderation lane under §6, with a one-hour response target.
+
+Because there is no recording, a moderator answering a call report acts on the account's history,
+the reporter's account, the call metadata and the reporter's own description. **Moderators are
+instructed to resolve that uncertainty in favour of the person who reported.**
+
+A ban, suspension or video restriction issued against an account **ends any call that account is in
+at that moment.**
+
+### 9.7 If a minor is found on a call
+
+Any report that a participant may be under 18 is treated under §6 as a child-safety matter — the
+urgent lane — and the account's calling access is removed **before** the investigation, not after.
+
+---
+
+## 10. Workflow Owners
 
 | Workflow | Owner |
 |---|---|
@@ -162,10 +288,19 @@ Both are honoured within 30 days per GDPR Article 17 timelines.
 
 ---
 
-## 10. Change Log
+## 11. Change Log
 
 | Date | Change | Approved by |
 |---|---|---|
 | 2026-10-19 | Initial policy sign-off; minimum age 13; credit-card micro-charge consent | James Scott Bowser |
+| 2026-11-30 | §5.1 added: the approved identity-verification tier, naming the three adults-only capabilities it gates and the six derived facts stored. The old §5 permitted ID data only "for prize comps" while verification also gates video calling. | Repository owner, on engineering's recommendation — **pending James Scott Bowser's counter-signature** |
+| 2026-11-30 | §9 added: Audio and Video. The policy previously did not mention A/V at all while live calling was built. 18+ with no parental override, both sides verified, only inside an active match, per-call mutual consent, no recording, 90-day metadata retention, report ends the call. | Repository owner, on engineering's recommendation — **pending James Scott Bowser's counter-signature** |
+| 2026-11-30 | §3 clarified: parental consent is recorded **per capability**, not as a single switch, and a minor's direct messages stay closed until messaging is specifically approved. | Repository owner, on engineering's recommendation — **pending James Scott Bowser's counter-signature** |
+| 2026-11-30 | §6 response-time commitment recorded: 1 hour to a moderator claiming an urgent item (child-safety, live A/V), 24 hours high, 72 normal, 7 days low, and 72 hours for an appeal decision. | Repository owner, on engineering's recommendation — **pending James Scott Bowser's counter-signature** |
+
+> **About the 2026-11-30 rows.** They were adopted on the instruction of the repository owner, who
+> asked for the recommended option on every open item so that no phase stayed blocked. The
+> alternatives considered are in [../rules/DECISIONS-PENDING.md](../rules/DECISIONS-PENDING.md).
+> They are **not** James Scott Bowser's signature and do not claim to be.
 
 Updates to this policy require a new row above with the explicit reason for the change.

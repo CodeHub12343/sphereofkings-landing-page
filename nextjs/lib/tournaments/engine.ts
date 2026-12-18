@@ -152,6 +152,14 @@ export async function onTournamentMatchFinish(opts: {
       championDisplayName: champ.displayName,
     });
     await updateEntry(opts.tournamentId, champ.playerId, { status: "winner" });
+
+    // Finished event → build the prize ledger. Generating it is safe to
+    // repeat; paying it is a separate, human step in the admin console.
+    const finished = await getTournamentBySlug(opts.tournamentId);
+    if (finished) {
+      const { generatePayouts } = await import("./prizes");
+      await generatePayouts(finished).catch(() => []);
+    }
     return;
   }
 

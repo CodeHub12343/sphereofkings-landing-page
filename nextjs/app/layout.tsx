@@ -4,8 +4,20 @@ import { GlobalStyle } from "@/lib/GlobalStyle";
 import Providers from "./providers";
 import AppChrome from "@/components/app/AppChrome";
 import "./fonts.css";
+import { siteOrigin } from "@/lib/site-url";
 
 export const metadata: Metadata = {
+  // Without this, Next emits no og:url and cannot resolve a canonical
+  // link, so every page shared on social media pointed at nothing and
+  // crawlers had no declared preferred URL. It also makes the relative
+  // openGraph image below resolve to an absolute URL, which is what
+  // link-preview scrapers require.
+  metadataBase: new URL(siteOrigin()),
+  // NO blanket `alternates.canonical` here. Metadata is inherited, so a
+  // canonical of "/" in the root layout made every page on the site
+  // declare the homepage as its preferred URL — an instruction to drop
+  // all of them from the index. Worse than having none. A canonical
+  // belongs on a page that needs one, pointing at itself.
   title: "Sphere of Kings Game Boards — Coming to Kickstarter January 19, 2027",
   description:
     "A revolutionary 360° board game where strategy, creativity, and imagination collide. Launching on Kickstarter January 19, 2027.",

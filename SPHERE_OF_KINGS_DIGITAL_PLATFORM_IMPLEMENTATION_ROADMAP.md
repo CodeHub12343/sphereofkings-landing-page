@@ -1,5 +1,16 @@
 # Sphere of Kings — Digital Gaming Platform Implementation Roadmap
 
+> **⚠ SUPERSEDED — 25 November 2026.** This document's codebase snapshot is from October 2026 and
+> its central claim ("there is no digital gameplay in the repository today") is no longer true.
+> Player accounts, two playable board games with AI and online matches, puzzles, matchmaking,
+> messaging, tournaments and a report queue all shipped after it was written, and the seven-feature
+> platform build (identity verification, enforced moderation, video calling, legally structured
+> tournaments, the digital store and print-on-demand merch) landed on 25 November 2026.
+> **For current state, environment variables and the go-live checklist, read
+> [docs/PLATFORM_BUILD_2026-11.md](docs/PLATFORM_BUILD_2026-11.md).**
+> The phasing argument and the architectural trade-offs below are still worth reading; the
+> "what exists today" sections are historical.
+
 > Status: planning deliverable. Not an instruction to implement.
 > Author: architecture + planning pass against the live `main` branch.
 > Last codebase snapshot inspected: commit `3752221` (Oct 2026).

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sphere of Kings — Interactive Showcase</title>
+<style>
+:root{--gold:#f4c95d;--gold2:#c8932b;--ink:#0a0710;--panel:rgba(12,8,20,.72);--dur:6s}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--ink);color:#fff;font-family:"Segoe UI",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden;background:#000;user-select:none;touch-action:pan-y}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+.slide.on{opacity:1;z-index:2}
+.slide.out{opacity:1;z-index:1}
+.slide .bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(34px) brightness(.55) saturate(1.2)}
+.slide .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform}
+.slide.on .fg{animation:var(--kb) var(--dur) linear forwards}
+.nokb .slide.on .fg{animation:none}
+@keyframes kb0{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1%)}}
+@keyframes kb1{from{transform:scale(1.09) translate(1.2%,1%)}to{transform:scale(1) translate(0,0)}}
+@keyframes kb2{from{transform:scale(1.02) translate(1.5%,0)}to{transform:scale(1.1) translate(-1%,.8%)}}
+@keyframes kb3{from{transform:scale(1.1) translate(-1%,.8%)}to{transform:scale(1.02) translate(1%,0)}}
+/* transitions on the entering slide */
+.slide.on.t-fade{animation:tFade .9s ease both}
+.slide.on.t-left{animation:tLeft .9s cubic-bezier(.7,0,.2,1) both}
+.slide.on.t-right{animation:tRight .9s cubic-bezier(.7,0,.2,1) both}
+.slide.on.t-circle{animation:tCircle 1.1s cubic-bezier(.6,0,.2,1) both}
+.slide.on.t-wipe{animation:tWipe .9s cubic-bezier(.7,0,.2,1) both}
+.slide.on.t-zoom{animation:tZoom .9s ease both}
+@keyframes tFade{from{opacity:0}to{opacity:1}}
+@keyframes tLeft{from{transform:translateX(100%)}to{transform:none}}
+@keyframes tRight{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes tCircle{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes tWipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes tZoom{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+#fx{position:absolute;inset:0;z-index:5;pointer-events:none;width:100%;height:100%}
+.vig{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55)),linear-gradient(transparent 60%,rgba(0,0,0,.65))}
+/* progress */
+#bars{position:absolute;z-index:20;top:calc(10px + env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:4px}
+#bars .grp{display:flex;gap:3px;flex:var(--n)}
+#bars .grp+.grp{margin-left:8px}
+.bar{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;cursor:pointer;position:relative}
+.bar:hover{height:6px;margin-top:-1px}
+.bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold2),var(--gold));transform-origin:left;transform:scaleX(0)}
+.bar.done i{transform:scaleX(1)}
+#chap{position:absolute;z-index:20;top:calc(24px + env(safe-area-inset-top));left:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 6px #000}
+/* caption */
+#cap{position:absolute;z-index:15;left:clamp(14px,3vw,40px);bottom:clamp(74px,11vh,110px);max-width:min(560px,calc(100% - 28px));padding:14px 18px 14px;border-radius:14px;background:var(--panel);backdrop-filter:blur(10px);border:1px solid rgba(244,201,93,.45);box-shadow:0 10px 40px rgba(0,0,0,.5);overflow:hidden}
+#cap::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,236,170,.35),transparent);transform:skewX(-20deg)}
+#cap.show{animation:capIn .7s .35s cubic-bezier(.2,.8,.2,1) both}
+#cap.show::after{animation:shine 1.4s 1s ease-out 1}
+#cap.hide{opacity:0}
+@keyframes capIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes shine{to{left:130%}}
+#cap h2{font-size:clamp(18px,2.6vw,28px);font-weight:700;background:linear-gradient(#fff2c2,var(--gold) 60%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.15}
+#cap p{margin-top:4px;font-size:clamp(12px,1.4vw,15px);color:#e9e2f3;line-height:1.35}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#chips span{font-size:11.5px;padding:4px 10px;border-radius:99px;border:1px solid rgba(244,201,93,.55);background:rgba(244,201,93,.12);color:#ffe7a3;opacity:0;animation:chip .5s calc(.8s + var(--i)*.12s) ease both}
+@keyframes chip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* controls */
+#ctl{position:absolute;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:99px;background:var(--panel);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
+#ctl button,#menuBtn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(244,201,93,.4);background:rgba(255,255,255,.06);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.15s}
+#ctl button:hover{background:rgba(244,201,93,.25);transform:scale(1.08)}
+#ctl button.act{background:var(--gold);color:#201400}
+#count{font-size:13px;min-width:54px;text-align:center;color:var(--gold);font-variant-numeric:tabular-nums}
+#hint{position:absolute;z-index:19;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));font-size:11px;color:rgba(255,255,255,.55);text-align:right;line-height:1.5}
+/* lens */
+#lens{position:absolute;z-index:18;width:230px;height:230px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 2px rgba(0,0,0,.5),0 12px 40px rgba(0,0,0,.7),inset 0 0 30px rgba(255,220,130,.25);background-repeat:no-repeat;pointer-events:none;display:none}
+.mag #stage{cursor:none}
+.mag #cap{opacity:.25}
+/* menu */
+#menu{position:absolute;inset:0;z-index:30;background:rgba(6,3,12,.92);backdrop-filter:blur(8px);display:none;overflow:auto;padding:70px clamp(14px,4vw,48px) 40px}
+#menu.open{display:block;animation:tFade .3s both}
+#menu h3{margin:22px 0 10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(244,201,93,.3);cursor:pointer;aspect-ratio:3/2;background:#000;transition:.2s}
+.card:hover{transform:translateY(-4px) scale(1.03);border-color:var(--gold);box-shadow:0 10px 30px rgba(244,201,93,.25)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card.cur{outline:2px solid var(--gold)}
+.card b{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:12px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+#menuBtn{position:absolute;z-index:40;top:calc(40px + env(safe-area-inset-top));right:14px;width:auto;border-radius:99px;padding:0 16px;font-size:13px;height:36px;background:var(--panel)}
+.menuopen #ctl,.menuopen #bars,.menuopen #chap,.menuopen #cap,.menuopen #menuBtn,.menuopen #hint,.menuopen #fx{display:none}
+#menu{background:rgb(8,5,14)}
+@media(max-width:640px){#hint{display:none}#cap{bottom:84px;padding:10px 14px}#lens{width:170px;height:170px}#chap{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.slide.on .fg{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="slide" id="sA"><img class="bg" alt=""><img class="fg" alt=""></div>
+  <div class="slide" id="sB"><img class="bg" alt=""><img class="fg" alt=""></div>
+  <div class="vig"></div>
+  <canvas id="fx"></canvas>
+  <div id="lens"></div>
+  <div id="bars"></div>
+  <div id="chap"></div>
+  <button id="menuBtn" title="Chapters (M)">☰ Chapters</button>
+  <div id="cap"><h2></h2><p></p><div id="chips"></div></div>
+  <div id="ctl">
+    <button id="prev" title="Previous (←)">⏮</button>
+    <button id="play" title="Play / pause (Space)">⏸</button>
+    <button id="next" title="Next (→)">⏭</button>
+    <span id="count"></span>
+    <button id="mag" title="Magnifier (Z)">🔍</button>
+    <button id="fs" title="Fullscreen (F)">⛶</button>
+  </div>
+  <div id="hint">← → navigate · Space pause<br>Z magnifier · F fullscreen · C chapters</div>
+  <div id="menu"></div>
+</div>
+
+<script>
+const SCENES=[
+ {n:20,ch:"Game App",t:"Early Access Founder",d:"Be among the first to experience the Sphere of Kings Game App.",chips:["Lifetime access","Founder's Badge","Before public launch","Web · iOS · Android"]},
+ {n:21,ch:"Reward Tiers",t:"Founder's Set — $25",d:"Join the founding community.",chips:["Lifetime access","Founder's badge","Early access","Gold piece set","Founders-only tournament"]},
+ {n:35,ch:"Reward Tiers",t:"Royal Supporter — $50",d:"Everything in the Founder's Set, plus recognition and extras.",chips:["Founding 100 Champions page","Silk Gold · Rainbow · Galaxy","4 board skins","Launch trailer credits"]},
+ {n:34,ch:"Reward Tiers",t:"Collector Edition — $125",d:"The complete Royal Supporter experience plus collector keepsakes.",chips:["Pin set & signed card","2-week early access","Everything in Royal Supporter"]},
+ {n:33,ch:"Reward Tiers",t:"Patron Edition — $300",d:"An elevated experience for our most dedicated supporters.",chips:["Founder's Sphere","Patron title in game","Gold crown icon","Private quarterly tournaments"]},
+ {n:32,ch:"Reward Tiers",t:"Imperial Edition — $750",d:"Limited to only 10 backers.",chips:["Custom puzzle collaboration","Private founder session","Signed digital certificate","Phase 2 roadmap input"]},
+ {n:31,ch:"Reward Tiers",t:"Sovereign Edition",d:"Item 1: Sovereign Custom In-Game Piece Skin — exclusive, premium, for top supporters only.",chips:["Sovereign skin","Top supporters"]},
+ {n:22,ch:"The Games",t:"Maze Sphere",d:"A glowing 3D maze sphere — guide the ball from START to FINISH.",chips:["3D maze","Start → Finish"]},
+ {n:23,ch:"The Games",t:"SOK Risk It All",d:"The global conquest strategy game.",chips:["2–6 players","60–180 min","Ages 12+","Mission · Territory · Event cards"]},
+ {n:24,ch:"The Games",t:"SOK Marble Conquest",d:"The 360° territory conquest game.",chips:["2–6 players","Ages 8+","20–45 min","Jump · Capture · Control · Conquer"]},
+ {n:25,ch:"The Games",t:"SOK Canvas Sphere",d:"Paint · Create · Display.",chips:["Blank canvas sphere","Paint your own design","3D display stand","All ages"]},
+ {n:26,ch:"The Games",t:"SOK Canvas Bank Sphere",d:"Kickstarter reward — paint, save, create, display.",chips:["Paint your design","Save your money","Instruction & ideas guide"]},
+ {n:27,ch:"The Games",t:"SOK Takeover",d:"The 3D spiral domination game.",chips:["Buy · Build · Upgrade · Take over","Ages 8+","2–10 players","45–90 min"]},
+ {n:28,ch:"The Games",t:"MindSphere Quest",d:"The 3D memory match challenge.",chips:["1–6 players","Double-stacking pieces","Multiple modes","6 editions"]},
+ {n:29,ch:"The Games",t:"SOK StrateoSphere",d:"Top vs. Bottom Edition — the 3D spherical strategy battle game.",chips:["2 players","Hidden ranks","Capture enemy pieces","Capture the war flag to win"]},
+ {n:30,ch:"Partners",t:"Co-Branded Tournament Series",d:"Host · Compete · Win Together.",chips:["Branded tournaments","Community engagement","Greater visibility"]}
+];
+const TRANS=["t-fade","t-left","t-circle","t-wipe","t-zoom","t-right"];
+const DUR=6500, $=s=>document.querySelector(s);
+let cur=-1, t=0, playing=true, magOn=false, layer=0, last=performance.now(), tcount=0;
+const A=$("#sA"),B=$("#sB"),slides=[A,B];
+const img=n=>`img/${n}.webp`;
+SCENES.forEach(s=>{const i=new Image();i.src=img(s.n)});
+
+/* progress bars grouped by chapter */
+const bars=$("#bars"), barEls=[];
+[...new Set(SCENES.map(s=>s.ch))].forEach(ch=>{
+  const g=document.createElement("div");g.className="grp";
+  const idx=SCENES.map((s,i)=>s.ch===ch?i:-1).filter(i=>i>=0);
+  g.style.setProperty("--n",idx.length);
+  idx.forEach(i=>{const b=document.createElement("div");b.className="bar";b.title=SCENES[i].t;b.innerHTML="<i></i>";b.onclick=()=>go(i);g.appendChild(b);barEls[i]=b});
+  bars.appendChild(g);
+});
+
+/* menu */
+const menu=$("#menu");
+function buildMenu(){
+  menu.innerHTML='<button id="close" style="position:fixed;top:14px;right:16px;font-size:26px;background:none;border:0;color:#fff;cursor:pointer">✕</button>';
+  [...new Set(SCENES.map(s=>s.ch))].forEach(ch=>{
+    menu.insertAdjacentHTML("beforeend",`<h3>${ch}</h3>`);
+    const g=document.createElement("div");g.className="grid";
+    SCENES.forEach((s,i)=>{if(s.ch!==ch)return;
+      const c=document.createElement("div");c.className="card"+(i===cur?" cur":"");
+      c.innerHTML=`<img src="img/t${s.n}.webp" alt=""><b>${s.t}</b>`;
+      c.onclick=()=>{toggleMenu(false);go(i)};g.appendChild(c)});
+    menu.appendChild(g);
+  });
+  $("#close").onclick=()=>toggleMenu(false);
+}
+function toggleMenu(open){
+  const o=open??!menu.classList.contains("open");
+  document.body.classList.toggle("menuopen",o);
+  if(o){buildMenu();menu.classList.add("open");pause()}else{menu.classList.remove("open");play()}
+}
+$("#menuBtn").onclick=()=>toggleMenu();
+
+/* scene change */
+function go(i){
+  i=(i+SCENES.length)%SCENES.length;
+  const s=SCENES[i], prev=slides[layer];
+  layer^=1; const el=slides[layer];
+  el.querySelectorAll("img").forEach(m=>m.src=img(s.n));
+  el.className="slide on "+TRANS[tcount++%TRANS.length];
+  el.style.setProperty("--kb","kb"+(i%4));
+  el.style.setProperty("--dur",(DUR/1000+1)+"s");
+  if(cur>=0){prev.className="slide out";setTimeout(()=>{if(prev!==el&&!prev.classList.contains("on"))prev.className="slide"},1200)}
+  cur=i;t=0;
+  barEls.forEach((b,k)=>{b.classList.toggle("done",k<i);b.firstChild.style.transform=k<i?"":"scaleX(0)"});
+  $("#chap").textContent=s.ch;
+  $("#count").textContent=(i+1)+" / "+SCENES.length;
+  const cap=$("#cap");cap.className="hide";void cap.offsetWidth;
+  cap.querySelector("h2").textContent=s.t;cap.querySelector("p").textContent=s.d;
+  $("#chips").innerHTML=s.chips.map((c,k)=>`<span style="--i:${k}">${c}</span>`).join("");
+  cap.className="show";
+  history.replaceState(null,"","#"+(i+1));
+}
+const next=()=>go(cur+1), prevS=()=>go(cur-1);
+function play(){playing=true;$("#play").textContent="⏸";slides.forEach(s=>s.style.animationPlayState="");document.querySelectorAll(".slide.on .fg").forEach(f=>f.style.animationPlayState="running")}
+function pause(){playing=false;$("#play").textContent="▶";document.querySelectorAll(".slide.on .fg").forEach(f=>f.style.animationPlayState="paused")}
+$("#play").onclick=()=>playing?pause():play();
+$("#next").onclick=next;$("#prev").onclick=prevS;
+
+/* clock */
+function tick(now){
+  const dt=now-last;last=now;
+  if(playing&&!magOn){
+    t+=dt;
+    const b=barEls[cur];if(b)b.firstChild.style.transform=`scaleX(${Math.min(t/DUR,1)})`;
+    if(t>=DUR)next();
+  }
+  requestAnimationFrame(tick);
+}
+
+/* stage taps: left / right quarter = nav, centre = pause */
+$("#stage").addEventListener("click",e=>{
+  if(e.target.closest("#ctl,#bars,#menuBtn,#menu"))return;
+  if(magOn)return;
+  const x=e.clientX/innerWidth;
+  if(x<.22)prevS();else if(x>.78)next();else playing?pause():play();
+});
+let sx=null;
+$("#stage").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+$("#stage").addEventListener("touchend",e=>{if(sx==null||magOn)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)(d<0?next:prevS)();sx=null});
+addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prevS();
+  else if(e.key===" "){e.preventDefault();playing?pause():play()}
+  else if(e.key.toLowerCase()==="z")toggleMag();
+  else if(e.key.toLowerCase()==="f")toggleFs();
+  else if(e.key.toLowerCase()==="c"||e.key.toLowerCase()==="m")toggleMenu();
+  else if(e.key==="Escape"){menu.classList.contains("open")&&toggleMenu(false);magOn&&toggleMag()}
+});
+
+/* magnifier lens */
+const lens=$("#lens");
+function toggleMag(){
+  magOn=!magOn;document.body.classList.toggle("mag",magOn);$("#stage").classList.toggle("nokb",magOn);
+  $("#mag").classList.toggle("act",magOn);lens.style.display="none";
+  if(magOn){document.querySelectorAll(".slide.on .fg").forEach(f=>f.style.animation="none")}
+  else{play();go(cur)}
+  if(magOn)$("#play").textContent="▶";
+}
+$("#mag").onclick=toggleMag;
+function lensMove(e){
+  if(!magOn)return;
+  const W=innerWidth,H=innerHeight,n=document.querySelector(".slide.on .fg");
+  const a=n.naturalWidth/n.naturalHeight;let iw,ih;
+  if(W/H>a){ih=H;iw=H*a}else{iw=W;ih=W/a}
+  const ox=(W-iw)/2,oy=(H-ih)/2,Z=2.6;
+  const x=e.clientX,y=e.clientY,L=lens.offsetWidth||230;
+  if(x<ox||x>ox+iw||y<oy||y>oy+ih){lens.style.display="none";return}
+  lens.style.display="block";
+  lens.style.left=(x-L/2)+"px";lens.style.top=(y-L/2)+"px";
+  lens.style.backgroundImage=`url(${n.src})`;
+  lens.style.backgroundSize=`${iw*Z}px ${ih*Z}px`;
+  lens.style.backgroundPosition=`${-((x-ox)*Z-L/2)}px ${-((y-oy)*Z-L/2)}px`;
+}
+$("#stage").addEventListener("pointermove",lensMove);
+$("#stage").addEventListener("pointerdown",lensMove);
+
+/* fullscreen */
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+$("#fs").onclick=toggleFs;
+
+/* gold dust */
+const cv=$("#fx"),cx=cv.getContext("2d");let P=[];
+function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+addEventListener("resize",rs);rs();
+for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.00006+.00002,p:Math.random()*6.28,s:Math.random()*.8+.2});
+(function dust(now){
+  const w=cv.width,h=cv.height;cx.clearRect(0,0,w,h);
+  P.forEach(p=>{
+    p.y-=p.v*16;p.x+=Math.sin(now/1500+p.p)*.0002;
+    if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+    const a=(.35+.35*Math.sin(now/600+p.p))*p.s;
+    const g=cx.createRadialGradient(p.x*w,p.y*h,0,p.x*w,p.y*h,p.r*5*devicePixelRatio);
+    g.addColorStop(0,`rgba(255,226,140,${a})`);g.addColorStop(1,"rgba(255,200,80,0)");
+    cx.fillStyle=g;cx.beginPath();cx.arc(p.x*w,p.y*h,p.r*5*devicePixelRatio,0,6.28);cx.fill();
+  });
+  requestAnimationFrame(dust);
+})(0);
+
+const start=Math.max(0,Math.min(SCENES.length-1,(parseInt(location.hash.slice(1))||1)-1));
+go(start);requestAnimationFrame(tick);
+</script>
+</body>
+</html>

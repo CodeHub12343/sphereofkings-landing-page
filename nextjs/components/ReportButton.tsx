@@ -3,13 +3,19 @@
 import { useState } from "react";
 import styled from "styled-components";
 import type { ReportSubject } from "@/lib/db/collections/safety";
+import {
+  CATEGORY_LABELS, REPORT_CATEGORIES, type ReportCategory,
+} from "@/lib/trust/moderation-policy";
 
 interface Props { subjectKind: ReportSubject; subjectId: string; label?: string; }
 
 export default function ReportButton({ subjectKind, subjectId, label = "Report" }: Props) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
-  const [category, setCategory] = useState<"harassment" | "spam" | "cheating" | "age" | "other">("harassment");
+  // child-safety.md §7: a required reason category, from the policy's
+  // own list. The options are generated so the form cannot drift from it.
+  const [category, setCategory] = useState<ReportCategory>("harassment");
+  const [alsoBlock, setAlsoBlock] = useState(false);
   const [state, setState] = useState<"idle" | "sent" | "err">("idle");
   const [err, setErr] = useState<string>("");
 
@@ -17,7 +23,7 @@ export default function ReportButton({ subjectKind, subjectId, label = "Report" 
     const res = await fetch("/api/reports", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ subjectKind, subjectId, reason, category }),
+      body: JSON.stringify({ subjectKind, subjectId, reason, category, alsoBlock }),
     });
     const data = await res.json();
     if (!res.ok) { setState("err"); setErr(data.error ?? "Report failed."); return; }
@@ -28,16 +34,19 @@ export default function ReportButton({ subjectKind, subjectId, label = "Report" 
   return (
     <Panel>
       <Row>
-        <select value={category} onChange={(e) => setCategory(e.target.value as typeof category)}>
-          <option value="harassment">Harassment</option>
-          <option value="spam">Spam</option>
-          <option value="cheating">Cheating</option>
-          <option value="age">Underage</option>
-          <option value="other">Other</option>
+        <select value={category} onChange={(e) => setCategory(e.target.value as ReportCategory)}>
+          {REPORT_CATEGORIES.map((c) => (
+            <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>
+          ))}
         </select>
       </Row>
       <textarea value={reason} onChange={(e) => setReason(e.target.value)}
                 rows={3} maxLength={500} placeholder="What happened?" />
+      <Check>
+        <input type="checkbox" checked={alsoBlock}
+               onChange={(e) => setAlsoBlock(e.target.checked)} />
+        Also block this player. They are not told.
+      </Check>
       {state === "err" && <Err>{err}</Err>}
       {state === "sent" && <Ok>Reported. Thanks.</Ok>}
       <Row>
@@ -70,6 +79,10 @@ const Primary = styled.button`
 const Secondary = styled.button`
   background:transparent;color:var(--text-muted,#a89880);border:1px solid var(--border,#2a2218);
   border-radius:5px;padding:7px 10px;font-size:12px;cursor:pointer;
+`;
+const Check = styled.label`
+  display:flex;gap:7px;align-items:center;color:var(--text-muted,#a89880);font-size:12px;cursor:pointer;
+  input{accent-color:var(--status-urgent,#ff6b7a);}
 `;
 const Err = styled.div`color:var(--status-urgent,#ff6b7a);font-size:12px;`;
 const Ok = styled.div`color:var(--status-online,#4fb07d);font-size:12px;`;

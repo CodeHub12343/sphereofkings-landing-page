@@ -13,7 +13,11 @@
 
 ## 2. Pieces
 
-- Each player starts with **28 pieces** (one row of 14 along their home row, one row of 14 along the second row from home — all on dark squares — then adjusted for the alternating square pattern to the standard "three rows" layout extended across the wider 14-column board).
+- Each player starts with **21 pieces**: the dark squares of their first three rows, seven to a
+  row, because only half the squares of each fourteen-column row are dark.
+  - **Corrected 2026-11-30** (decision row in §12). This read "28 pieces", which counted fourteen
+    squares per row instead of the seven dark ones. §12's signed starting position and the engine
+    were always right; only the tally was wrong.
   - **Owner note**: exact per-row placement to match the physical product is pinned below in §12 as "Standard Starting Position".
 - **Red** pieces move "up" the board (increasing `row`).
 - **Black** pieces move "down" the board (decreasing `row`).
@@ -49,7 +53,11 @@ The board's long dimension wraps:
 
 **Multi-jump combos may cross the seam.**
 
-- A combo that jumps from `(13, 3)` over `(14, 4)` landing on `(1, 5)` (wrapping) is legal, and if from `(1, 5)` a further jump exists, it continues.
+- A combo that jumps from `(14, 3)` over `(1, 4)` landing on `(2, 5)` (wrapping) is legal, and if from `(2, 5)` a further jump exists, it continues.
+  - **Corrected 2026-11-30.** This example previously read `(13, 3)` over `(14, 4)` landing on
+    `(1, 5)` — all three light squares under §1's convention, where a piece can never stand. The
+    rule it illustrates is unchanged; only the numbers were wrong. (`(col + row)` is odd on a dark
+    square: 14+3, 1+4 and 2+5 all are.)
 - The jumped-over piece on the seam column is captured normally.
 
 ## 7. Kinging
@@ -99,9 +107,38 @@ The board's long dimension wraps:
 | 2026-10-19 | Mid-combo kinging **does not** permit the newly-crowned king to continue jumping on the same turn | James Scott Bowser |
 | 2026-10-19 | Standard Starting Position for the 14 × 8 board: three rows of 14 pieces per player on dark squares, starting from each home row | James Scott Bowser |
 | 2026-10-19 | 40-move draw rule and threefold repetition rule as above | James Scott Bowser |
+| 2026-11-30 | §10 split is available **once per king**, and a king produced by a split is born with its split already spent — otherwise each new king could go home and make another, and the army still grows without limit, just more slowly. A split **resets** the §9 no-progress clock, because material has changed. | Repository owner, on engineering's recommendation — **pending James Scott Bowser's counter-signature** |
+| 2026-11-30 | §2's piece tally corrected from 28 to **21** a side (seven dark squares per row, three rows). Editorial; the starting position is unchanged. | Repository owner, on engineering's recommendation |
+| 2026-11-30 | §6's wrapping-combo example corrected to dark squares — `(14,3)` over `(1,4)` landing `(2,5)`. Editorial; the rule is unchanged. | Repository owner, on engineering's recommendation |
+
+> **About the 2026-11-30 rows.** They were adopted on the instruction of the repository owner, who
+> asked for the recommended option on every open item so no phase stayed blocked. The alternatives
+> considered are in [DECISIONS-PENDING.md](DECISIONS-PENDING.md) (items 3–5). They are **not**
+> James Scott Bowser's signature and do not claim to be.
 
 If a rule needs to change, add a new row with the new decision, superseding the earlier one. Do not edit historical rows.
 
 ## 13. Open Items
 
-None at Phase 0 sign-off. Any new ambiguity discovered during engine implementation goes into §12 as a new row; the engine stops advancing against this file until a row is signed.
+### Raised by engine conformance, 2026-11-25 — needs an owner decision row in §12
+
+> Written up with options and a recommendation for each in
+> [DECISIONS-PENDING.md](DECISIONS-PENDING.md).
+
+1. **Corrected 2026-11-30 — §2's piece count.** §2 said "28 pieces" a side; §12's signed row says
+   "three rows of 14 pieces per player on dark squares", which is three rows of seven dark
+   squares — **21** a side. The engine always implemented §12 (21 a side, 42 on the board). §2 now
+   reads 21.
+
+2. **Resolved 2026-11-30 — §10 "Stacked King Returns Home".** Built 2026-11-25, and both open
+   questions are now settled by the decision row in §12:
+   - **Repeatability:** once per king, and a king produced by a split is born with its split
+     spent. Without that second half the rule is still an unbounded source of kings.
+   - **The no-progress clock:** a split resets it, because material has changed.
+
+3. **Corrected 2026-11-30 — §6's worked example used light squares.** The combo example "(13,3)
+   over (14,4) landing (1,5)" sat on light squares under §1's convention, where a piece can never
+   stand, while §6's other example "(14,3) → (1,4)" sat on dark ones. The rule was always
+   unambiguous; only the numbers were wrong. Now "(14,3) over (1,4) landing (2,5)".
+
+None outstanding at Phase 0 sign-off. Any new ambiguity discovered during engine implementation goes into §12 as a new row; the engine stops advancing against this file until a row is signed.

@@ -43,6 +43,28 @@ export type SponsorshipActivity = {
   createdBy?: string;
 };
 
+/**
+ * The three game boards a sponsor chose, and whether they have shipped.
+ *
+ * Recorded against the sponsorship so fulfilment can see what to send
+ * without asking anyone. Boards are stored by catalog id AND by the
+ * name as it read at the time, so a later catalog rename cannot change
+ * what a sponsor is owed.
+ */
+export type SponsorBoardChoice = {
+  boardId: string;
+  boardName: string;
+  chosenISO: string;
+};
+
+export type SponsorBoardFulfilment = {
+  recordedISO: string;
+  recordedBy: string;
+  carrier?: string;
+  tracking?: string;
+  note?: string;
+};
+
 export type SponsorshipBrandAssets = {
   logoUrl?: string;
   description?: string;
@@ -88,6 +110,10 @@ export type StoredSponsorship = {
   activities?: SponsorshipActivity[];
   brandAssets?: SponsorshipBrandAssets;
   magicLink?: SponsorMagicLink;
+  // The three included game boards (added to the package 2026-12-17).
+  // Absent until the sponsor chooses; fulfilment absent until shipped.
+  boardChoices?: SponsorBoardChoice[];
+  boardFulfilment?: SponsorBoardFulfilment;
 };
 
 const COLLECTION = "sponsorships";
@@ -398,6 +424,72 @@ export async function removeSponsorshipActivity(
     updatedISO: now,
   };
   await fileWriteAll(rows);
+}
+
+/**
+ * Record the sponsor's board selection.
+ *
+ * Writes the whole list in one update, so a sponsor cannot end up with
+ * a half-saved choice. Refuses anything other than the agreed count:
+ * fulfilment should never have to guess how many to send.
+ */
+export async function setSponsorBoardChoices(
+  ref: string,
+  choices: SponsorBoardChoice[],
+  expectedCount: number,
+): Promise<StoredSponsorship | null> {
+  if (choices.length !== expectedCount) {
+    throw new Error(`A sponsorship includes exactly ${expectedCount} boards.`);
+  }
+  const ids = new Set(choices.map((c) => c.boardId));
+  if (ids.size !== choices.length) {
+    throw new Error("Choose three different boards.");
+  }
+  const now = new Date().toISOString();
+  if (hasMongo()) {
+    await ensureMongo();
+    const col = await getCollection<StoredSponsorship>(COLLECTION);
+    await col.updateOne({ ref }, { $set: { boardChoices: choices, updatedISO: now } });
+    return findSponsorshipByRef(ref);
+  }
+  const rows = await fileReadAll();
+  const row = rows.find((r) => r.ref === ref);
+  if (!row) return null;
+  row.boardChoices = choices;
+  row.updatedISO = now;
+  await fileWriteAll(rows);
+  return row;
+}
+
+/** Record that a sponsor's boards have been dispatched. */
+export async function setSponsorBoardFulfilment(
+  ref: string,
+  fulfilment: SponsorBoardFulfilment,
+): Promise<StoredSponsorship | null> {
+  const now = new Date().toISOString();
+  if (hasMongo()) {
+    await ensureMongo();
+    const col = await getCollection<StoredSponsorship>(COLLECTION);
+    await col.updateOne({ ref }, { $set: { boardFulfilment: fulfilment, updatedISO: now } });
+    return findSponsorshipByRef(ref);
+  }
+  const rows = await fileReadAll();
+  const row = rows.find((r) => r.ref === ref);
+  if (!row) return null;
+  row.boardFulfilment = fulfilment;
+  row.updatedISO = now;
+  await fileWriteAll(rows);
+  return row;
+}
+
+/**
+ * Paid sponsorships whose boards still need attention — either the
+ * sponsor has not chosen yet, or they have and nothing has shipped.
+ * This is the fulfilment queue.
+ */
+export async function listBoardFulfilmentQueue(): Promise<StoredSponsorship[]> {
+  const all = await listSponsorships();
+  return all.filter((r) => r.state === "paid" && !r.boardFulfilment);
 }
 
 export async function updateSponsorBrandAssets(

@@ -15,12 +15,45 @@ export interface PlayerProfile {
   yearOfBirth: number;    // for isMinor derivation; see ADR-0005
   isMinor: boolean;       // true at signup if under 18 at account creation
   consentStatus: "none" | "parental-pending" | "parental-granted";
+  /**
+   * Which capability scopes the parent approved, mirrored from the
+   * consent record so a gate does not need a second query.
+   * child-safety.md §3, clarified 2026-11-30.
+   */
+  consentScopes?: string[];
+  /**
+   * When the account holder proved they own this address by following a
+   * link sent to it. This is what raises an account to the "email"
+   * trust level — before it existed the level was reachable only
+   * through parental consent, which no adult ever does, so anything
+   * gated there was closed to every adult on the platform.
+   */
+  emailConfirmedAt?: string;
+  /** One-time token for the confirmation link, cleared once used. */
+  emailConfirmToken?: string;
+  emailConfirmSentAt?: string;
+  /**
+   * Chosen board skin. Only applied if the account still holds the
+   * matching `skin.*` entitlement — see effectiveSkin() in
+   * lib/store/gates.ts, which falls back to the classic board.
+   */
+  boardSkin?: string;
   publicProfile: boolean; // defaults false for minors, true for adults
   achievements: string[]; // array of achievement slugs earned
   bio?: string;
   region?: "global" | "na" | "sa" | "eu" | "africa" | "asia" | "oceania";
   createdAt: string;
   lastLoginAt?: string;
+  /**
+   * Denormalised mirror of the strongest live sanction, maintained by
+   * lib/trust/sanctions.ts. It exists so currentPlayer() can refuse a
+   * banned or suspended session with ZERO extra database reads — a
+   * session cookie is stateless and would otherwise outlive the ban.
+   * The authoritative rows are in `playerSanctions`.
+   */
+  accountStatus?: "active" | "suspended" | "banned";
+  /** When a suspension lapses. Absent for an indefinite ban. */
+  restrictedUntil?: string;
 }
 
 export interface Ranking {

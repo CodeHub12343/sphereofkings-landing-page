@@ -13,26 +13,26 @@ export default function AppSkeleton({ variant = "list" }: { variant?: Variant })
     <Main aria-busy="true" aria-label="Loading" $wide={variant === "game"}>
       {variant === "home" && (
         <>
-          <Row><Block w="55%" h={34} /><Block w={150} h={48} r={10} /></Row>
-          <Block w="30%" h={12} mt={26} />
-          <Block h={46} r={12} mt={12} />
-          <Stack>{[0, 1, 2].map((i) => <Block key={i} h={80} r={16} />)}</Stack>
-          <Block w="30%" h={12} mt={26} />
-          <Block h={86} r={16} mt={12} />
+          <Row><Block $w="55%" $h={34} /><Block $w={150} $h={48} $r={10} /></Row>
+          <Block $w="30%" $h={12} $mt={26} />
+          <Block $h={46} $r={12} $mt={12} />
+          <Stack>{[0, 1, 2].map((i) => <Block key={i} $h={80} $r={16} />)}</Stack>
+          <Block $w="30%" $h={12} $mt={26} />
+          <Block $h={86} $r={16} $mt={12} />
         </>
       )}
       {variant === "list" && (
         <>
-          <Block w="45%" h={30} />
-          <Block w="70%" h={14} mt={10} />
-          <Stack>{[0, 1, 2, 3, 4].map((i) => <Block key={i} h={64} r={12} />)}</Stack>
+          <Block $w="45%" $h={30} />
+          <Block $w="70%" $h={14} $mt={10} />
+          <Stack>{[0, 1, 2, 3, 4].map((i) => <Block key={i} $h={64} $r={12} />)}</Stack>
         </>
       )}
       {variant === "game" && (
         <>
-          <Row><Block w="40%" h={22} /><Block w={70} h={28} r={14} /></Row>
-          <Block w="35%" h={14} mt={12} />
-          <Block w={220} h={34} r={10} mt={12} />
+          <Row><Block $w="40%" $h={22} /><Block $w={70} $h={28} $r={14} /></Row>
+          <Block $w="35%" $h={14} $mt={12} />
+          <Block $w={220} $h={34} $r={10} $mt={12} />
           <Board />
         </>
       )}
@@ -63,12 +63,16 @@ const Stack = styled.div`
   gap: 10px;
   margin-top: 18px;
 `;
-const Block = styled.div<{ w?: number | string; h: number; r?: number; mt?: number }>`
-  width: ${(p) => (typeof p.w === "number" ? `${p.w}px` : p.w ?? "100%")};
+/* Transient props ($-prefixed). Without the prefix styled-components
+   forwards w/h/mt straight to the <div>, which React rejects as unknown
+   attributes — it logged three warnings for every skeleton block on
+   every page that rendered one. */
+const Block = styled.div<{ $w?: number | string; $h: number; $r?: number; $mt?: number }>`
+  width: ${(p) => (typeof p.$w === "number" ? `${p.$w}px` : p.$w ?? "100%")};
   max-width: 100%;
-  height: ${(p) => p.h}px;
-  margin-top: ${(p) => p.mt ?? 0}px;
-  border-radius: ${(p) => p.r ?? 6}px;
+  height: ${(p) => p.$h}px;
+  margin-top: ${(p) => p.$mt ?? 0}px;
+  border-radius: ${(p) => p.$r ?? 6}px;
   background: linear-gradient(90deg, #15110c, #1f1912, #15110c);
   animation: ${pulse} 1.4s ease-in-out infinite;
   @media (prefers-reduced-motion: reduce) { animation: none; }

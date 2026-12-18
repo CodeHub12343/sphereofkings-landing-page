@@ -8,7 +8,10 @@ import { findPlayerByUsername, GameId } from "@/lib/db/collections/players";
 import { initialState } from "@/lib/realtime/match-engine";
 import { broadcast, matchChannel } from "@/lib/realtime/pusher";
 import { pushNotification } from "@/lib/notifications";
-import { canSendChallenges, canReceiveChallenges, minorGateMessage } from "@/lib/safety-gates";
+import { guardPlayer } from "@/lib/trust/guard";
+import { evaluate } from "@/lib/trust/policy";
+import { loadTrustState } from "@/lib/trust/state";
+import { isBlockedEitherWay } from "@/lib/db/collections/trust";
 
 export const runtime = "nodejs";
 
@@ -47,12 +50,25 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "cannot challenge yourself" }, { status: 400 });
   }
 
-  if (!canSendChallenges(me)) {
-    return NextResponse.json({ error: minorGateMessage("send challenges") }, { status: 403 });
-  }
-  if (!canReceiveChallenges(opp)) {
+  // The challenger's own gates (consent, sanctions, trust level).
+  const g = await guardPlayer(me, "send-challenge");
+  if (!g.ok) return g.response;
+
+  // The opponent's gates. The refusal is deliberately vague: a
+  // challenger must not be able to probe another account's sanction or
+  // consent state by sending challenges.
+  const oppTrust = await loadTrustState(opp);
+  if (evaluate(oppTrust, "accept-challenge")) {
     return NextResponse.json(
-      { error: "That player cannot receive challenges yet (account pending parental consent)." },
+      { error: "That player is not accepting challenges right now." },
+      { status: 403 },
+    );
+  }
+
+  // Blocks are symmetric in effect: either direction stops the invite.
+  if (await isBlockedEitherWay(me.id, opp.id)) {
+    return NextResponse.json(
+      { error: "That player is not accepting challenges right now." },
       { status: 403 },
     );
   }

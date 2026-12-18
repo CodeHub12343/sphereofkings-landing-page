@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { currentPlayer } from "@/lib/auth/player-session";
 import { leaveQueue, queueStatus, searchForMatch, searchingCounts } from "@/lib/db/collections/matchmaking";
 import type { GameId } from "@/lib/db/collections/players";
-import { canSendChallenges, minorGateMessage } from "@/lib/safety-gates";
+import { guardPlayer } from "@/lib/trust/guard";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,9 +30,8 @@ export async function POST(req: Request) {
   if (body.game !== "royal-checkers" && body.game !== "imperial-kings") {
     return NextResponse.json({ error: "bad game" }, { status: 400 });
   }
-  if (!canSendChallenges(me)) {
-    return NextResponse.json({ error: minorGateMessage("play online matches") }, { status: 403 });
-  }
+  const g = await guardPlayer(me, "play-online");
+  if (!g.ok) return g.response;
   return NextResponse.json(await searchForMatch(me, body.game));
 }
 

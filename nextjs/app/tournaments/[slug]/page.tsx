@@ -8,6 +8,8 @@ import { currentPlayer } from "@/lib/auth/player-session";
 import FeaturePage from "@/components/feature/FeaturePage";
 import { FCard, FSectionTitle, FChip } from "@/components/feature/primitives";
 import RegisterButton from "./RegisterButton";
+import { CURRENT_TERMS_VERSION, isPaidEvent, money } from "@/lib/tournaments/legal";
+import { NO_CASH_SENTENCE } from "@/lib/tournaments/awards";
 import BracketView from "./BracketView";
 
 export const dynamic = "force-dynamic";
@@ -38,13 +40,87 @@ export default async function TournamentDetail(
       title={t.name}
       subtitle={<>Status: <FChip $tone={t.status === "active" ? "success" : t.status === "registration" ? "gold" : "muted"}>{t.status}</FChip>{"  "}Starts {new Date(t.startsAt).toLocaleString()}</>}
       action={me && (t.status === "registration" || t.status === "upcoming") ? (
-        <RegisterButton slug={t.slug} alreadyRegistered={!!myEntry} status={t.status} />
+        <RegisterButton
+          slug={t.slug}
+          alreadyRegistered={!!myEntry && myEntry.status !== "withdrawn" && myEntry.payment !== "pending"}
+          status={t.status}
+          entryFeeMinor={t.entryFeeMinor ?? 0}
+          termsVersion={t.termsVersion ?? CURRENT_TERMS_VERSION}
+          awaitingPayment={myEntry?.payment === "pending"}
+          freeEntryAvailable={!!t.freeEntryAvailable}
+        />
       ) : undefined}
     >
       <Link href="/tournaments" style={{ color: "var(--gold,#c9a227)", textDecoration: "none",
                                          fontSize: 14, display: "inline-block", marginBottom: 20 }}>
         ← All tournaments
       </Link>
+
+      {/* The commercial and legal frame of the event, stated before the
+          bracket or the player list — someone deciding whether to enter
+          needs the fee, the prize and the eligibility bar first. */}
+      {/* ADR-0003: a free event's non-cash prizes belong on the listing,
+          not only in the rules document. Before the award model this
+          block did not render at all for a free event, so the five
+          prizes the ADR promises were invisible to the person deciding
+          whether to enter. */}
+      {(isPaidEvent(t) || (t.prizePoolMinor ?? 0) > 0 || t.prizeDescription ||
+        (t.awardTable?.length ?? 0) > 0) && (
+        <section style={{ marginBottom: 28 }}>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
+            <FChip $tone={isPaidEvent(t) ? "gold" : "success"}>
+              {isPaidEvent(t) ? `Entry ${money(t.entryFeeMinor ?? 0)}` : "Free entry"}
+            </FChip>
+            {(t.prizePoolMinor ?? 0) > 0 && (
+              <FChip $tone="gold">Prize pool {money(t.prizePoolMinor ?? 0)}</FChip>
+            )}
+            {t.eligibility?.verifiedOnly && <FChip $tone="info">Verified players only</FChip>}
+            <FChip $tone="info">{t.eligibility?.minAge ?? 13}+</FChip>
+            {t.freeEntryAvailable && <FChip $tone="success">Free entry route available</FChip>}
+          </div>
+          {t.prizeTable && (t.prizePoolMinor ?? 0) > 0 && (
+            <ul style={{ listStyle: "none", margin: "0 0 10px", padding: 0, display: "flex",
+                         gap: 14, flexWrap: "wrap" }}>
+              {t.prizeTable.map((slot) => (
+                <li key={slot.place} style={{ fontSize: 13, color: "var(--text-muted)" }}>
+                  <strong style={{ color: "var(--gold-light,#f0c040)" }}>
+                    {ordinal(slot.place)}
+                  </strong>{" "}
+                  {money(Math.floor(((t.prizePoolMinor ?? 0) * slot.shareBps) / 10000))}
+                </li>
+              ))}
+            </ul>
+          )}
+          {(t.awardTable?.length ?? 0) > 0 && (t.prizePoolMinor ?? 0) === 0 && (
+            <ul style={{ listStyle: "none", margin: "0 0 10px", padding: 0, display: "flex",
+                         flexDirection: "column", gap: 6 }}>
+              {t.awardTable!.slice().sort((a, b) => a.place - b.place).map((slot) => (
+                <li key={slot.place} style={{ fontSize: 13.5, color: "var(--text,#f5f0e8)" }}>
+                  <strong style={{ color: "var(--gold-light,#f0c040)" }}>
+                    {ordinal(slot.place)}
+                  </strong>{" "}
+                  {slot.awards.map((a) => a.label).join(" · ")}
+                </li>
+              ))}
+            </ul>
+          )}
+          {(t.awardTable?.length ?? 0) > 0 && (t.prizePoolMinor ?? 0) === 0 && (
+            <p style={{ margin: "0 0 8px", fontSize: 12.5, color: "var(--text-muted,#a89880)" }}>
+              {NO_CASH_SENTENCE}
+            </p>
+          )}
+          {t.prizeDescription && (
+            <p style={{ margin: "0 0 8px", fontSize: 13.5, color: "var(--text,#f5f0e8)" }}>
+              {t.prizeDescription}
+              {t.prizeSponsor ? ` — supported by ${t.prizeSponsor}` : ""}
+            </p>
+          )}
+          <Link href={`/tournaments/${t.slug}/rules`}
+                style={{ fontSize: 13, color: "var(--gold-light,#f0c040)" }}>
+            Read the official rules, eligibility and prize terms →
+          </Link>
+        </section>
+      )}
 
       {t.description && (
         <p style={{ color: "var(--text,#f5f0e8)", maxWidth: 760, fontSize: 15,
@@ -109,4 +185,10 @@ export default async function TournamentDetail(
       )}
     </FeaturePage>
   );
+}
+
+function ordinal(n: number): string {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
 }

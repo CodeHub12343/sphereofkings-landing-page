@@ -2,11 +2,13 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Wrap } from "@/components/shared";
 import SponsorAdminEditor from "@/components/admin/SponsorAdminEditor";
+import SponsorBoardsAdmin from "@/components/admin/SponsorBoardsAdmin";
 import { findSponsorshipByRef } from "@/lib/db/collections/sponsorships";
 import {
   CAMPAIGN_DAYS,
   COMMITMENTS,
   KICKSTARTER_LAUNCH_DATE,
+  SPONSOR_BOARD_COUNT,
   tier as tierOf,
 } from "@/lib/sponsorship";
 
@@ -81,6 +83,23 @@ export default async function AdminSponsorshipDetailPage({
           activities={activities}
           brandAssets={row.brandAssets ?? {}}
         />
+
+        <div style={{ marginTop: 20 }}>
+          <SponsorBoardsAdmin
+            sponsorshipRef={row.ref}
+            paid={row.state === "paid"}
+            count={SPONSOR_BOARD_COUNT}
+            chosen={row.boardChoices ?? []}
+            shipped={row.boardFulfilment
+              ? {
+                  recordedISO: row.boardFulfilment.recordedISO,
+                  recordedBy: row.boardFulfilment.recordedBy,
+                  carrier: row.boardFulfilment.carrier,
+                  tracking: row.boardFulfilment.tracking,
+                }
+              : undefined}
+          />
+        </div>
       </Wrap>
     </section>
   );

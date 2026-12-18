@@ -67,7 +67,7 @@ export default function ShopLayout({ products }: { products: Product[] }) {
         <Section id="shop">
           <Wrap>
             <SectionEyebrow>Kickstarter Rewards</SectionEyebrow>
-            <Heading>Seven games. One royal sphere.</Heading>
+            <Heading as="h1">Seven games. One royal sphere.</Heading>
             <Lede>
               Every reward below ships through our Kickstarter campaign.
               Browse the lineup, then back the campaign to lock in your

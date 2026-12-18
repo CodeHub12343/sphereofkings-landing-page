@@ -6,7 +6,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:contests": "node scripts/contest-smoke.mjs && node scripts/contest-selection-smoke.mjs && node scripts/concept-smoke.mjs",
+    "test:outreach": "npx --yes tsx scripts/outreach-smoke.mjs",
+    "test:licensing": "npx --yes tsx scripts/licensing-smoke.mjs",
+    "test:seo": "npx --yes tsx scripts/seo-sweep.mjs",
+    "test:a11y": "npx --yes tsx scripts/a11y-sweep.mjs",
+    "test:pages": "npx --yes tsx scripts/page-sweep.mjs",
+    "test:hardening": "npx --yes tsx scripts/hardening-smoke.mjs",
+    "test:brand-portal": "npx --yes tsx scripts/brand-portal-smoke.mjs",
+    "test:partners": "npx --yes tsx scripts/partner-smoke.mjs",
+    "build:downloads": "node ../docs/outreach/build-downloads.mjs",
+    "test:engines": "npx --yes tsx lib/games/spherical-puzzle/jigsaw.test.mjs",
+    "test:rules": "npx --yes tsx lib/games/royal-checkers/conformance.test.mjs && npx --yes tsx lib/games/imperial-kings/conformance.test.mjs && npx --yes tsx lib/trust/conformance.test.mjs && npx --yes tsx lib/trust/moderation.test.mjs && npx --yes tsx lib/video/conformance.test.mjs && npx --yes tsx lib/tournaments/conformance.test.mjs && npx --yes tsx lib/store/conformance.test.mjs && npx --yes tsx lib/merch/conformance.test.mjs && npx --yes tsx lib/games/mindsphere-quest/conformance.test.mjs && npx --yes tsx lib/games/coverage.test.mjs && npx --yes tsx lib/contests/draw.test.mjs && npx --yes tsx lib/contests/criteria.test.mjs && npx --yes tsx lib/creator-kingdom/board-programme.test.mjs && npx --yes tsx lib/sponsorship-boards.test.mjs && npx --yes tsx lib/licensing/studio.test.mjs && npx --yes tsx lib/licensing/brand-portal.test.mjs && npx --yes tsx lib/spherical-imagery.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:brand-public": "cross-env NODE_OPTIONS=--conditions=react-server npx --yes tsx scripts/brand-public-smoke.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -34,6 +48,7 @@
     "@types/styled-components": "5.1.34",
     "cross-env": "^10.1.0",
     "playwright": "^1.64.1",
+    "tsx": "^4.23.0",
     "typescript": "5.6.3"
   }
 }

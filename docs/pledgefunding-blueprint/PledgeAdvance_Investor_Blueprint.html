@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pledge Advance — Investor Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+  :root{
+    --bone:#F2EFE9;
+    --bone-2:#E7E2D8;
+    --ink:#131312;
+    --ink-2:#2B2A26;
+    --soft:#5C5A52;
+    --mute:#918E84;
+    --lime:#D9F94F;
+    --lime-d:#9FB82A;
+    --rust:#C4512C;
+    --rust-bg:#FBEDE8;
+    --forest:#1C3D31;
+    --forest-bg:#E8EFEA;
+    --paper:#FFFFFF;
+
+    --serif:'Instrument Serif', 'Times New Roman', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+
+  html{ scroll-behavior:smooth }
+  body{
+    font-family:var(--sans); background:var(--bone); color:var(--ink-2);
+    line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+
+  .shell{ max-width:1080px; margin:0 auto; padding:0 28px }
+  .narrow{ max-width:760px }
+
+  /* ═══ TYPE PRIMITIVES ═══ */
+  .eyebrow{
+    font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--mute);
+  }
+  .eyebrow.on{ color:var(--lime-d) }
+  .eyebrow.lt{ color:var(--lime) }
+
+  h1,h2,h3,.disp{ font-family:var(--serif); font-weight:400; letter-spacing:-.015em; line-height:1.02 }
+
+  /* ═══ COVER ═══ */
+  .cover{
+    background:var(--ink); color:var(--bone); min-height:94vh;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:44px 0 46px; position:relative; overflow:hidden;
+  }
+  .cover::before{
+    content:""; position:absolute; width:760px; height:760px; right:-280px; top:-300px;
+    background:radial-gradient(circle, rgba(217,249,79,.13) 0%, transparent 62%);
+    pointer-events:none;
+  }
+  .cover > *{ position:relative; z-index:2 }
+  .cv-top{ display:flex; justify-content:space-between; align-items:center; gap:20px }
+  .cv-logo{ display:flex; align-items:center; gap:11px; font-family:var(--mono);
+    font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--bone) }
+  .cv-logo .bead{ width:13px; height:13px; background:var(--lime); border-radius:50% }
+  .cv-date{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--mute) }
+
+  .cv-mid h1{
+    font-size:clamp(68px,13.5vw,168px); line-height:.86; color:var(--bone);
+    letter-spacing:-.045em;
+  }
+  .cv-mid h1 em{ font-style:italic; color:var(--lime) }
+  .cv-thesis{
+    font-size:clamp(19px,2.3vw,27px); line-height:1.38; color:#BFBCB2; max-width:720px;
+    margin-top:34px; font-weight:300;
+  }
+  .cv-thesis b{ color:var(--bone); font-weight:600 }
+  .cv-thesis .hl{
+    color:var(--ink); background:var(--lime); font-weight:600;
+    padding:1px 8px; border-radius:3px; box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+
+  /* says plainly what the document is, and what it is not */
+  .cv-clarify{ margin-top:38px; border-left:3px solid var(--lime); padding:4px 0 4px 20px }
+  .cv-clarify .row{ display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; margin-bottom:9px }
+  .cv-clarify .k{ font-family:var(--mono); font-size:9.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--mute); min-width:150px }
+  .cv-clarify .v{ font-size:17px; font-weight:600; color:var(--bone) }
+  .cv-clarify .v em{ font-style:normal; color:var(--lime) }
+  .cv-clarify .not{ margin-top:14px; font-size:14px; line-height:1.6; color:#9D9A91; font-weight:300 }
+  .cv-clarify .not b{ color:#BFBCB2; font-weight:600 }
+
+  .cv-foot{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+    border-top:1px solid rgba(242,239,233,.16); padding-top:24px }
+  .cv-foot .k{ font-family:var(--mono); font-size:9.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--mute); margin-bottom:7px }
+  .cv-foot .v{ font-size:15px; font-weight:600; color:var(--bone); line-height:1.3 }
+
+  /* ═══ SNAPSHOT STRIP ═══ */
+  .strip{ background:var(--lime); color:var(--ink); padding:40px 0 44px }
+  .strip .hd{ display:flex; align-items:baseline; gap:16px; margin-bottom:26px }
+  .strip .hd .eyebrow{ color:#5C6B12 }
+  .strip-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(19,19,18,.17) }
+  .sq{ background:var(--lime); padding:20px 20px 22px }
+  .sq .k{ font-family:var(--mono); font-size:9.5px; letter-spacing:.18em;
+    text-transform:uppercase; color:#5C6B12; margin-bottom:8px }
+  .sq .v{ font-size:16px; font-weight:600; line-height:1.35; color:var(--ink) }
+  .sq .v small{ font-size:12.5px; font-weight:500; opacity:.62; display:block; margin-top:3px }
+
+  /* ═══ SECTIONS ═══ */
+  .sec{ padding:92px 0 }
+  .sec.dark{ background:var(--ink); color:#C9C6BD }
+  .sec.dark h2,.sec.dark h3,.sec.dark .big{ color:var(--bone) }
+  .sec.dark .card{ background:#1D1D1A; border-color:#32312C }
+  .sec.dark p{ color:#AEABA2 }
+  .sec.paper{ background:var(--paper) }
+
+  .sec-hd{ display:flex; gap:34px; align-items:flex-start; margin-bottom:46px }
+  .sec-no{
+    font-family:var(--serif); font-size:120px; line-height:.72; flex:none;
+    color:transparent; -webkit-text-stroke:1.5px var(--ink); opacity:.3;
+    letter-spacing:-.04em;
+  }
+  .sec.dark .sec-no{ -webkit-text-stroke-color:var(--lime); opacity:.55 }
+  .sec-hd .tx{ padding-top:6px }
+  .sec-hd h2{ font-size:clamp(40px,5.6vw,64px); margin-top:9px; letter-spacing:-.03em }
+  .sec-hd h2 em{ font-style:italic; color:var(--rust) }
+  .sec.dark .sec-hd h2 em{ color:var(--lime) }
+  .sec-hd .sub{ font-size:17px; color:var(--soft); margin-top:14px; max-width:540px; font-weight:300 }
+  .sec.dark .sec-hd .sub{ color:var(--mute) }
+
+  /* ═══ CONTENT ═══ */
+  .lede{
+    font-family:var(--serif); font-size:clamp(26px,3.4vw,38px); line-height:1.22;
+    color:var(--ink); letter-spacing:-.02em; margin-bottom:28px; max-width:820px;
+  }
+  .sec.dark .lede{ color:var(--bone) }
+  .lede em{ font-style:italic; color:var(--rust) }
+  .sec.dark .lede em{ color:var(--lime) }
+
+  .body{ font-size:17px; line-height:1.68; color:var(--soft); max-width:680px; margin-bottom:18px; font-weight:300 }
+  .body:last-child{ margin-bottom:0 }
+  .body strong{ color:var(--ink); font-weight:600 }
+  .sec.dark .body strong{ color:var(--bone) }
+
+  .card{
+    background:var(--paper); border:1px solid var(--bone-2); border-radius:3px;
+    padding:30px 32px; margin-bottom:18px;
+  }
+  .card.flat{ background:transparent; border:none; padding:0 }
+  .card h3{ font-size:28px; margin-bottom:16px; letter-spacing:-.02em }
+  .card h4{ font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--rust); margin:28px 0 14px }
+  .card h4:first-child{ margin-top:0 }
+  .sec.dark .card h4{ color:var(--lime) }
+
+  /* lists */
+  ul.ls{ list-style:none }
+  ul.ls li{
+    position:relative; padding:14px 0 14px 34px; font-size:15.5px; color:var(--soft);
+    border-bottom:1px solid var(--bone-2); font-weight:300; line-height:1.6;
+  }
+  .sec.dark ul.ls li{ border-color:#32312C; color:#AEABA2 }
+  ul.ls li:last-child{ border-bottom:none }
+  ul.ls li::before{
+    content:counter(li,decimal-leading-zero); counter-increment:li;
+    position:absolute; left:0; top:15px; font-family:var(--mono); font-size:10px;
+    color:var(--lime-d); letter-spacing:.06em; font-weight:700;
+  }
+  ul.ls{ counter-reset:li }
+  ul.ls li strong{ color:var(--ink); font-weight:600 }
+  .sec.dark ul.ls li strong{ color:var(--bone) }
+
+  ul.plain{ list-style:none }
+  ul.plain li{ position:relative; padding:12px 0 12px 26px; font-size:15.5px; color:var(--soft);
+    border-bottom:1px solid var(--bone-2); font-weight:300 }
+  ul.plain li:last-child{ border-bottom:none }
+  ul.plain li::before{ content:""; position:absolute; left:0; top:21px; width:12px; height:1.5px;
+    background:var(--rust) }
+  ul.plain li strong{ color:var(--ink); font-weight:600 }
+  .sec.dark ul.plain li{ border-color:#32312C; color:#AEABA2 }
+  .sec.dark ul.plain li::before{ background:var(--lime) }
+  .sec.dark ul.plain li strong{ color:var(--bone) }
+
+  /* ═══ TAGS ═══ */
+  .tag{
+    display:inline-block; font-family:var(--mono); font-size:8.5px; font-weight:700;
+    letter-spacing:.14em; padding:3px 7px; border-radius:2px; text-transform:uppercase;
+    vertical-align:2px; white-space:nowrap;
+  }
+  .t-con{ background:var(--forest); color:var(--lime) }
+  .t-pro{ background:var(--bone-2); color:var(--ink-2) }
+  .t-mod{ background:transparent; color:var(--soft); border:1px solid var(--mute) }
+  .t-opn{ background:var(--rust); color:#fff }
+
+  .keyline{ display:flex; flex-wrap:wrap; gap:12px 26px; align-items:center;
+    padding:18px 0; border-top:1px solid var(--bone-2); border-bottom:1px solid var(--bone-2);
+    font-size:12.5px; color:var(--soft); font-weight:300 }
+
+  /* ═══ BIG STATS ═══ */
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--bone-2);
+    border:1px solid var(--bone-2); margin:26px 0 }
+  .st{ background:var(--paper); padding:28px 20px }
+  .sec.dark .st{ background:#1D1D1A }
+  .st .n{ font-family:var(--serif); font-size:52px; line-height:.9; color:var(--ink);
+    letter-spacing:-.04em }
+  .sec.dark .st .n{ color:var(--lime) }
+  .st .l{ font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--mute); margin-top:12px; line-height:1.5 }
+
+  /* ═══ FIGURES ═══ */
+  .fig{ margin:34px 0 }
+  .fig .cap{ font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--mute); margin-bottom:18px }
+  .fig svg{ width:100%; height:auto; display:block }
+  .fig .hint{ display:none; font-family:var(--mono); font-size:9px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--mute); margin-top:10px }
+
+  /* ═══ TABLES ═══ */
+  .tw{ overflow-x:auto; margin:26px 0; -webkit-overflow-scrolling:touch }
+  table{ width:100%; border-collapse:collapse; min-width:460px }
+  thead th{
+    font-family:var(--mono); font-size:9.5px; font-weight:500; letter-spacing:.17em;
+    text-transform:uppercase; color:var(--mute); padding:0 14px 13px; text-align:left;
+    border-bottom:1.5px solid var(--ink); white-space:nowrap;
+  }
+  thead th:first-child{ padding-left:0 }
+  thead th:not(:first-child){ text-align:right }
+  thead th:last-child{ padding-right:0 }
+  .sec.dark thead th{ border-color:var(--lime); color:var(--mute) }
+  tbody td{ padding:15px 14px; border-bottom:1px solid var(--bone-2); font-size:15px;
+    color:var(--soft); font-weight:300 }
+  tbody td:first-child{ padding-left:0 }
+  tbody td:last-child{ padding-right:0 }
+  tbody td:not(:first-child){ text-align:right; font-family:var(--mono); font-size:13.5px;
+    font-variant-numeric:tabular-nums }
+  tbody td strong{ color:var(--ink); font-weight:600 }
+  .sec.dark tbody td{ border-color:#32312C; color:#AEABA2 }
+  .sec.dark tbody td strong{ color:var(--bone) }
+  tbody tr.hi td{ background:var(--lime); color:var(--ink); font-weight:600; border-bottom:none }
+  tbody tr.hi td strong{ color:var(--ink) }
+  tbody tr.bad td{ color:var(--rust); font-weight:600 }
+  .note{ font-family:var(--sans); font-size:13px; color:var(--mute); line-height:1.65;
+    margin-top:14px; font-weight:300; max-width:700px }
+  .note strong{ color:var(--soft); font-weight:600 }
+
+  /* ═══ FLOW BLOCKS ═══ */
+  .flows{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--bone-2);
+    border:1px solid var(--bone-2); margin:28px 0 }
+  .fl{ background:var(--paper); padding:30px 28px; position:relative }
+  .fl.on{ background:var(--ink); color:var(--bone) }
+  .fl .fn{ font-family:var(--mono); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--mute) }
+  .fl.on .fn{ color:var(--lime) }
+  .fl .ft{ font-family:var(--serif); font-size:34px; margin:10px 0 12px; color:var(--ink);
+    letter-spacing:-.025em; line-height:1 }
+  .fl.on .ft{ color:var(--bone) }
+  .fl .fd{ font-size:14.5px; color:var(--soft); font-weight:300; line-height:1.6 }
+  .fl.on .fd{ color:#AEABA2 }
+
+  /* ═══ MILESTONES ═══ */
+  .ms{ display:flex; gap:30px; padding:30px 0; border-bottom:1px solid #32312C }
+  .ms:last-child{ border-bottom:none }
+  .ms .mn{ font-family:var(--serif); font-size:46px; line-height:.8; color:transparent;
+    -webkit-text-stroke:1.2px var(--lime); flex:none; width:68px; letter-spacing:-.04em }
+  .ms.now .mn{ color:var(--lime); -webkit-text-stroke:0 }
+  .ms .mw{ font-family:var(--mono); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--lime); margin-bottom:7px }
+  .ms .mt{ font-family:var(--serif); font-size:28px; color:var(--bone); letter-spacing:-.02em;
+    line-height:1.05 }
+  .ms .md{ font-size:15px; color:#AEABA2; margin-top:11px; font-weight:300; line-height:1.6;
+    max-width:600px }
+
+  /* ═══ SEVERITY ═══ */
+  .sev{ display:inline-block; font-family:var(--mono); font-size:8.5px; font-weight:700;
+    letter-spacing:.14em; padding:3px 8px; border-radius:2px; text-transform:uppercase }
+  .s-h{ background:var(--rust); color:#fff }
+  .s-m{ background:var(--bone-2); color:var(--ink-2) }
+  .s-l{ background:transparent; color:var(--mute); border:1px solid var(--bone-2) }
+
+  /* ═══ DILIGENCE ═══ */
+  .dg{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--bone-2);
+    border:1px solid var(--bone-2) }
+  .dc{ background:var(--paper); padding:30px 28px }
+  .dc .dh{ font-family:var(--serif); font-size:30px; color:var(--ink); letter-spacing:-.025em;
+    padding-bottom:16px; border-bottom:1.5px solid var(--ink); margin-bottom:6px; line-height:1 }
+  .dq{ padding:16px 0; border-bottom:1px solid var(--bone-2) }
+  .dq:last-child{ border-bottom:none; padding-bottom:0 }
+  .dq .q{ font-size:14.5px; font-weight:600; color:var(--ink); margin-bottom:6px; line-height:1.45 }
+  .dq .a{ font-size:14px; color:var(--soft); font-weight:300; line-height:1.6 }
+
+  /* ═══ CALLOUT ═══ */
+  .call{ padding:32px 34px; margin:28px 0; border-left:3px solid var(--rust); background:var(--rust-bg) }
+  .call.lime{ border-left-color:var(--lime-d); background:#F7FCE4 }
+  .call .ch{ font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--rust); margin-bottom:13px }
+  .call.lime .ch{ color:var(--lime-d) }
+  .call p{ font-size:16px; line-height:1.68; color:var(--ink-2); font-weight:300; margin-bottom:12px }
+  .call p:last-child{ margin-bottom:0 }
+  .call strong{ font-weight:600; color:var(--ink) }
+
+  /* ═══ QUOTE ═══ */
+  .quote{ padding:54px 0; text-align:center }
+  .quote p{ font-family:var(--serif); font-size:clamp(28px,4.4vw,52px); line-height:1.15;
+    color:var(--ink); letter-spacing:-.03em; max-width:900px; margin:0 auto }
+  .sec.dark .quote p{ color:var(--bone) }
+  .quote em{ font-style:italic; color:var(--rust) }
+  .sec.dark .quote em{ color:var(--lime) }
+
+  /* ═══ DISCLOSURE + FOOT ═══ */
+  .disc{ background:var(--ink); color:var(--mute); padding:62px 0 }
+  .disc h4{ font-family:var(--mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--lime); margin-bottom:22px }
+  .disc p{ font-size:13.5px; line-height:1.75; margin-bottom:14px; font-weight:300; max-width:780px }
+  .disc strong{ color:#C9C6BD; font-weight:500 }
+  .endfoot{ border-top:1px solid #32312C; margin-top:36px; padding-top:28px;
+    display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--mute) }
+  .endfoot .b{ color:var(--bone) }
+
+  @media (max-width:820px){
+    .cv-foot{ grid-template-columns:repeat(2,1fr); gap:20px }
+    .strip-grid{ grid-template-columns:repeat(2,1fr) }
+    .stats{ grid-template-columns:repeat(2,1fr) }
+    .flows,.dg{ grid-template-columns:1fr }
+    .sec-hd{ gap:18px }
+    .sec-no{ font-size:74px }
+  }
+  @media (max-width:560px){
+    .shell{ padding:0 20px }
+    .sec{ padding:56px 0 }
+    .sec-hd{ flex-direction:column; gap:10px; margin-bottom:30px }
+    .sec-no{ font-size:62px }
+
+    /* cover — size to content, even rhythm, no dead space */
+    .cover{ min-height:auto; justify-content:flex-start; gap:34px; padding:26px 0 36px }
+    .cover::before{ width:420px; height:420px; right:-170px; top:-180px }
+    .cv-top{ flex-wrap:wrap; gap:7px 14px }
+    .cv-logo{ font-size:10px; gap:9px }
+    .cv-logo .bead{ width:11px; height:11px }
+    .cv-date{ font-size:9.5px }
+    .cv-mid h1{ font-size:clamp(52px,15.5vw,76px); line-height:.9 }
+    .cv-thesis{ font-size:17px; line-height:1.45; margin-top:22px }
+    .cv-foot{ grid-template-columns:repeat(2,1fr); gap:18px 14px; padding-top:22px }
+    .cv-foot .k{ font-size:8.5px; margin-bottom:5px }
+    .cv-foot .v{ font-size:13.5px }
+
+    .strip{ padding:32px 0 36px }
+    .strip .hd{ margin-bottom:18px }
+    .strip-grid{ grid-template-columns:1fr }
+    .sq{ padding:17px 18px 18px }
+    .sq .v{ font-size:15px }
+
+    .stats{ grid-template-columns:repeat(2,1fr) }
+    .st{ padding:22px 16px }
+    .st .n{ font-size:38px }
+    .st .l{ font-size:8.5px; margin-top:9px }
+
+    .lede{ font-size:24px; margin-bottom:22px }
+    .body{ font-size:16px }
+    .card{ padding:22px 20px }
+    .card h3{ font-size:24px }
+    .quote{ padding:42px 0 }
+    .fl{ padding:24px 22px }
+    .fl .ft{ font-size:28px }
+    .ms{ flex-direction:column; gap:12px; padding:24px 0 }
+    .ms .mn{ width:auto; font-size:38px }
+    .ms .mt{ font-size:24px }
+    .dc{ padding:24px 20px }
+    .dc .dh{ font-size:26px }
+    .call{ padding:24px 22px }
+    .call p{ font-size:15px }
+    .disc{ padding:48px 0 }
+    .endfoot{ flex-direction:column; gap:10px; font-size:9.5px }
+
+    /* figures keep their own width and scroll, so labels stay legible */
+    .fig{ margin:28px 0 }
+    .fig .scroller{ overflow-x:auto; -webkit-overflow-scrolling:touch;
+      margin:0 -20px; padding:0 20px }
+    .fig svg{ min-width:660px }
+    .fig .hint{ display:block }
+
+    /* tables stop scrolling sideways and stack into readable rows */
+    .tw{ overflow:visible; margin:20px 0 }
+    table{ min-width:0; display:block }
+    thead{ display:none }
+    tbody{ display:block }
+    tbody tr{ display:block; padding:15px 0; border-bottom:1px solid var(--bone-2) }
+    tbody tr:last-child{ border-bottom:none }
+    .sec.dark tbody tr{ border-color:#32312C }
+    tbody td{ display:block; border:none; padding:2px 0; text-align:left }
+    tbody td:first-child{ font-size:15.5px; font-weight:600; color:var(--ink);
+      margin-bottom:6px; line-height:1.4 }
+    .sec.dark tbody td:first-child{ color:var(--bone) }
+    tbody td:not(:first-child){ text-align:left; font-size:14.5px; font-family:var(--sans);
+      color:var(--soft); line-height:1.55 }
+    tbody td[data-l]::before{ content:attr(data-l) "  "; font-family:var(--mono);
+      font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--mute) }
+    tbody tr.hi{ background:var(--lime); padding:15px 16px; margin:10px 0; border-bottom:none }
+    tbody tr.hi td, tbody tr.hi td:first-child{ background:transparent; color:var(--ink) }
+    tbody tr.bad td:first-child{ color:var(--rust) }
+  }
+
+  @media print{
+    body{ background:#fff }
+    .cover{ min-height:auto; padding:40px 0 }
+    .sec{ padding:40px 0; break-inside:avoid }
+    .sec-hd{ break-after:avoid }
+    .card,.fig,.dc,.fl{ break-inside:avoid }
+    table{ min-width:0 }
+    .tw{ overflow:visible }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ COVER ════════════ -->
+<header class="cover">
+  <div class="shell cv-top">
+    <div class="cv-logo"><span class="bead"></span>PledgeAdvance.com</div>
+    <div class="cv-date">Platform Investor Blueprint — 12 . 2026</div>
+  </div>
+
+  <div class="shell cv-mid">
+    <h1>Money<br>arrives<br><em>too late.</em></h1>
+    <p class="cv-thesis">Crowdfunding campaigns are won with marketing spend creators
+    <b>cannot afford until after the campaign has already ended.</b>
+    Pledge Advance <span class="hl">closes that gap</span> — and takes a share of what it unlocks.</p>
+
+    <div class="cv-clarify">
+      <div class="row"><span class="k">This is an investment in</span>
+        <span class="v"><em>PledgeAdvance.com</em> — the funding platform</span></div>
+      <div class="row"><span class="k">Its first campaign</span>
+        <span class="v">Sphere of Kings Game Boards</span></div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <div class="cv-foot">
+      <div><div class="k">Prepared for</div><div class="v">Prospective Investors</div></div>
+      <div><div class="k">Founder &amp; CEO</div><div class="v">James Scott Bowser</div></div>
+      <div><div class="k">Company</div><div class="v">Creative Design Networks</div></div>
+      <div><div class="k">First campaign</div><div class="v">19 January 2027</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════ SNAPSHOT ════════════ -->
+<section class="strip">
+  <div class="shell">
+    <div class="hd"><span class="eyebrow">At a glance</span></div>
+    <div class="strip-grid">
+      <div class="sq"><div class="k">The business</div><div class="v">Marketing capital for crowdfunding<small>Advances repaid from campaign proceeds</small></div></div>
+      <div class="sq"><div class="k">Capital cycle</div><div class="v">Weeks, not years<small>Deployed and recovered inside one campaign</small></div></div>
+      <div class="sq"><div class="k">Stage</div><div class="v">Pre-revenue<small>Platform in development</small></div></div>
+      <div class="sq"><div class="k">First campaign</div><div class="v">Sphere of Kings<small>Kickstarter · 19 January 2027</small></div></div>
+      <div class="sq"><div class="k">Seeking</div><div class="v">Platform capital<small>Terms to be set with counsel</small></div></div>
+      <div class="sq"><div class="k">Campaigns sourced from</div><div class="v">Kickstarter &amp; Jellop<small>Direct listings and agency-referred campaigns</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ I · THE GAP ════════════ -->
+<section class="sec">
+  <div class="shell">
+    <div class="sec-hd">
+      <div class="sec-no">01</div>
+      <div class="tx">
+        <div class="eyebrow">The problem</div>
+        <h2>The <em>gap</em></h2>
+        <p class="sub">A timing problem that quietly decides which campaigns succeed.</p>
+      </div>
+    </div>
+
+    <p class="lede">A campaign's outcome is set in its first 72 hours and its final 48.
+    Both windows fall entirely <em>before</em> the creator has been paid a cent.</p>
+
+    <p class="body">Crowdfunding rewards momentum. Early velocity drives platform ranking, press
+    pickup and backer confidence; a closing surge converts the audience built along the way. Paid
+    acquisition inside those two windows is the single biggest lever on where a campaign lands.</p>
+
+    <p class="body">But the creator's money is locked inside the campaign itself. Kickstarter does
+    not disburse until roughly a fortnight after it closes. <strong>The spend that determines the
+    outcome must happen before the money to pay for it exists.</strong></p>
+
+    <div class="fig">
+      <div class="cap">Fig. 01 — Where the money is needed, and when it arrives</div>
+      <div class="scroller">
+      <svg viewBox="0 0 900 310" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Timeline: marketing spend required days 0 to 30, campaign funds not arriving until about day 44.">
+        <defs>
+          <pattern id="hx" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#C4512C" stroke-width="2.6" opacity=".3"/>
+          </pattern>
+        </defs>
+        <g font-family="Inter, Arial, sans-serif">
+          <!-- campaign bar -->
+          <rect x="60" y="34" width="400" height="44" fill="#131312"/>
+          <text x="80" y="62" fill="#F2EFE9" font-size="14" font-weight="600">Campaign live — 30 days</text>
+
+          <!-- marketing -->
+          <rect x="60" y="92" width="84" height="44" fill="#D9F94F"/>
+          <text x="102" y="112" text-anchor="middle" fill="#131312" font-size="10"
+                font-weight="800" letter-spacing="1">FIRST</text>
+          <text x="102" y="126" text-anchor="middle" fill="#131312" font-size="10"
+                font-weight="800" letter-spacing="1">72 HRS</text>
+
+          <rect x="146" y="92" width="256" height="44" fill="#D9F94F" opacity=".34"/>
+          <text x="274" y="119" text-anchor="middle" fill="#6E8211" font-size="13"
+                font-weight="600">sustained spend</text>
+
+          <rect x="404" y="92" width="56" height="44" fill="#D9F94F"/>
+          <text x="432" y="112" text-anchor="middle" fill="#131312" font-size="10"
+                font-weight="800" letter-spacing="1">FINAL</text>
+          <text x="432" y="126" text-anchor="middle" fill="#131312" font-size="10"
+                font-weight="800" letter-spacing="1">48</text>
+
+          <text x="60" y="158" fill="#9FB82A" font-size="12" font-weight="700"
+                letter-spacing="2" font-family="JetBrains Mono, monospace">MARKETING PAID HERE</text>
+
+          <!-- collection + payout -->
+          <rect x="460" y="176" width="182" height="40" fill="#E7E2D8"/>
+          <text x="551" y="201" text-anchor="middle" fill="#5C5A52" font-size="12.5"
+                font-weight="500">Collection &amp; retries</text>
+          <rect x="642" y="176" width="214" height="40" fill="#131312"/>
+          <text x="749" y="201" text-anchor="middle" fill="#D9F94F" font-size="13"
+                font-weight="600">Creator finally paid</text>
+
+          <!-- gap -->
+          <rect x="60" y="232" width="582" height="32" fill="url(#hx)" stroke="#C4512C"
+                stroke-width="1.6" stroke-dasharray="6 5"/>
+          <text x="351" y="253" text-anchor="middle" fill="#C4512C" font-size="12.5"
+                font-weight="800" letter-spacing="1.6"
+                font-family="JetBrains Mono, monospace">THE GAP — 44 DAYS, NO INCOME</text>
+
+          <!-- axis -->
+          <line x1="60" y1="282" x2="856" y2="282" stroke="#918E84" stroke-width="1"/>
+          <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#918E84" letter-spacing="1">
+            <text x="60" y="300">DAY 0</text>
+            <text x="440" y="300">DAY 30</text>
+            <text x="622" y="300">DAY 44</text>
+            <text x="818" y="300">DAY 60</text>
+          </g>
+        </g>
+      </svg>
+      </div>
+      <div class="hint">↔ Scroll to view in full</div>
+    </div>
+
+    <div class="card">
+      <h3>Why no existing finance fits</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Source of capital</th><th>Why it fails here</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Bank lending</strong></td><td>No security, no trading history, unlaunched campaign</td></tr>
+            <tr><td><strong>Equity</strong></td><td>Permanent ownership traded for a 30-day cash need</td></tr>
+            <tr><td><strong>Merchant advances</strong></td><td>Priced against revenue the creator doesn't have yet</td></tr>
+            <tr><td><strong>Credit cards</strong></td><td>Limits far below effective spend; personal exposure</td></tr>
+            <tr><td><strong>Friends &amp; family</strong></td><td>Limited in scale and rarely repeatable</td></tr>
+            <tr><td><strong>The agency itself</strong></td><td>Agencies bill upfront — they don't carry the risk</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ QUOTE ════════════ -->
+<section class="sec dark" style="padding:0">
+  <div class="shell quote">
+    <p>The creator with the better product and the thinner bank balance
+    loses to the one who can simply <em>buy reach.</em></p>
+  </div>
+</section>
+
+<!-- ════════════ II · THE PLATFORM ════════════ -->
+<section class="sec paper">
+  <div class="shell">
+    <div class="sec-hd">
+      <div class="sec-no">02</div>
+      <div class="tx">
+        <div class="eyebrow">The solution</div>
+        <h2>The <em>platform</em></h2>
+        <p class="sub">A marketplace and administration layer between creators who need capital and
+        investors willing to supply it.</p>
+      </div>
+    </div>
+
+    <div class="card flat">
+      <h4>Six components</h4>
+      <ul class="ls">
+        <li><strong>Campaign discovery.</strong> Live campaigns presented with funding goal, progress, rewards and story — assessable without leaving the platform.</li>
+        <li><strong>Creator applications.</strong> Structured submission capturing the campaign, capital required, marketing plan and supporting material.</li>
+        <li><strong>Investor-ready documentation.</strong> Creators may commission professional documentation from an independent provider, uploaded for investors to review. <span class="tag t-pro">Proposed</span></li>
+        <li><strong>Investor marketplace.</strong> Eligibility-verified investors browse, compare on a consistent basis, and commit to what they choose.</li>
+        <li><strong>Staged deployment.</strong> Capital released against demonstrated performance rather than committed in full at the outset.</li>
+        <li><strong>Settlement &amp; administration.</strong> Contributions, syndication shares, repayments and distributions tracked transparently.</li>
+      </ul>
+    </div>
+
+    <div class="fig">
+      <div class="cap">Fig. 02 — How a campaign moves through the platform</div>
+      <div class="scroller">
+      <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Six stages: apply, document, approve, fund, deploy, settle, with recovered capital recycling to the pool.">
+        <g font-family="Inter, Arial, sans-serif">
+          <g>
+            <rect x="0" y="22" width="138" height="78" fill="#F2EFE9"/>
+            <text x="18" y="48" fill="#9FB82A" font-size="10" font-weight="800"
+                  font-family="JetBrains Mono, monospace">01</text>
+            <text x="18" y="70" fill="#131312" font-size="16" font-weight="600">Apply</text>
+            <text x="18" y="88" fill="#918E84" font-size="11.5">Creator submits</text>
+          </g>
+          <g>
+            <rect x="152" y="22" width="138" height="78" fill="#F2EFE9"/>
+            <text x="170" y="48" fill="#9FB82A" font-size="10" font-weight="800"
+                  font-family="JetBrains Mono, monospace">02</text>
+            <text x="170" y="70" fill="#131312" font-size="16" font-weight="600">Document</text>
+            <text x="170" y="88" fill="#918E84" font-size="11.5">Blueprint uploaded</text>
+          </g>
+          <g>
+            <rect x="304" y="22" width="138" height="78" fill="#F2EFE9"/>
+            <text x="322" y="48" fill="#9FB82A" font-size="10" font-weight="800"
+                  font-family="JetBrains Mono, monospace">03</text>
+            <text x="322" y="70" fill="#131312" font-size="16" font-weight="600">Approve</text>
+            <text x="322" y="88" fill="#918E84" font-size="11.5">Platform assesses</text>
+          </g>
+          <g>
+            <rect x="456" y="22" width="138" height="78" fill="#F2EFE9"/>
+            <text x="474" y="48" fill="#9FB82A" font-size="10" font-weight="800"
+                  font-family="JetBrains Mono, monospace">04</text>
+            <text x="474" y="70" fill="#131312" font-size="16" font-weight="600">Fund</text>
+            <text x="474" y="88" fill="#918E84" font-size="11.5">Investors commit</text>
+          </g>
+          <g>
+            <rect x="608" y="22" width="138" height="78" fill="#D9F94F"/>
+            <text x="626" y="48" fill="#6E8211" font-size="10" font-weight="800"
+                  font-family="JetBrains Mono, monospace">05</text>
+            <text x="626" y="70" fill="#131312" font-size="16" font-weight="600">Deploy</text>
+            <text x="626" y="88" fill="#6E8211" font-size="11.5">Staged on results</text>
+          </g>
+          <g>
+            <rect x="760" y="22" width="140" height="78" fill="#131312"/>
+            <text x="778" y="48" fill="#D9F94F" font-size="10" font-weight="800"
+                  font-family="JetBrains Mono, monospace">06</text>
+            <text x="778" y="70" fill="#F2EFE9" font-size="16" font-weight="600">Settle</text>
+            <text x="778" y="88" fill="#918E84" font-size="11.5">Repay + return</text>
+          </g>
+
+          <path d="M830,100 L830,150 L10,150 L10,104" fill="none" stroke="#C4512C"
+                stroke-width="1.5" stroke-dasharray="6 5"/>
+          <polygon points="10,100 6,108 14,108" fill="#C4512C"/>
+          <rect x="330" y="136" width="240" height="28" fill="#FBEDE8"/>
+          <text x="450" y="155" text-anchor="middle" fill="#C4512C" font-size="11"
+                font-weight="700" letter-spacing="1.4"
+                font-family="JetBrains Mono, monospace">CAPITAL RETURNS TO POOL</text>
+        </g>
+      </svg>
+      </div>
+      <div class="hint">↔ Scroll to view in full</div>
+    </div>
+
+    <div class="card">
+      <h3>What makes it defensible</h3>
+      <ul class="plain">
+        <li><strong>Agency relationships are the moat.</strong> Agencies such as Jellop already hold qualified deal flow — campaigns assessed as viable that cannot fund the recommended spend. Pre-screened origination, by a party with a commercial interest in success. Jellop is the first channel being pursued. <span class="tag t-pro">Proposed</span></li>
+        <li><strong>Underwriting data compounds.</strong> Every campaign funded produces performance data no newcomer has. Selection accuracy improves with volume.</li>
+        <li><strong>The administration layer is the hard part.</strong> Syndication, staged deployment, settlement waterfalls, reporting — unglamorous, and exactly what makes the product trustworthy at scale.</li>
+        <li><strong>Capital recycles fast.</strong> A weeks-long cycle means the same pool deploys repeatedly within a year, compounding capacity without further raises.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ III · THE MONEY ════════════ -->
+<section class="sec dark">
+  <div class="shell">
+    <div class="sec-hd">
+      <div class="sec-no">03</div>
+      <div class="tx">
+        <div class="eyebrow lt">Structure</div>
+        <h2>Four <em>flows</em></h2>
+        <p class="sub">The commonest misreading of this business is to treat its four money flows as
+        one transaction.</p>
+      </div>
+    </div>
+
+    <p class="lede">Each has a different counterparty, a different risk, a different duration.
+    You are being offered <em>the first.</em></p>
+
+    <div class="flows">
+      <div class="fl on">
+        <div class="fn">Flow 01 — this blueprint</div>
+        <div class="ft">Platform capital</div>
+        <div class="fd">Investment into Pledge Advance itself: to build the platform and seed the
+        campaign funding pool. Returns derive from platform economics over time.</div>
+      </div>
+      <div class="fl">
+        <div class="fn">Flow 02 — facilitated</div>
+        <div class="ft">Campaign capital</div>
+        <div class="fd">Advanced to one creator for one campaign's marketing, repaid from that
+        campaign's proceeds. Risk specific to that campaign.</div>
+      </div>
+      <div class="fl">
+        <div class="fn">Flow 03 — facilitated</div>
+        <div class="ft">Creator advances</div>
+        <div class="fd">An alternative instrument for creators who prefer an advance to a
+        revenue-participation arrangement. <span class="tag t-opn">Open</span></div>
+      </div>
+      <div class="fl">
+        <div class="fn">Flow 04 — third party</div>
+        <div class="ft">Documentation</div>
+        <div class="fd">A creator-paid fee to an independent provider. Not platform revenue, not
+        investment capital.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Language used precisely, throughout</h4>
+      <ul class="plain">
+        <li><strong>Capital received</strong> — investor money held for deployment. A liability, never revenue.</li>
+        <li><strong>Capital deployed</strong> — money advanced into a campaign. An asset pending recovery.</li>
+        <li><strong>Campaign proceeds</strong> — the creator's collected revenue. Not the platform's money.</li>
+        <li><strong>Principal repayment</strong> — return of deployed capital. Revenue to no one.</li>
+        <li><strong>Investor return</strong> — the investor's profit. A cost borne by the campaign.</li>
+        <li><strong>Platform revenue</strong> — fees Pledge Advance earns for its own services. Only this is revenue.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>How the platform earns</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Revenue stream</th><th>Status</th><th>Requires</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Arrangement fee</strong> on funded campaigns</td><td><span class="tag t-pro">Proposed</span></td><td>Pricing; licensing review</td></tr>
+            <tr><td><strong>Performance participation</strong> alongside investors</td><td><span class="tag t-pro">Proposed</span></td><td>Structure confirmed</td></tr>
+            <tr><td><strong>Administration fee</strong> on syndicated deals</td><td><span class="tag t-opn">Open</span></td><td>Pricing decision</td></tr>
+            <tr><td><strong>Premium creator services</strong></td><td><span class="tag t-opn">Open</span></td><td>Product development</td></tr>
+            <tr><td><strong>Agency referral arrangements</strong></td><td><span class="tag t-opn">Open</span></td><td>Signed agreements</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">No stream is operational today and pricing is not set — which is why no revenue
+      projection appears in this document. See section 06.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ IV · PROOF ════════════ -->
+<section class="sec">
+  <div class="shell">
+    <div class="sec-hd">
+      <div class="sec-no">04</div>
+      <div class="tx">
+        <div class="eyebrow">Evidence</div>
+        <h2>What already <em>exists</em></h2>
+        <p class="sub">This is not a concept searching for its first proof point.</p>
+      </div>
+    </div>
+
+    <div class="card flat">
+      <ul class="ls">
+        <li><strong>A confirmed first campaign, with a fixed date.</strong> Sphere of Kings Game Boards launches on Kickstarter 19
+        January 2027. The date is fixed and the campaign is in preparation. <span class="tag t-con">Confirmed</span></li>
+        <li><strong>A live commerce platform behind it.</strong> Product catalogue, payment processing, sponsorship enrolment, player accounts and two playable game engines — all in production. <span class="tag t-con">Confirmed</span></li>
+        <li><strong>Demonstrated build capability.</strong> Creative Design Networks has shipped multiple production platforms during 2026. <span class="tag t-con">Confirmed</span></li>
+        <li><strong>An established documentation route.</strong> The founder has previously prepared and submitted an investor blueprint through an independent service and its capital network. <span class="tag t-con">Confirmed</span></li>
+        <li><strong>A named origination channel.</strong> Jellop, one of the largest crowdfunding marketing agencies, has responded to an approach and supplied contact points for a formal partnership discussion. No terms have been proposed or agreed, and no partnership exists today. <span class="tag t-pro">Proposed</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>The first campaign, worked through</h3>
+      <p class="body">The structure below is what is proposed for Sphere of Kings. It shows how
+      campaign-level financing works in practice. It is <strong>not</strong> the terms of this
+      platform investment, and does not transfer automatically to other campaigns.</p>
+
+      <h4>Staged deployment — 20% of cumulative pledges</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Cumulative pledges</th><th>Deployed</th><th>Incremental call</th></tr></thead>
+          <tbody>
+            <tr><td>$10,000 <em>— initial goal</em></td><td data-l="Deployed">$2,000</td><td data-l="Call">$2,000</td></tr>
+            <tr><td>$100,000</td><td data-l="Deployed">$20,000</td><td data-l="Call">$18,000</td></tr>
+            <tr><td>$500,000</td><td data-l="Deployed">$100,000</td><td data-l="Call">$80,000</td></tr>
+            <tr><td>$1,000,000</td><td data-l="Deployed">$200,000</td><td data-l="Call">$100,000</td></tr>
+            <tr><td>$5,000,000</td><td data-l="Deployed">$1,000,000</td><td data-l="Call">$800,000</td></tr>
+            <tr><td>$30,000,000 <em>— stretch target</em></td><td data-l="Deployed">$6,000,000</td><td data-l="Call">$5,000,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Exposure rises only as the campaign proves demand — the investor is never asked
+      for the full amount upfront. Performance and advertising results are reviewed daily and capital
+      released in stages. A per-campaign ceiling is under consideration and would cap deployment at a
+      defined level. <span class="tag t-opn">Open</span></p>
+
+      <h4>Investor return — graduated from 3% to 15%</h4>
+      <p class="body">Compensation is graduated by the total capital deployed, from 3% up to a
+      proposed maximum of 15%. An investor deploying <strong>$100,000 or more</strong> qualifies for
+      the full 15% participation rate. The table below shows the maximum rate.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Collected revenue</th><th>Investor return at 15%</th></tr></thead>
+          <tbody>
+            <tr><td>$500,000</td><td data-l="Return">$75,000</td></tr>
+            <tr><td>$1,000,000</td><td data-l="Return">$150,000</td></tr>
+            <tr><td>$5,000,000</td><td data-l="Return">$750,000</td></tr>
+            <tr><td>$10,000,000</td><td data-l="Return">$1,500,000</td></tr>
+            <tr><td>$20,000,000</td><td data-l="Return">$3,000,000</td></tr>
+            <tr><td>$30,000,000 <em>— stretch target</em></td><td data-l="Return">$4,500,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The intermediate tiers between 3% and 15% are to be published with the
+      definitive terms. <span class="tag t-opn">Open</span></p>
+
+      <h4>The maximum case, in full</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>At the $30,000,000 stretch target</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Repayment of deployed marketing capital</td><td data-l="Amount">$6,000,000</td></tr>
+            <tr><td>Investor compensation at 15%</td><td data-l="Amount">$4,500,000</td></tr>
+            <tr class="hi"><td><strong>Potential combined payment</strong></td><td data-l="Amount">$10,500,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><span class="tag t-mod">Modelled</span> &nbsp;These are projections, not
+      guaranteed earnings. Returns calculate on revenue <strong>successfully collected</strong>, not
+      pledges made. The two differ — Kickstarter pledges fail through declined and expired cards, and
+      an 8–15% shortfall is normal. Modelling on collections is the conservative basis, and it is the
+      basis used throughout.</p>
+
+      <h4>The timeline — a target 45-day cycle</h4>
+      <p class="body">The campaign runs <strong>30 days</strong>, followed by an anticipated
+      <strong>15-day period</strong> for payment processing, collection and transfer of campaign
+      funds. The objective is to repay deployed capital and agreed compensation within approximately
+      <strong>45 days of campaign launch</strong> — a short-term, performance-based financing
+      opportunity rather than one requiring investors to wait years for a return.</p>
+      <p class="note"><span class="tag t-pro">Proposed</span> &nbsp;The 45-day objective is subject to
+      successful fundraising, payment processing, available proceeds and the final investment
+      agreement. As campaign funds typically arrive around day 44, the definitive agreement will set the
+      settlement date by reference to the receipt of proceeds.</p>
+    </div>
+
+    <div class="card">
+      <h3>Can a campaign carry this?</h3>
+      <p class="body">A financing structure is only sound if the business underneath can service the
+      cost. Tested at two scales, assuming 90% collection:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Waterfall</th><th>$5M pledges</th><th>$500k pledges</th></tr></thead>
+          <tbody>
+            <tr><td>Collected revenue (90%)</td><td data-l="$5M case">$4,500,000</td><td data-l="$500k case">$450,000</td></tr>
+            <tr><td>Less platform fee (5%)</td><td data-l="$5M case">(225,000)</td><td data-l="$500k case">(22,500)</td></tr>
+            <tr><td>Less payment processing</td><td data-l="$5M case">(142,000)</td><td data-l="$500k case">(14,200)</td></tr>
+            <tr><td>Less capital repaid</td><td data-l="$5M case">(1,000,000)</td><td data-l="$500k case">(100,000)</td></tr>
+            <tr><td>Less investor return</td><td data-l="$5M case">(675,000)</td><td data-l="$500k case">(67,500)</td></tr>
+            <tr><td><strong>Available before product</strong></td><td data-l="$5M case">$2,458,000</td><td data-l="$500k case">$245,800</td></tr>
+            <tr><td>Less production &amp; fulfilment @ 40%</td><td data-l="$5M case">(1,800,000)</td><td data-l="$500k case">(180,000)</td></tr>
+            <tr class="hi"><td><strong>Retained by creator</strong></td><td data-l="$5M case">$658,000</td><td data-l="$500k case">$65,800</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><span class="tag t-mod">Modelled</span> &nbsp;The structure is linear — it
+      preserves roughly 15% of collected revenue to the creator at any scale.</p>
+
+      <h4>The sensitivity that matters</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Production &amp; fulfilment</th><th>Retained on $4.5M collected</th></tr></thead>
+          <tbody>
+            <tr><td>35%</td><td data-l="Retained">$883,000</td></tr>
+            <tr><td>40%</td><td data-l="Retained">$658,000</td></tr>
+            <tr><td>45%</td><td data-l="Retained">$433,000</td></tr>
+            <tr><td>50%</td><td data-l="Retained">$208,000</td></tr>
+            <tr class="bad"><td>54.6% — breakeven</td><td data-l="Retained">$0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="body">Breakeven sits near <strong>55%</strong>. Validating each campaign's production
+      cost before deployment is therefore a core underwriting requirement —
+      and it is written into the platform's assessment process for exactly that reason.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ V · MARKET ════════════ -->
+<section class="sec paper">
+  <div class="shell">
+    <div class="sec-hd">
+      <div class="sec-no">05</div>
+      <div class="tx">
+        <div class="eyebrow">Context</div>
+        <h2>The <em>market</em></h2>
+        <p class="sub">Sized honestly — including the places where the published data disagrees with
+        itself.</p>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:6px">Kickstarter — first-party platform data</div>
+    <div class="stats">
+      <div class="st"><div class="n">$8.0B</div><div class="l">Pledged<br>all-time</div></div>
+      <div class="st"><div class="n">257k</div><div class="l">Funded<br>projects</div></div>
+      <div class="st"><div class="n">23M</div><div class="l">Total<br>backers</div></div>
+      <div class="st"><div class="n">40%</div><div class="l">Success<br>rate</div></div>
+    </div>
+    <p class="note">Source: Kickstarter's published statistics, retrieved 10 December 2026. To be
+    re-verified and re-dated at submission.</p>
+
+    <div class="card" style="margin-top:30px">
+      <h4>Global crowdfunding market — published 2026 estimates</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Source</th><th>2026 estimate</th><th>Stated growth</th></tr></thead>
+          <tbody>
+            <tr><td>Straits Research</td><td>$2.11B</td><td>13.7% CAGR to 2034</td></tr>
+            <tr><td>Global Growth Insights</td><td>$18.75B</td><td>→ $48.75B by 2035</td></tr>
+            <tr><td>The Business Research Company</td><td>$23.82B</td><td>17.1% CAGR</td></tr>
+            <tr><td>Mordor Intelligence</td><td>$27.93B</td><td>→ $58.88B by 2031</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">A <strong>thirteenfold spread.</strong> The divergence is definitional — whether
+      donation-based and lending crowdfunding are counted alongside reward-based. No single figure is
+      presented here as the market size, because none would survive scrutiny. Reward-based represents
+      roughly 40–43% of global activity, a figure on which independent sources broadly agree, and is
+      therefore the sounder basis for analysis.</p>
+    </div>
+
+    <div class="card">
+      <h3>Where the real opportunity sits</h3>
+      <ul class="plain">
+        <li><strong>Not total crowdfunding volume.</strong> The addressable market is the subset of campaigns that are viable, under-marketed, and whose creators would accept performance-linked finance.</li>
+        <li><strong>Concentration favours this model.</strong> Outcomes are heavily skewed — a small number of campaigns drive a large share of volume, and marketing capital determines which land there.</li>
+        <li><strong>Agencies are the efficient channel.</strong> They hold qualified, pre-assessed deal flow and every incentive to see those campaigns funded.</li>
+        <li><strong>Precise sizing requires primary research.</strong> Campaign counts by funding band, agency-declined volume and creator acceptance rates should be measured, not estimated. <span class="tag t-opn">Open</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ VI · THE ASK ════════════ -->
+<section class="sec dark">
+  <div class="shell">
+    <div class="sec-hd">
+      <div class="sec-no">06</div>
+      <div class="tx">
+        <div class="eyebrow lt">The ask</div>
+        <h2>What capital <em>buys</em></h2>
+        <p class="sub">Where the money goes, what it unlocks, and what happens next.</p>
+      </div>
+    </div>
+
+    <div class="call lime" style="background:#1D1D1A;border-left-color:#D9F94F">
+      <div class="ch" style="color:#D9F94F">Terms being finalised</div>
+      <p style="color:#C9C6BD">The amount sought, instrument, valuation and investor terms will be
+      settled with counsel and issued as a <strong style="color:#F2EFE9">term sheet alongside
+      this document</strong> rather than asserted within it. Nothing here implies a figure.</p>
+    </div>
+
+    <div class="card">
+      <h3>Use of capital</h3>
+      <p class="body">Expressed as proportions of the raise. The weighting reflects a
+      specialty-finance platform at formation: deployable capital first, and legal structure funded
+      properly rather than minimally.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Application</th><th>Share</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Campaign funding pool</strong></td><td>55–65%</td><td>Deployable capital — the working asset</td></tr>
+            <tr><td>Platform build</td><td>12–18%</td><td>Marketplace, administration, integrations</td></tr>
+            <tr><td>Legal &amp; regulatory</td><td>8–12%</td><td>Counsel, entity, licensing, agreements</td></tr>
+            <tr><td>Operations</td><td>6–10%</td><td>Underwriting, investor relations, settlement</td></tr>
+            <tr><td>Reserve</td><td>5–8%</td><td>Shortfalls, delayed collections, contingency</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-top:46px">
+      <div class="eyebrow lt" style="margin-bottom:20px">Milestones</div>
+      <div class="ms now">
+        <div class="mn">01</div>
+        <div>
+          <div class="mw">Immediate</div>
+          <div class="mt">Legal foundation</div>
+          <div class="md">Entity formed, regulatory structure confirmed with securities counsel,
+          investor eligibility and offering route established, agreement templates drafted.</div>
+        </div>
+      </div>
+      <div class="ms">
+        <div class="mn">02</div>
+        <div>
+          <div class="mw">Build</div>
+          <div class="mt">Marketplace live</div>
+          <div class="md">Creator, investor and administrator accounts. Campaign directory and
+          profiles. Application and documentation flow. Commitment and syndication mechanics with
+          the settlement waterfall implemented.</div>
+        </div>
+      </div>
+      <div class="ms">
+        <div class="mn">03</div>
+        <div>
+          <div class="mw">19 January 2027</div>
+          <div class="mt">First campaign funded</div>
+          <div class="md">Sphere of Kings run end to end — deployment, monitoring, collection,
+          reconciliation, distribution. One complete cycle produces the loss and timing data no
+          model can substitute for.</div>
+        </div>
+      </div>
+      <div class="ms">
+        <div class="mn">04</div>
+        <div>
+          <div class="mw">Validate</div>
+          <div class="mt">Underwriting calibrated</div>
+          <div class="md">Selection criteria formalised against observed outcomes. Pricing set from
+          real loss data. Financial model built on actuals rather than assumption.</div>
+        </div>
+      </div>
+      <div class="ms">
+        <div class="mn">05</div>
+        <div>
+          <div class="mw">Scale</div>
+          <div class="mt">Multi-campaign operation</div>
+          <div class="md">Independent creators onboarded, agency channels opened, recovered capital
+          recycled into new campaigns, pool grown from retained earnings.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:40px">
+      <h3>On projections</h3>
+      <p class="body">No multi-year projection appears here, deliberately. Every credible model
+      depends on four inputs that do not yet have values: the amount raised, the fee structure,
+      campaign throughput, and realised loss rates on deployed capital.</p>
+      <p class="body">The framework is built and ready — deployment schedule, recycling velocity,
+      platform revenue, operating costs, cash flow, distributions, and downside cases covering failed
+      campaigns, delayed collections and capital losses. <strong>It will be populated from the first
+      campaign's actual data rather than from assumption.</strong></p>
+      <p class="body">Figures built on assumption rather than evidence would not serve an investor well. January
+      provides the data for a model that can be defended in full.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ VII · CANDOUR ════════════ -->
+<section class="sec">
+  <div class="shell">
+    <div class="sec-hd">
+      <div class="sec-no">07</div>
+      <div class="tx">
+        <div class="eyebrow">Disclosure</div>
+        <h2><em>Candour</em></h2>
+        <p class="sub">Risk, regulation, and what has not yet been settled.</p>
+      </div>
+    </div>
+
+    <div class="call">
+      <div class="ch">Regulatory position — stated plainly</div>
+      <p>Capital supplied passively in expectation of a return generated by another party's
+      enterprise is the established definition of an investment contract under US law.
+      <strong>The financing arrangements described here may
+      constitute securities, and are being structured on that assumption.</strong></p>
+      <p>Any offering accordingly requires registration or a valid exemption, with investor
+      eligibility verified and access gated — an open marketplace available to any visitor is not
+      viable. Two further questions follow: whether the matching function requires broker-dealer or
+      funding-portal registration, and whether routing funds between investors and creators
+      constitutes money transmission.</p>
+      <p><strong>Securities counsel will be engaged to settle all three before any offering
+      proceeds</strong>, and the capital allocation in section 06 funds that work deliberately
+      rather than minimally.</p>
+    </div>
+
+    <div class="card">
+      <h3>Risk register</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Risk</th><th>Level</th><th>Response</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Regulatory non-compliance</strong></td><td><span class="sev s-h">High</span></td><td>Counsel pre-offering; eligibility gating; defined exemption</td></tr>
+            <tr><td><strong>Campaign underperformance</strong></td><td><span class="sev s-h">High</span></td><td>Staged deployment; underwriting criteria; diversification</td></tr>
+            <tr><td><strong>Collection shortfall</strong></td><td><span class="sev s-h">High</span></td><td>Model on collections; reserve; realistic settlement terms</td></tr>
+            <tr><td><strong>Campaign economics pending validation</strong></td><td><span class="sev s-h">High</span></td><td>Production cost validated pre-deployment; stress-tested to 55%</td></tr>
+            <tr><td>Syndicate settlement disputes</td><td><span class="sev s-m">Medium</span></td><td>Waterfall defined before syndication is enabled</td></tr>
+            <tr><td>Pool illiquidity</td><td><span class="sev s-m">Medium</span></td><td>Exposure ceilings; staggered commitments; reserve</td></tr>
+            <tr><td>Creator default</td><td><span class="sev s-m">Medium</span></td><td>Written agreements with defined remedies</td></tr>
+            <tr><td>Agency dependency</td><td><span class="sev s-m">Medium</span></td><td>No exclusivity; multiple channels qualified</td></tr>
+            <tr><td>Key-person concentration</td><td><span class="sev s-m">Medium</span></td><td>Senior hires from the raise; documented process; cover</td></tr>
+            <tr><td>Operating cost overrun</td><td><span class="sev s-m">Medium</span></td><td>Staged build; defined runway; contingency</td></tr>
+            <tr><td>Payment &amp; consumer protection</td><td><span class="sev s-l">Lower</span></td><td>Established processors; clear terms; dispute handling</td></tr>
+            <tr><td>Data security &amp; privacy</td><td><span class="sev s-l">Lower</span></td><td>Encryption, access control, minimised retention</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="body" style="margin-top:20px"><strong>No structure described here eliminates
+      investment risk.</strong> Staged deployment limits exposure to a weak campaign; it does not
+      protect against one that collapses after capital is committed. Diversification spreads risk; it
+      does not remove it. Capital deployed into a campaign that fails to collect may be lost in
+      full.</p>
+    </div>
+
+    <div class="card">
+      <h3>Open items</h3>
+      <p class="body">Set out directly. A platform that asks creators and investors to place their trust in it
+      should hold itself to the same standard of openness.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Item</th><th>Position</th></tr></thead>
+          <tbody>
+            <tr><td>Commercial terms of this raise</td><td>To be set with counsel <span class="tag t-opn">Open</span></td></tr>
+            <tr><td>Legal entity, EIN, banking</td><td>Formation in progress <span class="tag t-opn">Open</span></td></tr>
+            <tr><td>Per-campaign exposure ceiling</td><td>Under consideration <span class="tag t-opn">Open</span></td></tr>
+            <tr><td>Investor return schedule</td><td>Full tier table to be published <span class="tag t-opn">Open</span></td></tr>
+            <tr><td>Settlement timing</td><td>Target 45 days from launch; date to be fixed in the agreement <span class="tag t-pro">Proposed</span></td></tr>
+            <tr><td>Syndicate waterfall</td><td>Defined before syndication enabled <span class="tag t-opn">Open</span></td></tr>
+            <tr><td>Jellop partnership</td><td>Contact established, no terms agreed <span class="tag t-pro">Proposed</span></td></tr>
+            <tr><td>Documentation provider</td><td>Participation not yet agreed <span class="tag t-opn">Open</span></td></tr>
+            <tr><td>Operating history</td><td>First cycle begins January 2027 <span class="tag t-con">Confirmed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="keyline" style="margin-top:34px">
+      <span class="eyebrow">Evidence key</span>
+      <span><span class="tag t-con">Confirmed</span> verified fact</span>
+      <span><span class="tag t-pro">Proposed</span> discussed, not agreed</span>
+      <span><span class="tag t-mod">Modelled</span> illustrative, not a forecast</span>
+      <span><span class="tag t-opn">Open</span> not yet decided</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ VIII · DILIGENCE ════════════ -->
+<section class="sec paper">
+  <div class="shell">
+    <div class="sec-hd">
+      <div class="sec-no">08</div>
+      <div class="tx">
+        <div class="eyebrow">Anticipated</div>
+        <h2>The <em>questions</em></h2>
+        <p class="sub">What a serious investor will ask, answered before they have to.</p>
+      </div>
+    </div>
+
+    <div class="dg">
+      <div class="dc">
+        <div class="dh">The company</div>
+        <div class="dq"><div class="q">What is the legal entity?</div><div class="a">Formation in progress; operated by Creative Design Networks pending incorporation.</div></div>
+        <div class="dq"><div class="q">EIN and banking?</div><div class="a">To be established alongside formation. Investor funds will be held in a dedicated business account, separate from operating funds.</div></div>
+        <div class="dq"><div class="q">Cap table?</div><div class="a">Founder-led. No options, notes or commitments outstanding.</div></div>
+        <div class="dq"><div class="q">Who is the team?</div><div class="a">Led by the founder, supported by a development team. Senior appointments are funded from the raise. Further detail on background and experience is available on request.</div></div>
+      </div>
+
+      <div class="dc">
+        <div class="dh">The money</div>
+        <div class="dq"><div class="q">Revenue to date?</div><div class="a">The platform is pre-revenue. No funding activity has taken place yet.</div></div>
+        <div class="dq"><div class="q">How is valuation set?</div><div class="a">By negotiation. No independent valuation exists and none is asserted.</div></div>
+        <div class="dq"><div class="q">Expected loss rate?</div><div class="a">To be established from the first campaign cycle rather than assumed in advance.</div></div>
+        <div class="dq"><div class="q">What protects deployed capital?</div><div class="a">Staged release, underwriting criteria, exposure ceilings, retained reserve. None eliminates loss.</div></div>
+      </div>
+
+      <div class="dc">
+        <div class="dh">The platform</div>
+        <div class="dq"><div class="q">Build status?</div><div class="a">In development, sequenced against the legal foundation in section 06.</div></div>
+        <div class="dq"><div class="q">What stops a competitor?</div><div class="a">The advantage is built rather than structural — agency relationships, accumulated underwriting data and execution.</div></div>
+        <div class="dq"><div class="q">Registered IP?</div><div class="a">No patents or trademarks are claimed for this platform at this stage.</div></div>
+        <div class="dq"><div class="q">Dependency on Kickstarter?</div><div class="a">Campaigns run there; no partnership or endorsement exists or is implied.</div></div>
+      </div>
+
+      <div class="dc">
+        <div class="dh">The market</div>
+        <div class="dq"><div class="q">Who is the customer?</div><div class="a">Creators needing marketing capital, and investors seeking short-duration performance-linked exposure.</div></div>
+        <div class="dq"><div class="q">How big is it really?</div><div class="a">Published estimates range $2.11B–$27.93B for 2026. The addressable subset requires primary research.</div></div>
+        <div class="dq"><div class="q">Who else does this?</div><div class="a">A full competitive review is planned as part of the next phase of work.</div></div>
+        <div class="dq"><div class="q">Why now?</div><div class="a">A dated first campaign with a live commerce platform behind it, and an agency channel open.</div></div>
+      </div>
+
+      <div class="dc">
+        <div class="dh">The regulation</div>
+        <div class="dq"><div class="q">Are these securities?</div><div class="a">Treated as such. Counsel will confirm the structure and the applicable exemption before any offering.</div></div>
+        <div class="dq"><div class="q">Who can invest?</div><div class="a">Access gated by eligibility as counsel determines. An open public marketplace is not viable without an exemption.</div></div>
+        <div class="dq"><div class="q">Registration required?</div><div class="a">Broker-dealer and funding-portal status under review, as is money-transmission licensing.</div></div>
+        <div class="dq"><div class="q">What agreements exist?</div><div class="a">Investor and creator templates to be drafted with counsel
+        before launch.</div></div>
+      </div>
+
+      <div class="dc">
+        <div class="dh">The downside</div>
+        <div class="dq"><div class="q">If the first campaign fails?</div><div class="a">Deployed capital may be lost in full. Staged release limits the amount at risk; it does not protect it.</div></div>
+        <div class="dq"><div class="q">If two investors fund one campaign and proceeds fall short?</div><div class="a">The settlement waterfall must be contractually defined before syndication is enabled.</div></div>
+        <div class="dq"><div class="q">If the agency channel doesn't open?</div><div class="a">Direct creator origination remains, at higher acquisition cost and slower throughput.</div></div>
+        <div class="dq"><div class="q">If the business stops?</div><div class="a">The platform build retains residual value. Capital already deployed and not yet recovered would not.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ DISCLOSURE ════════════ -->
+<section class="disc">
+  <div class="shell">
+    <h4>Important notice</h4>
+    <p>This document is an informational business blueprint prepared by Creative Design Networks. It
+    is <strong>not an offer to sell, nor a solicitation of an offer to buy, any security</strong>,
+    and does not constitute investment, legal, tax or financial advice.</p>
+    <p>The financing arrangements described are proposals under development.</p>
+    <p>Figures marked as modelled are illustrative calculations, not forecasts. <strong>No return is
+    promised, projected as certain, or guaranteed, and no structure described eliminates investment
+    risk.</strong> Capital deployed may be lost in full.</p>
+    <p>Third parties named or referred to include Kickstarter, Jellop and the independent
+    documentation provider. Jellop has responded to an approach and provided contact points only.</p>
+    <p>Prospective investors should conduct independent due diligence and obtain their own
+    professional advice before making any decision.</p>
+
+    <div class="endfoot">
+      <span class="b">Pledge Advance — Investor Blueprint</span>
+      <span>James Scott Bowser · Creative Design Networks</span>
+      <span>San Jose, CA · 12 . 2026</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

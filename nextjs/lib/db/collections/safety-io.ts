@@ -37,7 +37,12 @@ export async function consentByToken(token: string): Promise<PlayerConsent | nul
 }
 
 export async function grantConsent(
-  token: string, opts: { chargeId?: string; refundId?: string; mechanism?: ConsentMechanism },
+  token: string,
+  opts: {
+    chargeId?: string; refundId?: string; mechanism?: ConsentMechanism;
+    /** Which capability scopes the parent approved (child-safety.md §3). */
+    scopes?: string[];
+  },
 ): Promise<PlayerConsent | null> {
   const db = await getDb();
   await db.collection<PlayerConsent>("playerConsents").updateOne(
@@ -48,6 +53,7 @@ export async function grantConsent(
         stripeChargeId: opts.chargeId,
         stripeRefundId: opts.refundId,
         ...(opts.mechanism ? { mechanism: opts.mechanism } : {}),
+        ...(opts.scopes ? { scopes: opts.scopes } : {}),
       },
     });
   return consentByToken(token);
@@ -115,11 +121,60 @@ export async function insertMessage(m: Message): Promise<void> {
   await db.collection<Message>("messages").insertOne(m);
 }
 
+/**
+ * child-safety.md §6: "Admin can suspend, redact, or dismiss."
+ *
+ * Redaction replaces the body with a marker and sets the moderation
+ * status to "blocked", which is the status listMessages() already
+ * filters out — so the text leaves every reader's thread at once. The
+ * original is kept in `redactedBody` because the audit trail and any
+ * later appeal need to show what was actually removed; nothing renders
+ * that field to a player.
+ *
+ * Returns the number of messages removed.
+ */
+export async function redactMessages(
+  filter: { messageId?: string; conversationId?: string; senderId?: string },
+  adminId: string,
+): Promise<number> {
+  const db = await getDb();
+  const q: Record<string, unknown> = { moderationStatus: { $ne: "blocked" } };
+  if (filter.messageId) q.id = filter.messageId;
+  if (filter.conversationId) q.conversationId = filter.conversationId;
+  if (filter.senderId) q.senderId = filter.senderId;
+  if (!filter.messageId && !filter.conversationId) return 0;
+
+  const targets = await db.collection<Message>("messages")
+    .find(q, { projection: { _id: 0 } }).limit(200).toArray();
+  let n = 0;
+  for (const m of targets) {
+    await db.collection<Message>("messages").updateOne(
+      { id: m.id },
+      {
+        $set: {
+          body: "[removed by a moderator]",
+          redactedBody: m.body,
+          redactedAt: new Date().toISOString(),
+          redactedByAdminId: adminId,
+          moderationStatus: "blocked",
+          moderationReason: "redacted by a moderator",
+        },
+      },
+    );
+    n += 1;
+  }
+  return n;
+}
+
 /* --------------------------- Reports ------------------------------- */
 
 export async function createReport(opts: {
   reporterId: string; subjectKind: ReportSubject; subjectId: string;
   reason: string; category?: ModerationReport["category"];
+  offenderId?: string; offenderUsername?: string;
+  priority?: ModerationReport["priority"];
+  context?: Record<string, string>;
+  evidence?: string[];
 }): Promise<ModerationReport> {
   const db = await getDb();
   const row: ModerationReport = {
@@ -131,9 +186,72 @@ export async function createReport(opts: {
     category: opts.category,
     status: "open",
     createdAt: new Date().toISOString(),
+    offenderId: opts.offenderId,
+    offenderUsername: opts.offenderUsername,
+    priority: opts.priority ?? "normal",
+    context: opts.context,
+    evidence: opts.evidence,
   };
   await db.collection<ModerationReport>("moderationReports").insertOne(row);
   return row;
+}
+
+export async function findReport(id: string): Promise<ModerationReport | null> {
+  const db = await getDb();
+  return db.collection<ModerationReport>("moderationReports")
+    .findOne({ id }, { projection: { _id: 0 } });
+}
+
+/** Reports filed BY a player in a trailing window — the abuse guard. */
+export async function countReportsBy(reporterId: string, sinceIso: string): Promise<number> {
+  const db = await getDb();
+  return db.collection<ModerationReport>("moderationReports")
+    .countDocuments({ reporterId, createdAt: { $gte: sinceIso } });
+}
+
+/** Has this reporter already flagged this exact subject recently? */
+export async function duplicateReport(
+  reporterId: string, subjectKind: ReportSubject, subjectId: string, sinceIso: string,
+): Promise<ModerationReport | null> {
+  const db = await getDb();
+  return db.collection<ModerationReport>("moderationReports")
+    .findOne({ reporterId, subjectKind, subjectId, createdAt: { $gte: sinceIso } },
+             { projection: { _id: 0 } });
+}
+
+/** Every report filed against one account, newest first. */
+export async function listReportsAgainst(offenderId: string, limit = 50): Promise<ModerationReport[]> {
+  const db = await getDb();
+  return db.collection<ModerationReport>("moderationReports")
+    .find({ offenderId }, { projection: { _id: 0 } })
+    .sort({ createdAt: -1 }).limit(limit).toArray();
+}
+
+/** Distinct reporters with an OPEN report against this account. */
+export async function distinctOpenReporters(offenderId: string): Promise<number> {
+  const db = await getDb();
+  const ids = await db.collection<ModerationReport>("moderationReports")
+    .distinct("reporterId", { offenderId, status: { $in: ["open", "reviewing"] } });
+  return ids.length;
+}
+
+export async function setReportStatus(
+  id: string, status: ModerationReport["status"], adminId?: string,
+): Promise<void> {
+  const db = await getDb();
+  const patch: Record<string, unknown> = { status };
+  if (status === "dismissed") {
+    patch.resolution = "no-action";
+    patch.resolvedAt = new Date().toISOString();
+    if (adminId) patch.resolvedByAdminId = adminId;
+  }
+  await db.collection<ModerationReport>("moderationReports").updateOne({ id }, { $set: patch });
+}
+
+export async function attachSanctionToReport(id: string, sanctionId: string): Promise<void> {
+  const db = await getDb();
+  await db.collection<ModerationReport>("moderationReports")
+    .updateOne({ id }, { $addToSet: { sanctionIds: sanctionId } });
 }
 
 export async function listReports(status?: ModerationReport["status"]): Promise<ModerationReport[]> {

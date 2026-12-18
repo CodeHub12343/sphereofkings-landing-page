@@ -5,6 +5,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getMatch, updateMatch } from "@/lib/db/collections/matches";
 import { currentPlayer } from "@/lib/auth/player-session";
+import { guardPlayer } from "@/lib/trust/guard";
+import { moderateText } from "@/lib/moderation";
 
 export const runtime = "nodejs";
 
@@ -34,9 +36,24 @@ export async function POST(
   if (match.challenger.playerId !== me.id && match.opponent.playerId !== me.id) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
+  // Chat-mute sanctions and the under-18 consent gate apply to
+  // in-match chat exactly as they do to direct messages.
+  const g = await guardPlayer(me, "chat");
+  if (!g.ok) return g.response;
+
   const body = (await req.json().catch(() => ({}))) as { text?: unknown };
   const text = String(body.text ?? "").trim().slice(0, MAX_LEN);
   if (!text) return NextResponse.json({ error: "empty" }, { status: 400 });
+
+  // Same moderation pipeline as direct messages — in-match chat was the
+  // one text surface that was shipping unscreened.
+  const verdict = await moderateText(text);
+  if (verdict.status === "blocked") {
+    return NextResponse.json(
+      { error: `Message blocked: ${verdict.reason}`, code: "moderation" },
+      { status: 400 },
+    );
+  }
 
   const nextMessages = [
     ...(match.chatMessages ?? []),

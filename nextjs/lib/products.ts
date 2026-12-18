@@ -351,17 +351,6 @@ export const PRODUCTS: Product[] = [
     sortOrder: 20, category: "reward",
   },
   {
-    slug: "sok-marble-conquest",
-    name: "SOK MARBLE CONQUEST™ — Equal Territory Edition",
-    tagline: "Equal-territory marble conquest on the sphere.",
-    description: "SOK MARBLE CONQUEST™ — Equal Territory Edition. Ships anywhere in the world. Estimated delivery June 2027.",
-    image: "/images/products/new-sok-marble-conquest.jpg",
-    alt: "SOK Marble Conquest — equal territory edition",
-    price: { amount: 299, currency: "USD" },
-    ...DEFAULT_STOCK,
-    sortOrder: 21, category: "reward",
-  },
-  {
     slug: "app-patron-edition",
     name: "Sphere of Kings Game App – Patron Edition",
     tagline: "Patron-tier digital edition of the Sphere of Kings app.",

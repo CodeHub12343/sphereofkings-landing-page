@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sphere of Kings Game Boards — Official Annual Sponsorship ($500/yr)</title>
+<link rel="stylesheet" href="../../nextjs/app/fonts.css" />
+<style>
+  :root {
+    --navy: #0B1A33;
+    --navy-deep: #060F20;
+    --gold: #C9A227;
+    --gold-light: #E5C867;
+    --gold-soft: #B4883A;
+    --ink: #1A2235;
+    --ink-soft: #5B6578;
+    --paper: #FFFFFF;
+    --cream: #FBF8F1;
+    --rule: #E1DDD2;
+    --crimson: #8B1B2E;
+    --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 10pt; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background: #d1d5db;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; font-weight: 600; margin: 0; color: var(--navy); letter-spacing: 0.015em; }
+
+  .page {
+    width: 8.5in; height: 11in;
+    margin: 20px auto;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+
+  /* ---------- Shared header ---------- */
+  .band {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 60%, #000 100%);
+    color: #fff;
+    padding: 0.2in 0.5in 0.16in;
+    border-bottom: 3px solid var(--gold);
+  }
+  .band-row { display: flex; align-items: center; justify-content: space-between; gap: 0.3in; }
+  .cdn-logo { height: 0.62in; width: auto; object-fit: contain; }
+  .sok-logo { height: 0.72in; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5)); }
+  .band-mid {
+    text-align: center; color: var(--gold-light);
+    font-family: 'Cinzel', serif; font-size: 7pt;
+    text-transform: uppercase; letter-spacing: 0.2em; line-height: 1.5;
+  }
+  .band-mid .owns { color: #fff; font-size: 8pt; }
+  .band-mid .arrow { color: rgba(255,255,255,0.4); font-size: 9pt; display: block; margin: 1pt 0; }
+  .eyebrow-row {
+    margin-top: 0.12in;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Cinzel', serif; letter-spacing: 0.22em; font-size: 7pt;
+    text-transform: uppercase; color: var(--gold-light);
+    padding-top: 0.08in; border-top: 1px solid rgba(201,162,39,0.3);
+  }
+
+  /* ---------- Shared footer ---------- */
+  .foot {
+    margin-top: auto;
+    padding: 0.08in 0.5in 0.1in;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 6.5pt; color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    letter-spacing: 0.06em;
+  }
+  .foot .contact { color: var(--navy); font-weight: 600; letter-spacing: 0.1em; }
+  .foot .legal { max-width: 5.2in; text-align: right; line-height: 1.35; }
+
+  /* ---------- Mega URL CTA ---------- */
+  .cta-mega {
+    margin: 0.12in 0.5in 0;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #fff;
+    border: 1.5px solid var(--gold);
+    border-radius: 3pt;
+    padding: 0.14in 0.22in;
+    text-align: center;
+  }
+  .cta-mega .cta-k {
+    font-family: 'Cinzel', serif; color: var(--gold-light);
+    font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 4pt;
+  }
+  .cta-mega h3 { font-family: 'Cinzel', serif; color: #fff; font-size: 13pt; margin-bottom: 5pt; }
+  .cta-mega .mega-url {
+    font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold);
+    font-size: 19pt; letter-spacing: 0.03em;
+    padding: 6pt 0; margin: 3pt 0;
+    border-top: 1px solid rgba(201,162,39,0.4);
+    border-bottom: 1px solid rgba(201,162,39,0.4);
+    display: block; text-decoration: none; line-height: 1.1;
+  }
+  .cta-mega .cta-sub { font-size: 8.5pt; color: rgba(255,255,255,0.78); margin-top: 4pt; }
+  .cta-mega .cta-sub b { color: var(--gold-light); }
+
+  /* ============ FRONT (page 1a) ============ */
+  .hero {
+    padding: 0.22in 0.5in 0.08in; text-align: center;
+  }
+  .hero .overline {
+    font-family: 'Cinzel', serif; color: var(--gold);
+    letter-spacing: 0.26em; text-transform: uppercase; font-size: 8pt; margin-bottom: 6pt;
+  }
+  .hero h1 { font-size: 25pt; line-height: 1.06; color: var(--navy); margin-bottom: 8pt; }
+  .hero .deck { font-size: 10pt; color: var(--ink-soft); max-width: 6.6in; margin: 0 auto; line-height: 1.5; }
+  .hero .deck b { color: var(--navy); }
+
+  .offer {
+    margin: 0.16in 0.5in 0.12in;
+    border: 1.5px solid var(--navy); border-radius: 4pt;
+    background: linear-gradient(180deg, #fff 0%, var(--cream) 100%);
+    padding: 0.16in 0.26in;
+    display: grid; grid-template-columns: 1.2fr 2.5fr; gap: 0.26in; align-items: center;
+    position: relative;
+  }
+  .offer::before { content:""; position:absolute; left:-1.5px; top:-1.5px; bottom:-1.5px; width:6pt; background:var(--gold); border-radius:4pt 0 0 4pt; }
+  .offer-amt { text-align: center; border-right: 1px solid var(--rule); padding-right: 0.22in; }
+  .offer-amt .lbl { font-family:'Cinzel',serif; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.18em; font-size:6.5pt; }
+  .offer-amt .price { font-family:'Cinzel',serif; color:var(--navy); font-size:38pt; line-height:1; margin:2pt 0; }
+  .offer-amt .per { font-family:'Cinzel',serif; color:var(--gold); font-size:9pt; letter-spacing:0.1em; text-transform:uppercase; }
+  .offer-amt .day { font-size:7.5pt; color:var(--ink-soft); margin-top:4pt; }
+  .offer-amt .badge {
+    display:inline-block; margin-top:8pt; background:var(--crimson); color:#fff;
+    font-family:'Inter',sans-serif; font-weight:600; font-size:6.5pt;
+    letter-spacing:0.12em; text-transform:uppercase; padding:3pt 8pt; border-radius:2pt;
+  }
+  .offer-body h2 { font-size: 12pt; color: var(--navy); margin-bottom: 4pt; }
+  .offer-body p { font-size: 8.8pt; color: var(--ink); line-height: 1.45; margin: 0; }
+
+  .beninfo {
+    margin: 0 0.5in;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1pt 0.26in;
+  }
+  .beninfo .bt {
+    grid-column: 1 / -1;
+    font-family: 'Cinzel', serif; color: var(--navy); font-size: 9.5pt;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding-bottom: 3pt; border-bottom: 1px solid var(--navy); margin-bottom: 4pt;
+  }
+  .beninfo .it {
+    font-size: 8.2pt; line-height: 1.4; padding: 1.5pt 0 1.5pt 12pt; position: relative; color: var(--ink);
+  }
+  .beninfo .it::before { content:"✦"; position:absolute; left:0; top:2pt; color:var(--gold); font-size:6pt; }
+  .beninfo .it b { color: var(--navy); font-weight: 600; }
+
+  /* ============ BACK (page 1b) ============ */
+  .sec { padding: 0.16in 0.5in 0; }
+  .sec-title {
+    font-family: 'Cinzel', serif; color: var(--navy); font-size: 11pt;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding-bottom: 4pt; border-bottom: 1.5px solid var(--navy); margin-bottom: 8pt;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .sec-title .tr { font-family:'Inter',sans-serif; font-weight:500; font-size:7.5pt; color:var(--gold-soft); letter-spacing:0.12em; }
+
+  .deliver {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 4pt 0.3in; margin-bottom: 0.1in;
+  }
+  .deliver .d {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8pt;
+    border-bottom: 1px dotted var(--rule); padding: 3pt 0; font-size: 8.5pt;
+  }
+  .deliver .d .k { color: var(--ink); }
+  .deliver .d .v { font-family:'Cinzel',serif; color:var(--navy); font-weight:600; white-space:nowrap; }
+
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3in; }
+  .mini h4 {
+    font-family:'Cinzel',serif; color:var(--gold-soft); font-size:8.5pt;
+    letter-spacing:0.12em; text-transform:uppercase; margin-bottom:5pt;
+  }
+  .mini ul { list-style: none; }
+  .mini li { font-size: 8pt; line-height: 1.4; padding: 1.5pt 0 1.5pt 11pt; position: relative; color: var(--ink); }
+  .mini li::before { content:"◆"; position:absolute; left:0; top:2pt; color:var(--gold); font-size:5.5pt; }
+
+  .slogan {
+    margin: 0.14in 0.5in 0;
+    background: var(--cream);
+    border-left: 3pt solid var(--gold);
+    padding: 0.12in 0.2in;
+    font-family: 'Cinzel', serif; color: var(--navy);
+    font-size: 11pt; line-height: 1.4; text-align: center; font-style: italic;
+  }
+  .slogan b { color: var(--crimson); }
+
+  .partners-strip {
+    margin: 0.12in 0.5in 0; padding: 0.08in 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+  .partners-strip .psl {
+    font-family:'Cinzel',serif; font-size:7pt; color:var(--gold-soft);
+    letter-spacing:0.2em; text-transform:uppercase; margin-bottom:5pt;
+  }
+  .partners-strip .psr { display:flex; align-items:center; justify-content:space-around; gap:0.1in; }
+  .partners-strip .pl { height: 0.5in; width:auto; object-fit:contain; max-width:1.6in; }
+  .partners-strip .pl.k { height:0.46in; max-width:0.7in; }
+  .partners-strip .pl.hn { height:0.6in; max-width:1.3in; }
+
+  /* ============ REWARDS SHOWCASE (page 2a / 2b) ============ */
+  .rw-intro {
+    padding: 0.1in 0.5in 0.04in; text-align: center;
+  }
+  .rw-intro .ov { font-family:'Cinzel',serif; color:var(--gold); letter-spacing:0.24em; text-transform:uppercase; font-size:7.5pt; margin-bottom:3pt; }
+  .rw-intro h1 { font-size: 17pt; color: var(--navy); line-height: 1.06; margin-bottom: 4pt; }
+  .rw-intro p { font-size: 8pt; color: var(--ink-soft); max-width: 6.4in; margin: 0 auto; line-height: 1.4; }
+  .rw-intro p b { color: var(--navy); }
+
+  .rw-group-title {
+    margin: 0.08in 0.5in 0;
+    font-family:'Cinzel',serif; color:var(--navy); font-size:9pt;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding-bottom:3pt; border-bottom:1.5px solid var(--gold);
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .rw-group-title .n { font-family:'Inter',sans-serif; font-weight:500; font-size:7pt; color:var(--gold-soft); letter-spacing:0.1em; }
+
+  .grid {
+    margin: 0.07in 0.5in 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.08in;
+  }
+  .grid.g5 { grid-template-columns: repeat(5, 1fr); }
+  .card {
+    border: 1px solid var(--rule); border-radius: 3pt; overflow: hidden;
+    background: #fff; display: flex; flex-direction: column;
+  }
+  .card .img { width: 100%; aspect-ratio: 4 / 3; background: #0e1726; overflow: hidden; }
+  .card .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .info { padding: 4pt 5pt 5pt; display: flex; flex-direction: column; gap: 1pt; flex: 1; }
+  .card .nm { font-family:'Cinzel',serif; color:var(--navy); font-size:6.8pt; line-height:1.15; font-weight:600; }
+  .card .ds { font-size: 6pt; color: var(--ink-soft); line-height: 1.3; flex: 1; }
+  .card .pr {
+    font-family:'Cinzel',serif; color:var(--gold-soft); font-size:8pt; font-weight:700;
+    margin-top: 2pt;
+  }
+
+  .rw-note {
+    margin: 0.1in 0.5in 0; font-size: 7pt; color: var(--ink-soft);
+    font-style: italic; text-align: center; line-height: 1.4;
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+    @page { size: 8.5in 11in; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 · FRONT — PROPOSAL ======================= -->
+<section class="page">
+  <header class="band">
+    <div class="band-row">
+      <img class="cdn-logo" src="cdn-logo.jpg" alt="Creative Design Networks — God Gives the Vision. We Build the Connections." />
+      <div class="band-mid">
+        <div>Parent Company</div>
+        <span class="arrow">▸</span>
+        <div class="owns">Owner &amp; Developer</div>
+        <span class="arrow">▾</span>
+        <div>Flagship Product</div>
+      </div>
+      <img class="sok-logo" src="sok-logo.png" alt="Sphere of Kings Game Boards" />
+    </div>
+    <div class="eyebrow-row">
+      <span>Creative Design Networks</span>
+      <span>Official Annual Sponsorship · Kickstarter Launches December 15, 2026</span>
+      <span>Sphere of Kings Game Boards</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="overline">Become an Official Sponsor — Only $500 / Year</div>
+    <h1>Support Innovation. Grow Your Brand.<br/>Be Part of Our Journey.</h1>
+    <p class="deck">
+      <b>Sphere of Kings Game Boards</b>, created by <b>Creative Design Networks</b>, invites businesses,
+      entrepreneurs, organizations, content creators and individuals to become official annual sponsors —
+      supporting the development, manufacturing and launch of our innovative spherical game boards while
+      receiving valuable promotion for your own business.
+    </p>
+  </div>
+
+  <div class="offer">
+    <div class="offer-amt">
+      <div class="lbl">Annual Sponsorship</div>
+      <div class="price">$500</div>
+      <div class="per">Per Year</div>
+      <div class="day">≈ $1.37 a day</div>
+      <div class="badge">Founding Sponsor · Join Before Launch</div>
+    </div>
+    <div class="offer-body">
+      <h2>One flat $500 a year · a 12-month promotional partnership</h2>
+      <p>
+        Associate your brand with an innovative product launch and reach new audiences. Your sponsorship puts
+        your business in front of gamers, families and crowdfunding supporters through our website, sponsor
+        directory, social channels and our December&nbsp;15,&nbsp;2026 Kickstarter campaign — for a full year.
+      </p>
+    </div>
+  </div>
+
+  <div class="beninfo">
+    <div class="bt">What You Receive for $500 / Year</div>
+    <div class="it"><b>Official Sponsor recognition</b> as a supporter of Sphere of Kings Game Boards.</div>
+    <div class="it"><b>Your logo</b> displayed on our official website and promotional materials.</div>
+    <div class="it"><b>A business description</b> introducing your products and services to our audience.</div>
+    <div class="it"><b>A direct, clickable link</b> to your website or online store.</div>
+    <div class="it"><b>Promotional videos</b> featuring your business across our social media.</div>
+    <div class="it"><b>Sponsor shoutouts</b> on Facebook, Instagram, TikTok, YouTube &amp; LinkedIn.</div>
+    <div class="it"><b>Sponsor directory listing</b> where visitors discover participating businesses.</div>
+    <div class="it"><b>Product &amp; service promotion</b> — showcase offers and discounts.</div>
+    <div class="it"><b>Digital certificate &amp; sponsor badge</b> for your website and socials.</div>
+    <div class="it"><b>Kickstarter recognition</b> through permitted campaign content &amp; materials.</div>
+    <div class="it"><b>New-product recognition</b> as we introduce additional game boards.</div>
+    <div class="it"><b>Founding Sponsor status</b> when you join before the Kickstarter launch.</div>
+  </div>
+
+  <div class="cta-mega">
+    <div class="cta-k">Become an Official Sphere of Kings Sponsor</div>
+    <h3>Secure Your Sponsorship Online</h3>
+    <a class="mega-url" href="https://sphereofkings.com/sponsorship">SPHEREOFKINGS.COM/SPONSORSHIP</a>
+    <div class="cta-sub"><b>Review</b> the opportunity · <b>Join</b> for $500/yr · <b>Complete payment</b> securely online</div>
+  </div>
+
+  <footer class="foot">
+    <div class="contact">James Scott Bowser · Founder · Creative Design Networks</div>
+    <div class="legal">Sphere of Kings Game Boards is owned and developed by Creative Design Networks. Sponsorship is a promotional partnership, not an equity investment. See reverse for full details.</div>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 1 · BACK — HOW IT WORKS ======================= -->
+<section class="page">
+  <header class="band">
+    <div class="band-row">
+      <img class="sok-logo" src="sok-logo.png" alt="Sphere of Kings Game Boards" style="height:0.5in;" />
+      <div class="band-mid">
+        <div class="owns" style="font-family:'Cinzel',serif; letter-spacing:0.22em;">How the $500 Annual Sponsorship Works</div>
+      </div>
+      <img class="cdn-logo" src="cdn-logo.jpg" alt="Creative Design Networks" style="height:0.44in;" />
+    </div>
+  </header>
+
+  <div class="sec">
+    <div class="sec-title"><span>Your Annual Deliverables</span><span class="tr">Minimum Commitments · 12 Months</span></div>
+    <div class="deliver">
+      <div class="d"><span class="k">Website logo placement</span><span class="v">365 days</span></div>
+      <div class="d"><span class="k">Business description &amp; link</span><span class="v">365 days</span></div>
+      <div class="d"><span class="k">Promotional videos</span><span class="v">4 / year</span></div>
+      <div class="d"><span class="k">Social media shoutouts</span><span class="v">12 / year</span></div>
+      <div class="d"><span class="k">Product / service spotlights</span><span class="v">4 / year</span></div>
+      <div class="d"><span class="k">Kickstarter recognition</span><span class="v">1</span></div>
+      <div class="d"><span class="k">Digital sponsorship certificate</span><span class="v">1</span></div>
+      <div class="d"><span class="k">Official sponsor badge</span><span class="v">1</span></div>
+      <div class="d"><span class="k">Promotional performance reports</span><span class="v">4 / year</span></div>
+      <div class="d"><span class="k">Sponsor directory listing</span><span class="v">365 days</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="twocol">
+      <div class="mini">
+        <h4>Who Can Become a Sponsor</h4>
+        <ul>
+          <li>Small &amp; large businesses · local &amp; national companies</li>
+          <li>Independent entrepreneurs &amp; online retailers</li>
+          <li>Manufacturers, restaurants &amp; service providers</li>
+          <li>Content creators &amp; influencers</li>
+          <li>Nonprofit organizations</li>
+          <li>Individuals who believe in innovation</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h4>What Your Sponsorship Supports</h4>
+        <ul>
+          <li>Innovative game board development</li>
+          <li>3D printing, manufacturing &amp; prototyping</li>
+          <li>Kickstarter marketing &amp; advertising</li>
+          <li>New product development</li>
+          <li>Business growth, expansion &amp; future jobs</li>
+          <li>Our mission of businesses supporting one another</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><span>Backed by a Professional Marketing Engine</span><span class="tr">Platforms &amp; Partners</span></div>
+    <div class="twocol">
+      <div class="mini">
+        <ul>
+          <li><b>Jellop</b> — professional Kickstarter advertising across Meta, Google, YouTube, Reddit &amp; email.</li>
+          <li><b>Kickstarter</b> — our launch platform; campaign goes live December 15, 2026.</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <ul>
+          <li><b>PostcardMania</b> — targeted direct-mail to toy, hobby &amp; board-game retailers.</li>
+          <li><b>HonestNeed</b> — supporting sponsor &amp; marketing platform extending campaign reach.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="partners-strip">
+    <div class="psl">In Partnership &amp; Supported By</div>
+    <div class="psr">
+      <img class="pl" src="jellop-logo.jpg" alt="Jellop" />
+      <img class="pl k" src="kickstarter-logo.jpg" alt="Kickstarter" />
+      <img class="pl" src="postcardmania-logo.jpg" alt="PostcardMania" />
+      <img class="pl hn" src="honestneed-logo.png" alt="HonestNeed.com" />
+    </div>
+  </div>
+
+  <div class="slogan">
+    For just <b>$1.37 a day</b>, help build the future of gaming — while we help promote the future of your business.<br/>
+    <span style="font-size:9pt; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-soft); font-style:normal;">Together We Win. Together We Rise.</span>
+  </div>
+
+  <div class="cta-mega">
+    <div class="cta-k">Become a Founding Sponsor Today</div>
+    <a class="mega-url" href="https://sphereofkings.com/sponsorship">SPHEREOFKINGS.COM/SPONSORSHIP</a>
+    <div class="cta-sub">James Scott Bowser · Founder · <b>jbowser727@gmail.com</b> · <b>209-622-9391</b></div>
+  </div>
+
+  <footer class="foot">
+    <div class="contact">Creative Design Networks · Sphere of Kings Game Boards</div>
+    <div class="legal">Annual sponsorship: $500 USD · 12 months. Sponsorship is a promotional partnership, not an equity investment. Advertising reach, sales and campaign results are not guaranteed. Kickstarter recognition is subject to platform policies. Proposed deliverable quantities are program commitments; some promotions may feature multiple sponsors together.</div>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 2 · FRONT — PHYSICAL REWARDS ======================= -->
+<section class="page">
+  <header class="band">
+    <div class="band-row">
+      <img class="sok-logo" src="sok-logo.png" alt="Sphere of Kings Game Boards" style="height:0.56in;" />
+      <div class="band-mid">
+        <div class="owns" style="font-family:'Cinzel',serif; letter-spacing:0.2em;">Kickstarter Rewards &amp; Products</div>
+        <div style="font-size:6.5pt; letter-spacing:0.18em; margin-top:2pt;">What You're Helping Us Launch</div>
+      </div>
+      <img class="cdn-logo" src="cdn-logo.jpg" alt="Creative Design Networks" style="height:0.44in;" />
+    </div>
+  </header>
+
+  <div class="rw-intro">
+    <div class="ov">The Product Line</div>
+    <h1>Spherical Game Boards, Puzzles &amp; More</h1>
+    <p>
+      One spherical platform, a whole product family. Below is a sample of the <b>Kickstarter rewards</b> backers
+      will be able to pledge for when our campaign launches <b>December 15, 2026</b>. Prices shown are Kickstarter
+      pledge amounts.
+    </p>
+  </div>
+
+  <div class="rw-group-title"><span>Physical Game Boards &amp; Sets</span><span class="n">3D-printed spherical play</span></div>
+  <div class="grid">
+    <div class="card"><div class="img"><img src="rewards/new-complete-7in1-game.jpg" alt="Complete Set"/></div><div class="info"><div class="nm">Complete Sphere of Kings Set</div><div class="ds">The full spherical game-board set.</div><div class="pr">$179</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-royal-checkers-board.jpg" alt="Royal Checkers"/></div><div class="info"><div class="nm">Royal Checkers Game Board</div><div class="ds">Two-color board &amp; magnetic checkers.</div><div class="pr">$79</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-imperial-kings-board.jpg" alt="Imperial Kings"/></div><div class="info"><div class="nm">Imperial Kings Game Board</div><div class="ds">Spherical chess — two kingdoms.</div><div class="pr">$79</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-diy-creator-edition.jpg" alt="DIY Creator Edition"/></div><div class="info"><div class="nm">DIY Creator Edition Board</div><div class="ds">Build your own creator edition.</div><div class="pr">$179</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-sok-takeover-founders.jpg" alt="SOK Takeover"/></div><div class="info"><div class="nm">SOK Takeover™ Founder's Ed.</div><div class="ds">3D spiral domination strategy.</div><div class="pr">$179</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-sok-marbel-maze.jpg" alt="SOK Marble Maze"/></div><div class="info"><div class="nm">SOK Marbel Maze™</div><div class="ds">A 360° marble maze sphere.</div><div class="pr">$179</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-sok-risk-it-all.jpg" alt="SOK Risk It All"/></div><div class="info"><div class="nm">SOK: Risk It All™</div><div class="ds">Global conquest strategy game.</div><div class="pr">$179</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-sok-strateosphere.jpg" alt="SOK Strateosphere"/></div><div class="info"><div class="nm">SOK Strateosphere™</div><div class="ds">Double-stacked hidden pieces.</div><div class="pr">$199</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-mindsphere-quest.jpg" alt="MindSphere Quest"/></div><div class="info"><div class="nm">MindSphere Quest™</div><div class="ds">3D spherical memory challenge.</div><div class="pr">$129</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-sok-canvas-sphere.jpg" alt="SOK Canvas Sphere"/></div><div class="info"><div class="nm">SOK Canvas Sphere™</div><div class="ds">Create · paint · display.</div><div class="pr">$129</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-sok-canvas-bank-sphere.jpg" alt="SOK Canvas Bank Sphere"/></div><div class="info"><div class="nm">SOK Canvas Bank Sphere™</div><div class="ds">Paint it, create it &amp; save it.</div><div class="pr">$129</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-one-sok-puzzle-board.jpg" alt="One SOK Puzzle Board"/></div><div class="info"><div class="nm">One SOK Puzzle Board</div><div class="ds">A single puzzle sphere board.</div><div class="pr">$79</div></div></div>
+  </div>
+
+  <div class="rw-group-title"><span>Custom &amp; Creator Rewards</span><span class="n">Your photo · your design</span></div>
+  <div class="grid">
+    <div class="card"><div class="img"><img src="rewards/new-custom-sphere-puzzle-upload.jpg" alt="Custom Sphere Puzzle"/></div><div class="info"><div class="nm">Custom Sphere Puzzle — Upload</div><div class="ds">Your photo on a custom sphere.</div><div class="pr">$89</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-custom-puzzle-pieces.jpg" alt="Custom Puzzle Pieces"/></div><div class="info"><div class="nm">Custom Puzzle Game Pieces</div><div class="ds">A custom set of game pieces.</div><div class="pr">$35</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-kingdom-supporter.jpg" alt="Kingdom Supporter"/></div><div class="info"><div class="nm">Kingdom Supporter</div><div class="ds">Help bring the line to life.</div><div class="pr">$5</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-guinness-wr-puzzle-supporter.jpg" alt="Guinness World Record Supporter"/></div><div class="info"><div class="nm">Guinness WR Puzzle Supporter</div><div class="ds">Back the record attempt.</div><div class="pr">$4</div></div></div>
+  </div>
+
+  <div class="rw-note">Reward designs, inclusions and pledge levels are finalized on the Kickstarter campaign. Sphere of Kings Game Boards™ · Creative Design Networks.</div>
+
+  <footer class="foot">
+    <div class="contact">Sponsor the launch · sphereofkings.com/sponsorship</div>
+    <div class="legal">Rewards are available as pledges on the Sphere of Kings Kickstarter campaign (launching December 15, 2026), not as direct purchases from this flyer.</div>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 2 · BACK — DIGITAL, PACKS & LICENSING ======================= -->
+<section class="page">
+  <header class="band">
+    <div class="band-row">
+      <img class="sok-logo" src="sok-logo.png" alt="Sphere of Kings Game Boards" style="height:0.56in;" />
+      <div class="band-mid">
+        <div class="owns" style="font-family:'Cinzel',serif; letter-spacing:0.2em;">Digital, Multi-Packs &amp; Licensing</div>
+        <div style="font-size:6.5pt; letter-spacing:0.18em; margin-top:2pt;">More Ways to Back the Campaign</div>
+      </div>
+      <img class="cdn-logo" src="cdn-logo.jpg" alt="Creative Design Networks" style="height:0.44in;" />
+    </div>
+  </header>
+
+  <div class="rw-group-title" style="margin-top:0.16in;"><span>Digital — Sphere of Kings Game App</span><span class="n">Digital tiers &amp; supporter editions</span></div>
+  <div class="grid">
+    <div class="card"><div class="img"><img src="rewards/new-app-early-access.png" alt="App Early Access"/></div><div class="info"><div class="nm">Game App — Early Access</div><div class="ds">Lifetime digital access.</div><div class="pr">$10</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-app-founders-set.png" alt="App Founder's Set"/></div><div class="info"><div class="nm">Game App — Founder's Set</div><div class="ds">Founder's Gold Piece Set.</div><div class="pr">$25</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-app-royal-support.png" alt="App Royal Support"/></div><div class="info"><div class="nm">Game App — Royal Support</div><div class="ds">Royal Supporter benefits.</div><div class="pr">$50</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-app-collector-edition.png" alt="App Collector Edition"/></div><div class="info"><div class="nm">Game App — Collector Ed.</div><div class="ds">Collector-tier digital edition.</div><div class="pr">$125</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-app-patron-edition.png" alt="App Patron Edition"/></div><div class="info"><div class="nm">Game App — Patron Ed.</div><div class="ds">Patron-tier digital edition.</div><div class="pr">$300</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-app-imperial-edition.png" alt="App Imperial Edition"/></div><div class="info"><div class="nm">Game App — Imperial Ed.</div><div class="ds">Imperial-tier digital edition.</div><div class="pr">$750</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-app-sovereign-edition.png" alt="App Sovereign Edition"/></div><div class="info"><div class="nm">Game App — Sovereign Ed.</div><div class="ds">Sovereign-tier digital edition.</div><div class="pr">$2,000</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-kingdom-supporter.jpg" alt="App Studio / Club Edition"/></div><div class="info"><div class="nm">Game App — Studio / Club</div><div class="ds">Group &amp; club digital edition.</div><div class="pr">$5,000</div></div></div>
+  </div>
+
+  <div class="rw-group-title"><span>Multi-Packs · Wholesale &amp; Retailer</span><span class="n">For stores, schools &amp; groups</span></div>
+  <div class="grid g5">
+    <div class="card"><div class="img"><img src="rewards/new-royal-triple-pack.jpg" alt="Royal Triple Pack"/></div><div class="info"><div class="nm">Royal Triple Pack</div><div class="ds">3 complete boards.</div><div class="pr">$510</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-kingdom-5-pack.jpg" alt="Kingdom 5 Pack"/></div><div class="info"><div class="nm">Kingdom 5 Pack</div><div class="ds">5 complete boards.</div><div class="pr">$805</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-grandmaster-10-pack.jpg" alt="Grandmaster 10 Pack"/></div><div class="info"><div class="nm">Grandmaster 10 Pack</div><div class="ds">10 complete boards.</div><div class="pr">$1,521</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-imperial-20-pack.jpg" alt="Imperial 20 Pack"/></div><div class="info"><div class="nm">Imperial 20 Pack</div><div class="ds">20 complete boards.</div><div class="pr">$1,719</div></div></div>
+    <div class="card"><div class="img"><img src="rewards/new-kingdom-legacy-retailer-50-pack.jpg" alt="Retailer 50 Pack"/></div><div class="info"><div class="nm">Retailer 50 Pack</div><div class="ds">50 boards · schools &amp; retailers.</div><div class="pr">$6,712</div></div></div>
+  </div>
+
+  <div class="sec" style="padding-top:0.14in;">
+    <div class="sec-title"><span>Licensing &amp; Brand Partnerships</span><span class="tr">Available on Request</span></div>
+    <div class="twocol">
+      <div class="mini">
+        <ul>
+          <li><b>Co-branded &amp; tournament series</b> opportunities for brands and organizations.</li>
+          <li><b>Retailer &amp; wholesale</b> programs for stores, schools and distributors.</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <ul>
+          <li><b>Custom &amp; licensed designs</b> featuring your brand on the sphere.</li>
+          <li>Talk to James directly to structure a licensing or brand partnership.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-mega">
+    <div class="cta-k">Back the Campaign &amp; Become a Sponsor</div>
+    <a class="mega-url" href="https://sphereofkings.com/sponsorship">SPHEREOFKINGS.COM/SPONSORSHIP</a>
+    <div class="cta-sub">James Scott Bowser · Founder · <b>jbowser727@gmail.com</b> · <b>209-622-9391</b></div>
+  </div>
+
+  <footer class="foot">
+    <div class="contact">Creative Design Networks · Sphere of Kings Game Boards</div>
+    <div class="legal">Prices shown are Kickstarter pledge amounts and may change before launch. Rewards are delivered through the Kickstarter campaign (launching December 15, 2026). Licensing and brand-partnership terms are negotiated individually.</div>
+  </footer>
+</section>
+
+</body>
+</html>

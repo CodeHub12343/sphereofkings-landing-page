@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SOK 3D Scenes</title>
+<style>
+  html,body { margin:0; padding:0; background:#000; overflow:hidden; }
+  canvas { display:block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from './lib/three.module.js';
+import * as RAPIER from './lib/rapier.es.js';
+
+const W = 1920, H = 1080;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 400);
+
+/* ============================ easing + camera ============================ */
+const cl      = t => Math.min(Math.max(t, 0), 1);
+const smooth  = t => t * t * t * (t * (t * 6 - 15) + 10);   // smootherstep
+const eOut    = t => 1 - Math.pow(1 - t, 3);
+const eIn     = t => t * t * t;
+const eInOut  = t => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+const eBack   = t => { const c = 1.70158, d = c + 1; return 1 + d*Math.pow(t-1,3) + c*Math.pow(t-1,2); };
+const eElastic= t => t===0?0:t===1?1:Math.pow(2,-10*t)*Math.sin((t*10-0.75)*(2*Math.PI/3))+1;
+const mix     = (a, b, u) => a + (b - a) * u;
+const EASE    = { smooth, out: eOut, in: eIn, inout: eInOut, back: eBack, linear: t => t, elastic: eElastic };
+
+/* A camera track: keys of {t, pos:[x,y,z], tgt:[x,y,z], fov, roll, ease}.
+   Each segment eases independently, so a shot can hold, drift, then snap. */
+function track(t, keys) {
+  let i = 0;
+  while (i < keys.length - 2 && t > keys[i + 1].t) i++;
+  const a = keys[i], b = keys[i + 1];
+  const u = cl((t - a.t) / Math.max(1e-6, b.t - a.t));
+  const e = (EASE[b.ease || 'smooth'])(u);
+  const p = [0,1,2].map(k => mix(a.pos[k], b.pos[k], e));
+  const g = [0,1,2].map(k => mix((a.tgt||[0,0,0])[k], (b.tgt||[0,0,0])[k], e));
+  camera.position.set(p[0], p[1], p[2]);
+  camera.up.set(0, 1, 0);
+  camera.lookAt(g[0], g[1], g[2]);
+  const fov = mix(a.fov ?? 32, b.fov ?? a.fov ?? 32, e);
+  if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  const roll = mix(a.roll ?? 0, b.roll ?? a.roll ?? 0, e);
+  if (roll) camera.rotateZ(THREE.MathUtils.degToRad(roll));
+}
+
+/* An orbit shot described in polar terms, which is how these products read best. */
+function orbit(t, o) {
+  const { az0 = 0, az1 = 360, el0 = 0, el1 = 0, d0 = 16, d1 = 16,
+          tgt = [0, 0, 0], fov0 = 32, fov1 = 32, ease = 'smooth' } = o;
+  const e  = (EASE[ease])(cl(t));
+  const az = THREE.MathUtils.degToRad(mix(az0, az1, e));
+  const el = THREE.MathUtils.degToRad(mix(el0, el1, e));
+  const d  = mix(d0, d1, e);
+  camera.position.set(
+    tgt[0] + Math.cos(el) * Math.sin(az) * d,
+    tgt[1] + Math.sin(el) * d,
+    tgt[2] + Math.cos(el) * Math.cos(az) * d
+  );
+  camera.up.set(0, 1, 0);
+  camera.lookAt(tgt[0], tgt[1], tgt[2]);
+  const fov = mix(fov0, fov1, e);
+  if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); }
+}
+
+/* ============================== the stage =============================== */
+/* One studio that every scene is dressed into and stripped out of, so the
+   lighting and the floor stay identical from shot to shot. */
+const scene = new THREE.Scene();
+const stage = new THREE.Group();          // everything a scene builds lives here
+scene.add(stage);
+
+function gradientTexture(inner, outer) {
+  const c = document.createElement('canvas');
+  c.width = 32; c.height = 512;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0.00, outer);
+  g.addColorStop(0.55, inner);
+  g.addColorStop(1.00, outer);
+  x.fillStyle = g; x.fillRect(0, 0, 32, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/* a cyclorama, so the background falls off instead of sitting flat black */
+const cyc = new THREE.Mesh(
+  new THREE.SphereGeometry(120, 32, 24),
+  new THREE.MeshBasicMaterial({ map: gradientTexture('#15161d', '#050508'), side: THREE.BackSide, depthWrite: false })
+);
+scene.add(cyc);
+scene.fog = new THREE.FogExp2(0x07070a, 0.0205);
+
+const FLOOR_Y = -3.42;
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(46, 72),
+  new THREE.MeshStandardMaterial({ color: 0x08080b, roughness: 0.90, metalness: 0.06 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = FLOOR_Y;
+floor.receiveShadow = true;
+scene.add(floor);
+
+/* a faint grid, lifted from the reference's studio look, fading out with distance */
+const grid = new THREE.GridHelper(80, 64, 0x2a2d36, 0x181a21);
+grid.position.y = FLOOR_Y + 0.004;
+grid.material.transparent = true;
+grid.material.opacity = 0.34;
+grid.material.depthWrite = false;
+scene.add(grid);
+
+scene.add(new THREE.AmbientLight(0x4f5366, 0.72));
+
+const key = new THREE.DirectionalLight(0xfff2dd, 3.0);
+key.position.set(6, 10, 7);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.near = 1; key.shadow.camera.far = 52;
+key.shadow.camera.left = -13; key.shadow.camera.right = 13;
+key.shadow.camera.top = 13; key.shadow.camera.bottom = -13;
+key.shadow.bias = -0.0008;
+key.shadow.radius = 2.4;
+scene.add(key);
+
+const rimWarm = new THREE.DirectionalLight(0xffc166, 1.45);
+rimWarm.position.set(-7, 5, -6);
+scene.add(rimWarm);
+
+const rimCool = new THREE.DirectionalLight(0x7d9ec9, 0.70);
+rimCool.position.set(5, -2, -7);
+scene.add(rimCool);
+
+/* This one rides with the camera (see the driver), so whichever side of the
+   product we are looking at is always the lit side. Without it the back half
+   of every orbit fell into silhouette. */
+const fill = new THREE.PointLight(0xfff4e6, 58, 46);
+fill.position.set(0, 1.5, 7);
+scene.add(fill);
+
+const bounce = new THREE.PointLight(0x9fb4d8, 16, 26);
+bounce.position.set(-1.5, FLOOR_Y + 1.1, 4.5);
+scene.add(bounce);
+
+/* Scenes call this to put the lights back where they belong, because several
+   of them sweep a light during the shot. */
+function resetLights() {
+  key.position.set(6, 10, 7);           key.intensity = 3.0;   key.color.set(0xfff2dd);
+  rimWarm.position.set(-7, 5, -6);      rimWarm.intensity = 1.45; rimWarm.color.set(0xffc166);
+  rimCool.position.set(5, -2, -7);      rimCool.intensity = 0.70;
+  fill.position.set(0, 1.5, 7);         fill.intensity = 58;
+  bounce.position.set(-1.5, FLOOR_Y + 1.1, 4.5); bounce.intensity = 16;
+  renderer.toneMappingExposure = 1.15;
+  scene.fog.density = 0.0205;
+  grid.material.opacity = 0.34;
+}
+
+/* ============================== materials =============================== */
+const MAT = {
+  ivory : () => new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.38, metalness: 0.06 }),
+  onyx  : () => new THREE.MeshStandardMaterial({ color: 0x14130f, roughness: 0.42, metalness: 0.12 }),
+  red   : () => new THREE.MeshStandardMaterial({ color: 0xd8291c, roughness: 0.33, metalness: 0.06 }),
+  black : () => new THREE.MeshStandardMaterial({ color: 0x121212, roughness: 0.40, metalness: 0.12 }),
+  gold  : () => new THREE.MeshStandardMaterial({ color: 0xc8a24a, roughness: 0.22, metalness: 0.95 }),
+  steel : () => new THREE.MeshStandardMaterial({ color: 0xc9ccd2, roughness: 0.28, metalness: 0.90 }),
+  chrome: () => new THREE.MeshStandardMaterial({ color: 0xe8ecf2, roughness: 0.08, metalness: 1.00 }),
+  blue  : () => new THREE.MeshStandardMaterial({ color: 0x2f6fd0, roughness: 0.34, metalness: 0.10 }),
+  crimson:() => new THREE.MeshStandardMaterial({ color: 0xc02a2a, roughness: 0.34, metalness: 0.10 }),
+};
+
+/* ============================== geometry ================================ */
+function lathe(profile, seg = 48) {
+  return new THREE.LatheGeometry(profile.map(p => new THREE.Vector2(p[0], p[1])), seg);
+}
+const PROFILE = {
+  pawn:  [[0,0],[.20,0],[.21,.05],[.14,.09],[.12,.22],[.17,.27],[.10,.30],[.13,.34],[.11,.40],[.145,.455],[.08,.50],[0,.52]],
+  rook:  [[0,0],[.22,0],[.23,.05],[.15,.10],[.13,.34],[.18,.40],[.20,.44],[.20,.58],[.145,.58],[.145,.50],[.12,.50],[0,.52]],
+  bishop:[[0,0],[.21,0],[.22,.05],[.14,.10],[.11,.30],[.155,.40],[.115,.50],[.14,.56],[.085,.64],[.045,.70],[.055,.75],[0,.78]],
+  knight:[[0,0],[.22,0],[.23,.05],[.15,.10],[.13,.30],[.17,.36],[.15,.42],[.13,.52],[.10,.60],[0,.64]],
+  queen: [[0,0],[.24,0],[.25,.05],[.16,.11],[.12,.38],[.175,.46],[.125,.56],[.165,.64],[.20,.72],[.14,.76],[.09,.82],[.06,.88],[0,.90]],
+  king:  [[0,0],[.25,0],[.26,.05],[.17,.11],[.13,.42],[.185,.50],[.13,.60],[.175,.68],[.125,.78],[.095,.86],[0,.88]],
+  pylon: [[0,0],[.19,0],[.20,.06],[.13,.11],[.115,.34],[.16,.42],[.115,.50],[.07,.58],[0,.62]],
+};
+const GEO = {
+  ...Object.fromEntries(Object.entries(PROFILE).map(([k, v]) => [k, lathe(v)])),
+  peg:    new THREE.CylinderGeometry(0.105, 0.115, 0.14, 28),
+  disc:   new THREE.CylinderGeometry(0.135, 0.135, 0.055, 32),
+  stud:   new THREE.CylinderGeometry(0.058, 0.058, 0.022, 24),
+  draught:new THREE.CylinderGeometry(0.175, 0.185, 0.13, 36),
+  crossV: new THREE.BoxGeometry(0.035, 0.14, 0.035),
+  crossH: new THREE.BoxGeometry(0.10, 0.035, 0.035),
+  flagPole:new THREE.CylinderGeometry(0.018, 0.018, 0.40, 12),
+  flag:   new THREE.PlaneGeometry(0.26, 0.16),
+  cone:   new THREE.ConeGeometry(0.13, 0.30, 20),
+};
+
+const R_SPHERE = 2.0;
+
+/* lat/lon placement on the sphere, oriented outward along the normal */
+function mountAt(parent, obj, latDeg, lonDeg, sink = 0.02) {
+  const lat = THREE.MathUtils.degToRad(latDeg);
+  const lon = THREE.MathUtils.degToRad(lonDeg);
+  const dir = new THREE.Vector3(
+    Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)
+  );
+  obj.position.copy(dir.clone().multiplyScalar(R_SPHERE - sink));
+  obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  parent.add(obj);
+  return { obj, base: obj.position.clone(), dir, quat: obj.quaternion.clone() };
+}
+
+/* =============================== textures =============================== */
+function checkerTexture(lightHex, darkHex, cols = 16, rows = 10) {
+  const CELL = 96;
+  const c = document.createElement('canvas');
+  c.width = cols * CELL; c.height = rows * CELL;
+  const x = c.getContext('2d');
+  for (let r = 0; r < rows; r++)
+    for (let col = 0; col < cols; col++) {
+      x.fillStyle = (col + r) % 2 === 0 ? lightHex : darkHex;
+      x.fillRect(col * CELL, r * CELL, CELL, CELL);
+    }
+  x.strokeStyle = 'rgba(128,128,128,0.22)'; x.lineWidth = 2;
+  for (let r = 0; r <= rows; r++) { x.beginPath(); x.moveTo(0, r*CELL); x.lineTo(c.width, r*CELL); x.stroke(); }
+  for (let col = 0; col <= cols; col++) { x.beginPath(); x.moveTo(col*CELL, 0); x.lineTo(col*CELL, c.height); x.stroke(); }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+/* A political globe for Risk It All: ocean, six continent masses in the
+   product's own colours, graticule. Equirectangular, so it maps cleanly. */
+function globeTexture() {
+  const Wt = 2048, Ht = 1024;
+  const c = document.createElement('canvas'); c.width = Wt; c.height = Ht;
+  const x = c.getContext('2d');
+  x.fillStyle = '#0e3558'; x.fillRect(0, 0, Wt, Ht);
+  for (let i = 0; i < 90; i++) {
+    x.fillStyle = `rgba(255,255,255,${0.012 + Math.random()*0.016})`;
+    x.beginPath(); x.ellipse(Math.random()*Wt, Math.random()*Ht, 60+Math.random()*180, 14+Math.random()*40, 0, 0, Math.PI*2); x.fill();
+  }
+  /* Real continent outlines in equirectangular degrees. Procedural blobs were
+     tried first and read as coloured amoebas; a recognisable world is what
+     makes the territory game legible at speed. */
+  const px = lon => (lon + 180) / 360 * Wt;
+  const py = lat => (90 - lat) / 180 * Ht;
+  function land(pts, hex) {
+    x.beginPath();
+    pts.forEach(([lon, lat], i) => i ? x.lineTo(px(lon), py(lat)) : x.moveTo(px(lon), py(lat)));
+    x.closePath();
+    x.fillStyle = hex; x.fill();
+    x.strokeStyle = 'rgba(8,24,44,0.55)'; x.lineWidth = 5; x.stroke();
+  }
+  land([[-168,65],[-140,71],[-95,72],[-62,60],[-55,47],[-70,42],[-76,33],[-82,25],[-97,18],
+        [-105,20],[-115,30],[-125,42],[-132,56],[-150,60]], '#3d7fd4');          // north america
+  land([[-45,60],[-20,70],[-25,83],[-58,82],[-56,66]], '#3d7fd4');                // greenland
+  land([[-81,8],[-62,11],[-35,-5],[-38,-23],[-55,-35],[-68,-52],[-75,-45],[-72,-18],[-79,-4]], '#3fa564'); // south america
+  land([[-10,36],[0,44],[12,38],[20,40],[30,45],[40,48],[32,61],[25,70],[8,60],[-5,50]], '#d4483f');       // europe
+  land([[-17,21],[10,36],[32,32],[43,12],[51,12],[42,-4],[40,-25],[25,-34],[14,-22],[8,4],[-14,12]], '#e0b23c'); // africa
+  land([[32,45],[60,42],[90,50],[120,52],[142,60],[170,67],[179,67],[148,45],[135,35],
+        [120,22],[100,10],[80,8],[70,25],[52,26],[44,14],[40,30]], '#8a5ad0');   // asia
+  land([[113,-22],[130,-12],[145,-15],[153,-28],[146,-38],[130,-32],[115,-34]], '#e07ab0'); // oceania
+  land([[95,-2],[120,-3],[135,-6],[120,-9],[100,-7]], '#e07ab0');                 // indonesia
+  x.fillStyle = '#dde6ef';
+  x.beginPath(); x.ellipse(1024, 1002, 830, 52, 0, 0, Math.PI*2); x.fill();
+  x.strokeStyle = 'rgba(220,235,255,0.16)'; x.lineWidth = 2;
+  for (let i = 1; i < 12; i++) { x.beginPath(); x.moveTo(i*Wt/12, 0); x.lineTo(i*Wt/12, Ht); x.stroke(); }
+  for (let i = 1; i < 6;  i++) { x.beginPath(); x.moveTo(0, i*Ht/6);  x.lineTo(Wt, i*Ht/6);  x.stroke(); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+/* Strateosphere: a terrain band, blue hemisphere over red hemisphere */
+function terrainTexture() {
+  const Wt = 1024, Ht = 512;
+  const c = document.createElement('canvas'); c.width = Wt; c.height = Ht;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, Ht);
+  g.addColorStop(0.00, '#1d4e8f'); g.addColorStop(0.42, '#2f6fd0');
+  g.addColorStop(0.50, '#dfe3e8');
+  g.addColorStop(0.58, '#c02a2a'); g.addColorStop(1.00, '#7d1a1a');
+  x.fillStyle = g; x.fillRect(0, 0, Wt, Ht);
+  for (let i = 0; i < 260; i++) {
+    x.fillStyle = `rgba(255,255,255,${0.02 + Math.random()*0.05})`;
+    x.beginPath(); x.ellipse(Math.random()*Wt, Math.random()*Ht, 8+Math.random()*26, 5+Math.random()*16, 0, 0, Math.PI*2); x.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+/* Canvas Sphere: the painted finish that sweeps over the blank one */
+function paintedTexture() {
+  const Wt = 1024, Ht = 512;
+  const c = document.createElement('canvas'); c.width = Wt; c.height = Ht;
+  const x = c.getContext('2d');
+  x.fillStyle = '#101018'; x.fillRect(0, 0, Wt, Ht);
+  const cols = ['#e2483d','#f0a93c','#f2dd55','#54b86a','#3f8fd8','#8a5ad0','#e06ab0','#30c4b0'];
+  for (let i = 0; i < 70; i++) {
+    x.save();
+    x.translate(Math.random()*Wt, Math.random()*Ht);
+    x.rotate(Math.random()*Math.PI);
+    x.fillStyle = cols[(Math.random()*cols.length)|0];
+    x.globalAlpha = 0.65 + Math.random()*0.35;
+    const w = 40 + Math.random()*180, h = 16 + Math.random()*70;
+    x.beginPath(); x.ellipse(0, 0, w/2, h/2, 0, 0, Math.PI*2); x.fill();
+    x.restore();
+  }
+  x.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+/* An alpha mask that a scene repaints each frame, used for the paint sweep */
+function maskTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.NoColorSpace;
+  return { canvas: c, ctx: c.getContext('2d'), tex: t };
+}
+
+/* a crown glyph for the MindSphere discs */
+function crownTexture() {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f2f0ea'; x.fillRect(0, 0, 128, 128);
+  x.fillStyle = '#c8a24a';
+  x.beginPath();
+  x.moveTo(28, 86); x.lineTo(24, 44); x.lineTo(46, 62); x.lineTo(64, 36);
+  x.lineTo(82, 62); x.lineTo(104, 44); x.lineTo(100, 86);
+  x.closePath(); x.fill();
+  x.fillRect(28, 90, 72, 10);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/* ============================ product builders =========================== */
+/* Each returns a group plus the loose parts, so a scene can explode,
+   assemble or simply spin the same model without rebuilding it. */
+
+function pedestalPair(matTop, matBot, trim) {
+  function one(flip, mat) {
+    const g = new THREE.Group();
+    const s = flip ? -1 : 1;
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.16, 64), mat);
+    plate.position.y = s * (R_SPHERE + 1.30); plate.castShadow = true; plate.receiveShadow = true; g.add(plate);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.42, 0.62, 48), mat);
+    stem.position.y = s * (R_SPHERE + 0.86); stem.castShadow = true; g.add(stem);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.30, 0.42, 48), mat);
+    cup.position.y = s * (R_SPHERE + 0.36); cup.castShadow = true; g.add(cup);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.035, 16, 64), trim);
+    ring.position.y = s * (R_SPHERE + 0.20); ring.rotation.x = Math.PI / 2; g.add(ring);
+    return g;
+  }
+  // one(false) builds upward at +y, one(true) mirrors to -y for the floor base
+  return { top: one(false, matTop), bottom: one(true, matBot) };
+}
+
+function chessSphere(skin) {
+  const root = new THREE.Group();
+  const body = new THREE.Group();     // sphere + mounted pieces, spins as one
+  root.add(body);
+  const parts = [];
+
+  const checkers = skin === 'checkers';
+  const matA  = checkers ? MAT.red()   : MAT.ivory();
+  const matB  = checkers ? MAT.black() : MAT.onyx();
+  const trim  = checkers ? MAT.steel() : MAT.gold();
+  const stud  = MAT.steel();
+
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(R_SPHERE, 96, 64),
+    new THREE.MeshStandardMaterial({
+      map: checkers ? checkerTexture('#d8291c', '#121212') : checkerTexture('#f2f0ea', '#14130f'),
+      roughness: 0.45, metalness: 0.08
+    })
+  );
+  ball.castShadow = true; ball.receiveShadow = true;
+  body.add(ball);
+
+  const BACK = ['rook','knight','bishop','queen','king','bishop','knight','rook'];
+
+  function chessRing(latDeg, names, mat, phase) {
+    names.forEach((n, i) => {
+      const g = new THREE.Group();
+      const peg = new THREE.Mesh(GEO.peg, mat); peg.position.y = 0.07; peg.castShadow = true; g.add(peg);
+      const m = new THREE.Mesh(GEO[n], mat); m.position.y = 0.13; m.castShadow = true; g.add(m);
+      if (n === 'king') {
+        const v = new THREE.Mesh(GEO.crossV, mat); v.position.y = 1.07; v.castShadow = true; g.add(v);
+        const h = new THREE.Mesh(GEO.crossH, mat); h.position.y = 1.06; h.castShadow = true; g.add(h);
+      }
+      parts.push(mountAt(body, g, latDeg, phase + (360 / names.length) * i));
+    });
+  }
+  function draughtRing(latDeg, count, phase, mat) {
+    for (let i = 0; i < count; i++) {
+      const g = new THREE.Group();
+      const peg = new THREE.Mesh(GEO.peg, mat); peg.position.y = 0.06; peg.castShadow = true; g.add(peg);
+      const chk = new THREE.Mesh(GEO.draught, mat); chk.position.y = 0.16; chk.castShadow = true; g.add(chk);
+      const s = new THREE.Mesh(GEO.stud, stud); s.position.y = 0.235; g.add(s);
+      parts.push(mountAt(body, g, latDeg, phase + (360 / count) * i));
+    }
+  }
+  function discRing(latDeg, count, phase, mat) {
+    for (let i = 0; i < count; i++) {
+      const g = new THREE.Group();
+      const d = new THREE.Mesh(GEO.disc, mat); d.castShadow = true; g.add(d);
+      const s = new THREE.Mesh(GEO.stud, stud); s.position.y = 0.04; g.add(s);
+      parts.push(mountAt(body, g, latDeg, phase + (360 / count) * i, -0.015));
+    }
+  }
+
+  if (checkers) {
+    draughtRing( 60, 8,  0,  matA);
+    draughtRing( 38, 11, 16, matA);
+    draughtRing(-38, 11, 16, matB);
+    draughtRing(-60, 8,  22, matB);
+    discRing( 13, 14, 0,    matA);
+    discRing(-13, 14, 12.8, matB);
+  } else {
+    chessRing( 58, BACK, matA, 0);
+    chessRing( 34, new Array(10).fill('pawn'), matA, 18);
+    chessRing(-34, new Array(10).fill('pawn'), matB, 18);
+    chessRing(-58, BACK, matB, 22);
+    discRing( 12, 14, 0,    matA);
+    discRing(-12, 14, 12.8, matB);
+  }
+
+  const caps = pedestalPair(
+    checkers ? MAT.red()  : new THREE.MeshStandardMaterial({ color: 0x0d0d10, roughness: 0.26, metalness: 0.5 }),
+    checkers ? MAT.black(): new THREE.MeshStandardMaterial({ color: 0x0d0d10, roughness: 0.25, metalness: 0.6 }),
+    trim
+  );
+  root.add(caps.top, caps.bottom);
+
+  return { root, body, parts, caps, ball };
+}
+
+/* Risk It All: a political globe, territory flags and army cones */
+function riskGlobe() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(R_SPHERE, 96, 64),
+    new THREE.MeshStandardMaterial({ map: globeTexture(), roughness: 0.52, metalness: 0.06 })
+  );
+  ball.castShadow = true; ball.receiveShadow = true;
+  body.add(ball);
+
+  const COL = [0x3d7fd4, 0x3fa564, 0xd4483f, 0xe0b23c, 0x8a5ad0, 0xe07ab0];
+  const SITES = [
+    [ 34,  -60], [ 10,  -52], [ 48,   12], [ -4,   22], [ 40,   78], [-22,  140],
+    [ 24,  -24], [ 56,  -96], [-32,  -58], [ 18,  104], [ 62,   44], [-12,   -6],
+    [ 44, -130], [ -8,   64], [ 30,  160], [-40,   96]
+  ];
+  const markers = SITES.map(([lat, lon], i) => {
+    const g = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({ color: COL[i % COL.length], roughness: 0.3, metalness: 0.2 });
+    const pole = new THREE.Mesh(GEO.flagPole, MAT.steel()); pole.position.y = 0.20; pole.castShadow = true; g.add(pole);
+    const fl = new THREE.Mesh(GEO.flag, new THREE.MeshStandardMaterial({ color: COL[i % COL.length], roughness: 0.5, side: THREE.DoubleSide }));
+    fl.position.set(0.13, 0.33, 0); fl.castShadow = true; g.add(fl);
+    const stack = [];
+    for (let k = 0; k < 3; k++) {
+      const a = new THREE.Mesh(GEO.cone, mat);
+      a.position.set(-0.17 + k * 0.17, 0.15, 0.02 + (k % 2) * 0.14);
+      a.castShadow = true; a.visible = false; g.add(a);
+      stack.push(a);
+    }
+    const m = mountAt(body, g, lat, lon, 0.0);
+    return { ...m, stack, flag: fl, pole };
+  });
+
+  // it was left floating in the first pass; every other product has a stand
+  const caps = pedestalPair(
+    new THREE.MeshStandardMaterial({ color: 0x14202e, roughness: 0.3, metalness: 0.55 }),
+    new THREE.MeshStandardMaterial({ color: 0x14202e, roughness: 0.3, metalness: 0.55 }),
+    MAT.gold()
+  );
+  root.add(caps.top, caps.bottom);
+
+  return { root, body, ball, markers, caps };
+}
+
+/* Marble Maze: a glass shell with a real labyrinth inside and a steel ball */
+function marbleMaze() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+
+  const shell = new THREE.Mesh(
+    new THREE.SphereGeometry(R_SPHERE, 72, 48),
+    new THREE.MeshPhysicalMaterial({
+      color: 0x8fb6e8, roughness: 0.08, metalness: 0.0,
+      transmission: 0.92, thickness: 0.7, ior: 1.45,
+      transparent: true, opacity: 0.38, side: THREE.DoubleSide
+    })
+  );
+  body.add(shell);
+
+  // concentric tracks with gaps, which is what the product's maze reads as
+  const tracks = [];
+  const gold = MAT.gold();
+  for (let i = 0; i < 7; i++) {
+    const r = 1.80 - i * 0.22;
+    const y = 1.45 - i * 0.48;
+    const rr = Math.sqrt(Math.max(0.04, R_SPHERE*R_SPHERE - y*y)) * 0.92;
+    const arc = THREE.MathUtils.degToRad(276);
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(rr, 0.055, 12, 96, arc),
+      new THREE.MeshStandardMaterial({ color: i % 2 ? 0xc8a24a : 0xb9bcc2, roughness: 0.3, metalness: 0.85 })
+    );
+    /* The stagger has to go on a parent, not on the ring's own z: after
+       rotation.x the local z is no longer vertical, so rotating there tilted
+       every track and the maze read as a loose spring. */
+    ring.rotation.x = Math.PI / 2;
+    ring.castShadow = true;
+    const hold = new THREE.Group();
+    hold.rotation.y = THREE.MathUtils.degToRad(i * 61);
+    hold.position.y = y;
+    hold.add(ring);
+    body.add(hold);
+    // short radial walls at each gap, so the labyrinth reads as a route
+    for (const sideA of [0, arc]) {
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.30),
+        new THREE.MeshStandardMaterial({ color: 0xb9bcc2, roughness: 0.35, metalness: 0.8 }));
+      wall.position.set(Math.sin(sideA) * rr, 0.14, Math.cos(sideA) * rr);
+      wall.rotation.y = sideA;
+      wall.castShadow = true;
+      hold.add(wall);
+    }
+    tracks.push({ ring, r: rr, y });
+  }
+  const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.9, 20), gold);
+  body.add(axis);
+
+  const marble = new THREE.Mesh(new THREE.SphereGeometry(0.23, 40, 28),
+    new THREE.MeshStandardMaterial({ color: 0xf2f6fb, roughness: 0.06, metalness: 1.0,
+                                     emissive: 0x4a5a74, emissiveIntensity: 0.55 }));
+  marble.castShadow = true;
+  marble.renderOrder = 2;
+  root.add(marble);
+  // a lamp travelling with the ball, so it is never lost against the tracks
+  const spark = new THREE.PointLight(0xdbe8ff, 26, 7.5);
+  root.add(spark);
+
+  const caps = pedestalPair(
+    new THREE.MeshStandardMaterial({ color: 0x1d2330, roughness: 0.3, metalness: 0.5 }),
+    new THREE.MeshStandardMaterial({ color: 0x1d2330, roughness: 0.3, metalness: 0.5 }),
+    gold
+  );
+  root.add(caps.top, caps.bottom);
+
+  return { root, body, shell, tracks, marble, spark, caps };
+}
+
+/* MindSphere Quest: ivory sphere studded with gold-rimmed discs that flip */
+function mindSphere() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(R_SPHERE, 96, 64),
+    new THREE.MeshStandardMaterial({ color: 0x1b2030, roughness: 0.40, metalness: 0.25 })
+  );
+  ball.castShadow = true; ball.receiveShadow = true;
+  body.add(ball);
+
+  const face = crownTexture();
+  const backMat = new THREE.MeshStandardMaterial({ color: 0x2a3146, roughness: 0.5, metalness: 0.2 });
+  const faceMat = new THREE.MeshStandardMaterial({ map: face, roughness: 0.35, metalness: 0.15 });
+  const rimMat  = MAT.gold();
+
+  const discs = [];
+  const RINGS = [[62, 7], [38, 11], [13, 13], [-13, 13], [-38, 11], [-62, 7]];
+  RINGS.forEach(([lat, n], ri) => {
+    for (let i = 0; i < n; i++) {
+      const g = new THREE.Group();
+      const d = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.05, 32), [rimMat, faceMat, backMat]);
+      // CylinderGeometry groups: 0 side, 1 top, 2 bottom
+      d.castShadow = true;
+      g.add(d);
+      const m = mountAt(body, g, lat, (360 / n) * i + ri * 11, -0.01);
+      discs.push({ ...m, mesh: d, order: ri * 20 + i });
+    }
+  });
+
+  const caps = pedestalPair(
+    new THREE.MeshStandardMaterial({ color: 0x141824, roughness: 0.3, metalness: 0.5 }),
+    new THREE.MeshStandardMaterial({ color: 0x141824, roughness: 0.3, metalness: 0.5 }),
+    rimMat
+  );
+  root.add(caps.top, caps.bottom);
+
+  return { root, body, ball, discs, caps };
+}
+
+/* Strateosphere: blue army over red army, ranks hidden until they lift */
+function strateoSphere() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(R_SPHERE, 96, 64),
+    new THREE.MeshStandardMaterial({ map: terrainTexture(), roughness: 0.55, metalness: 0.05 })
+  );
+  ball.castShadow = true; ball.receiveShadow = true;
+  body.add(ball);
+
+  const pieces = [];
+  function army(latDeg, count, phase, mat, up) {
+    for (let i = 0; i < count; i++) {
+      const g = new THREE.Group();
+      const peg = new THREE.Mesh(GEO.peg, mat); peg.position.y = 0.06; peg.castShadow = true; g.add(peg);
+      const p = new THREE.Mesh(GEO.pylon, mat); p.position.y = 0.12; p.castShadow = true; g.add(p);
+      const rank = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.03, 20), MAT.gold());
+      rank.position.y = 0.70; rank.visible = false; g.add(rank);
+      pieces.push({ ...mountAt(body, g, latDeg, phase + (360 / count) * i), rank, up });
+    }
+  }
+  army( 62, 7,  0,  MAT.blue(),    true);
+  army( 40, 11, 14, MAT.blue(),    true);
+  army( 17, 13, 7,  MAT.blue(),    true);
+  army(-17, 13, 7,  MAT.crimson(), false);
+  army(-40, 11, 14, MAT.crimson(), false);
+  army(-62, 7,  0,  MAT.crimson(), false);
+
+  const caps = pedestalPair(MAT.blue(), MAT.crimson(), MAT.steel());
+  root.add(caps.top, caps.bottom);
+
+  return { root, body, ball, pieces, caps };
+}
+
+/* Canvas Sphere: a blank one that paint sweeps across */
+function canvasSphere() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+
+  const blank = new THREE.Mesh(
+    new THREE.SphereGeometry(R_SPHERE, 96, 64),
+    new THREE.MeshStandardMaterial({ color: 0xf4f2ed, roughness: 0.78, metalness: 0.02 })
+  );
+  blank.castShadow = true; blank.receiveShadow = true;
+  body.add(blank);
+
+  const mask = maskTexture();
+  const painted = new THREE.Mesh(
+    new THREE.SphereGeometry(R_SPHERE * 1.004, 96, 64),
+    new THREE.MeshStandardMaterial({
+      map: paintedTexture(), alphaMap: mask.tex, transparent: true,
+      roughness: 0.40, metalness: 0.05
+    })
+  );
+  painted.castShadow = true;
+  body.add(painted);
+
+  // the paint pots, standing on the floor beside the sphere
+  const pots = [];
+  const POT = ['#e2483d','#f0a93c','#f2dd55','#54b86a','#3f8fd8','#8a5ad0','#e06ab0','#30c4b0'];
+  POT.forEach((hex, i) => {
+    const a = (i / POT.length) * Math.PI * 2;
+    const p = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.16, 0.14, 0.26, 24),
+      new THREE.MeshStandardMaterial({ color: new THREE.Color(hex), roughness: 0.35, metalness: 0.1 })
+    );
+    p.position.set(Math.sin(a) * 3.5, FLOOR_Y + 0.13, Math.cos(a) * 3.5);
+    p.castShadow = true; p.receiveShadow = true;
+    root.add(p);
+    pots.push(p);
+  });
+
+  const caps = pedestalPair(
+    new THREE.MeshStandardMaterial({ color: 0x20232c, roughness: 0.3, metalness: 0.4 }),
+    new THREE.MeshStandardMaterial({ color: 0x20232c, roughness: 0.3, metalness: 0.4 }),
+    MAT.steel()
+  );
+  root.add(caps.top, caps.bottom);
+
+  return { root, body, blank, painted, mask, pots, caps };
+}
+
+/* =============================== physics ================================ */
+/* Rapier, not Ammo.js: Ammo is an Emscripten port of Bullet from 2015 and is
+   not in this project, while Rapier is current, deterministic and already a
+   dependency. Same job - real rigid-body motion rather than keyframed fakery. */
+function newWorld(g = -9.81) {
+  const world = new RAPIER.World({ x: 0, y: g, z: 0 });
+  world.timestep = 1 / 120;
+  const ground = world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, FLOOR_Y - 0.5, 0));
+  world.createCollider(RAPIER.ColliderDesc.cuboid(60, 0.5, 60).setRestitution(0.28).setFriction(0.9), ground);
+  return world;
+}
+function stepWorld(world, dt) {
+  let n = Math.min(12, Math.round(dt / world.timestep));
+  while (n-- > 0) world.step();
+}
+/* reparent while keeping the object exactly where it looks like it is */
+function detach(obj, newParent) {
+  obj.updateWorldMatrix(true, false);
+  const p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+  obj.matrixWorld.decompose(p, q, s);
+  newParent.add(obj);
+  obj.position.copy(p); obj.quaternion.copy(q); obj.scale.copy(s);
+  return { p, q };
+}
+
+/* =============================== shots ================================== */
+/* A scene is a list of camera beats; each gets a slice of the runtime and a
+   local 0..1, so a shot can hold, drift, then snap without fighting the next. */
+function shots(t, list) {
+  const total = list.reduce((s, x) => s + x.len, 0);
+  let acc = 0;
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
+    if (t <= acc + s.len || i === list.length - 1) { s.fn(cl((t - acc) / s.len)); return i; }
+    acc += s.len;
+  }
+}
+
+/* ============================== registry ================================ */
+const SCENES = {};
+const define = (name, dur, build) => { SCENES[name] = { name, dur, build }; };
+
+/* ---- 1. Imperial Kings, the hero shot ---------------------------------- */
+define('chessHero', 8.0, () => {
+  const P = chessSphere('chess');
+  stage.add(P.root);
+  return {
+    frame(t) {
+      const p = cl(t / 8.0);
+      P.body.rotation.y = -p * Math.PI * 0.85;
+      // a warm rim travelling round behind the product as the camera arcs
+      const a = p * Math.PI * 2;
+      rimWarm.position.set(Math.sin(a + 2.4) * 11, 5.5 + Math.sin(a) * 2, Math.cos(a + 2.4) * 11);
+      renderer.toneMappingExposure = 1.15 + Math.max(0, 0.30 - p) * 1.6;
+      shots(t, [
+        { len: 2.0, fn: u => orbit(u, { az0:-42, az1: 26, el0:-19, el1: -4, d0: 19.5, d1: 14.2, fov0: 34, fov1: 32, ease: 'out' }) },
+        { len: 2.8, fn: u => orbit(u, { az0: 26, az1: 196, el0: -4, el1: 13, d0: 14.2, d1: 12.6, ease: 'inout' }) },
+        { len: 1.9, fn: u => orbit(u, { az0:196, az1: 232, el0: 13, el1: 15, d0: 12.6, d1: 10.4, fov0: 32, fov1: 28, tgt:[0,0.2,0], ease: 'inout' }) },
+        { len: 1.3, fn: u => orbit(u, { az0:232, az1: 286, el0: 15, el1:  6, d0: 10.4, d1: 14.4, fov0: 28, fov1: 34, tgt:[0,0.2,0], ease: 'out' }) },
+      ]);
+    },
+    dispose() { stage.remove(P.root); }
+  };
+});
+
+/* ---- 2. Royal Checkers, faster and harder lit --------------------------- */
+define('checkersHero', 7.0, () => {
+  const P = chessSphere('checkers');
+  stage.add(P.root);
+  rimWarm.color.set(0xff7a58);
+  return {
+    frame(t) {
+      const p = cl(t / 7.0);
+      P.body.rotation.y = p * Math.PI * 1.15;
+      key.intensity = 3.0 + Math.sin(p * Math.PI * 3) * 0.45;
+      renderer.toneMappingExposure = 1.18 + Math.max(0, 0.22 - p) * 1.8;
+      shots(t, [
+        { len: 1.5, fn: u => orbit(u, { az0: 200, az1: 150, el0: 26, el1: 8, d0: 9.0, d1: 13.4, fov0: 26, fov1: 33, ease: 'out' }) },
+        { len: 1.2, fn: u => orbit(u, { az0: 150, az1: 118, el0: 8, el1: 2, d0: 13.4, d1: 13.0, ease: 'inout' }) },
+        { len: 1.6, fn: u => orbit(u, { az0: 118, az1: -10, el0: 2, el1: -14, d0: 13.0, d1: 11.4, ease: 'inout' }) },
+        { len: 1.4, fn: u => orbit(u, { az0: -10, az1: -46, el0:-14, el1: 6, d0: 11.4, d1: 8.2, fov0: 33, fov1: 27, ease: 'inout' }) },
+        { len: 1.3, fn: u => orbit(u, { az0: -46, az1: -92, el0: 6, el1: 16, d0: 8.2, d1: 15.6, fov0: 27, fov1: 35, ease: 'out' }) },
+      ]);
+    },
+    dispose() { stage.remove(P.root); resetLights(); }
+  };
+});
+
+/* ---- 3. The burst: every piece thrown off under real physics ------------ */
+define('burst', 9.0, () => {
+  const P = chessSphere('chess');
+  stage.add(P.root);
+  const world = newWorld(-11.0);
+  const bodies = [];
+  let fired = false;
+  const FIRE = 1.9;
+
+  function fire() {
+    for (const pt of P.parts) {
+      const { p, q } = detach(pt.obj, stage);
+      const rb = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic()
+          .setTranslation(p.x, p.y, p.z)
+          .setRotation({ x: q.x, y: q.y, z: q.z, w: q.w })
+          .setLinearDamping(0.12).setAngularDamping(0.22)
+      );
+      world.createCollider(
+        RAPIER.ColliderDesc.capsule(0.16, 0.17).setRestitution(0.34).setFriction(0.85).setDensity(1.6), rb
+      );
+      // outward along the surface normal, with lift and a random tumble
+      const n = pt.dir.clone().applyQuaternion(P.body.quaternion).normalize();
+      const sp = 4.6 + Math.random() * 2.8;
+      rb.setLinvel({ x: n.x * sp, y: n.y * sp + 2.4 + Math.random() * 1.5, z: n.z * sp }, true);
+      rb.setAngvel({ x: (Math.random()-0.5)*13, y: (Math.random()-0.5)*13, z: (Math.random()-0.5)*13 }, true);
+      bodies.push({ rb, obj: pt.obj });
+    }
+    /* The stand stays put. Throwing the caps as well left two wide black
+       plates tumbling like frisbees and the sphere apparently levitating,
+       which read as a glitch; keeping it seated says "the core remains". */
+    fired = true;
+  }
+
+  return {
+    frame(t, dt) {
+      const p = cl(t / 9.0);
+      if (!fired) {
+        P.body.rotation.y = -t * 0.55;
+        if (t >= FIRE) fire();
+      } else {
+        stepWorld(world, dt);
+        for (const b of bodies) {
+          const tr = b.rb.translation(), rt = b.rb.rotation();
+          b.obj.position.set(tr.x, tr.y, tr.z);
+          b.obj.quaternion.set(rt.x, rt.y, rt.z, rt.w);
+        }
+        P.body.rotation.y = -FIRE * 0.55 - (t - FIRE) * 0.26;
+      }
+      renderer.toneMappingExposure = 1.15 + (fired ? 0.12 : 0);
+      shots(t, [
+        { len: 1.9, fn: u => orbit(u, { az0: -24, az1: 4, el0: 4, el1: 1, d0: 11.0, d1: 10.2, fov0: 30, fov1: 29, ease: 'inout' }) },
+        { len: 2.4, fn: u => orbit(u, { az0: 4, az1: 58, el0: 1, el1: 17, d0: 10.2, d1: 19.5, fov0: 29, fov1: 36, tgt:[0,0.4,0], ease: 'out' }) },
+        { len: 2.4, fn: u => orbit(u, { az0: 58, az1: 126, el0: 17, el1: 24, d0: 19.5, d1: 20.5, tgt:[0,-0.6,0], fov0: 36, fov1: 36, ease: 'inout' }) },
+        { len: 2.3, fn: u => orbit(u, { az0:126, az1: 172, el0: 24, el1: 9, d0: 20.5, d1: 13.5, tgt:[0,-1.4,0], fov0: 36, fov1: 31, ease: 'inout' }) },
+      ]);
+    },
+    dispose() { stage.remove(P.root); for (const b of bodies) if (b.obj.parent) b.obj.parent.remove(b.obj); world.free(); }
+  };
+});
+
+/* ---- 4. The assembly: pieces fly in and seat onto their pegs ------------ */
+define('assemble', 7.5, () => {
+  const P = chessSphere('chess');
+  stage.add(P.root);
+  // each part starts far out along its own normal, with a random spin offset
+  const seeds = P.parts.map((pt, i) => ({
+    pt, out: 7.5 + Math.random() * 6.5,
+    t0: 0.10 + (i / P.parts.length) * 0.42 + Math.random() * 0.06,
+    spin: (Math.random() - 0.5) * 7
+  }));
+  const capTop0 = P.caps.top.position.y, capBot0 = P.caps.bottom.position.y;
+  return {
+    frame(t) {
+      const p = cl(t / 7.5);
+      for (const s of seeds) {
+        const u = cl((p - s.t0) / 0.30);
+        const e = eBack(u);                       // overshoot, then settle
+        const d = (1 - e) * s.out;
+        s.pt.obj.position.copy(s.pt.base).addScaledVector(s.pt.dir, d);
+        s.pt.obj.quaternion.copy(s.pt.quat);
+        if (u < 1) s.pt.obj.rotateY(s.spin * (1 - u) * 4.0);
+        s.pt.obj.visible = u > 0;
+      }
+      const cu = cl((p - 0.56) / 0.30), ce = eBack(cu);
+      P.caps.top.position.y    = capTop0 + (1 - ce) * 9.0;
+      P.caps.bottom.position.y = capBot0 - (1 - ce) * 6.0;
+      P.caps.top.visible = cu > 0; P.caps.bottom.visible = cu > 0;
+      P.body.rotation.y = p * Math.PI * 0.55;
+      renderer.toneMappingExposure = 1.10 + eOut(cl(p / 0.3)) * 0.12;
+      shots(t, [
+        { len: 2.6, fn: u => orbit(u, { az0: 30, az1: -14, el0: -22, el1: -6, d0: 21.0, d1: 15.0, fov0: 38, fov1: 33, ease: 'out' }) },
+        { len: 2.6, fn: u => orbit(u, { az0: -14, az1: -84, el0: -6, el1: 14, d0: 15.0, d1: 12.8, ease: 'inout' }) },
+        { len: 2.3, fn: u => orbit(u, { az0: -84, az1:-126, el0: 14, el1: 4, d0: 12.8, d1: 9.4, fov0: 33, fov1: 28, tgt:[0,0.3,0], ease: 'inout' }) },
+      ]);
+    },
+    dispose() { stage.remove(P.root); }
+  };
+});
+
+/* ---- 5. Marble Maze: the ball runs the labyrinth ------------------------ */
+define('maze', 7.5, () => {
+  const P = marbleMaze();
+  stage.add(P.root);
+  // The marble is driven along the track geometry rather than by the solver:
+  // a 0.17 ball against seven thin open tori tunnels at speed, and a run that
+  // reads correctly every time beats one that is occasionally right.
+  const TR = P.tracks;
+  function marbleAt(u) {
+    const f = cl(u) * (TR.length - 1);
+    const i = Math.min(TR.length - 2, Math.floor(f));
+    const k = f - i;
+    const a = TR[i], b = TR[i + 1];
+    const turns = 1.35;
+    const ang = (i + k) * Math.PI * 2 * turns;
+    const r = mix(a.r, b.r, k), y = mix(a.y, b.y, k);
+    return new THREE.Vector3(Math.sin(ang) * r, y + 0.20, Math.cos(ang) * r);
+  }
+  return {
+    frame(t) {
+      const p = cl(t / 7.5);
+      P.body.rotation.y = p * Math.PI * 0.75;
+      const run = eInOut(cl((p - 0.12) / 0.72));
+      const pos = marbleAt(run).applyAxisAngle(new THREE.Vector3(0,1,0), P.body.rotation.y);
+      P.marble.position.copy(pos);
+      P.marble.rotation.x = run * 46; P.marble.rotation.z = run * 23;
+      P.spark.position.copy(pos);
+      fill.position.set(pos.x * 1.6, pos.y + 2.2, pos.z * 1.6 + 4);
+      renderer.toneMappingExposure = 1.22;
+      shots(t, [
+        { len: 1.6, fn: u => orbit(u, { az0: -30, az1: 6, el0: 32, el1: 16, d0: 15.5, d1: 10.4, fov0: 34, fov1: 29, tgt:[0,1.1,0], ease: 'out' }) },
+        { len: 2.4, fn: u => orbit(u, { az0: 6, az1: 92, el0: 16, el1: 2, d0: 10.4, d1: 8.6, fov0: 29, fov1: 27, tgt:[0,0.5,0], ease: 'inout' }) },
+        { len: 2.0, fn: u => orbit(u, { az0: 92, az1: 176, el0: 2, el1: -12, d0: 8.6, d1: 9.2, tgt:[0,-0.5,0], ease: 'inout' }) },
+        { len: 1.5, fn: u => orbit(u, { az0: 176, az1: 226, el0:-12, el1: 10, d0: 9.2, d1: 16.2, fov0: 27, fov1: 35, tgt:[0,-0.3,0], ease: 'out' }) },
+      ]);
+    },
+    ownFill: true,
+    dispose() { stage.remove(P.root); resetLights(); }
+  };
+});
+
+/* ---- 6. Risk It All: the globe is claimed, territory by territory ------- */
+define('risk', 8.0, () => {
+  const P = riskGlobe();
+  stage.add(P.root);
+  const order = P.markers.map((m, i) => ({ m, t0: 0.16 + (i / P.markers.length) * 0.56 }));
+  return {
+    frame(t) {
+      const p = cl(t / 8.0);
+      P.body.rotation.y = -p * Math.PI * 1.25;
+      for (const { m, t0 } of order) {
+        const u = cl((p - t0) / 0.10);
+        m.obj.visible = u > 0;
+        m.obj.scale.setScalar(u > 0 ? eBack(u) : 0.001);
+        m.stack.forEach((a, k) => {
+          const au = cl((p - t0 - 0.07 - k * 0.035) / 0.08);
+          a.visible = au > 0;
+          a.scale.setScalar(au > 0 ? eBack(au) : 0.001);
+        });
+      }
+      rimCool.intensity = 0.7 + p * 0.5;
+      renderer.toneMappingExposure = 1.16 + Math.max(0, 0.2 - p) * 1.2;
+      shots(t, [
+        { len: 2.1, fn: u => orbit(u, { az0: 160, az1: 104, el0: -6, el1: 10, d0: 18.6, d1: 12.2, fov0: 36, fov1: 31, ease: 'out' }) },
+        { len: 2.4, fn: u => orbit(u, { az0: 104, az1: 18, el0: 10, el1: 22, d0: 12.2, d1: 10.4, ease: 'inout' }) },
+        { len: 2.0, fn: u => orbit(u, { az0: 18, az1: -56, el0: 22, el1: 6, d0: 10.4, d1: 8.0, fov0: 31, fov1: 27, ease: 'inout' }) },
+        { len: 1.5, fn: u => orbit(u, { az0: -56, az1: -112, el0: 6, el1: 18, d0: 8.0, d1: 15.4, fov0: 27, fov1: 34, ease: 'out' }) },
+      ]);
+    },
+    dispose() { stage.remove(P.root); resetLights(); }
+  };
+});
+
+/* ---- 7. MindSphere Quest: the discs turn over in a wave ----------------- */
+define('mind', 7.0, () => {
+  const P = mindSphere();
+  stage.add(P.root);
+  const N = P.discs.length;
+  // flip order follows the surface, so the wave travels rather than scatters
+  const seq = P.discs.map((d, i) => ({ d, t0: 0.14 + (d.base.y + R_SPHERE) / (2 * R_SPHERE) * 0.46 + (i % 5) * 0.012 }));
+  for (const { d } of seq) d.obj.rotateX(Math.PI);
+  return {
+    frame(t) {
+      const p = cl(t / 7.0);
+      P.body.rotation.y = p * Math.PI * 1.05;
+      for (const { d, t0 } of seq) {
+        const u = cl((p - t0) / 0.22);
+        d.obj.quaternion.copy(d.quat);
+        d.obj.rotateX(Math.PI * (1 - eInOut(u)));
+        const lift = Math.sin(cl(u) * Math.PI) * 0.16;
+        d.obj.position.copy(d.base).addScaledVector(d.dir, lift);
+      }
+      key.color.setHSL(0.11, 0.35, 0.72 + Math.sin(p * Math.PI * 2) * 0.05);
+      renderer.toneMappingExposure = 1.20;
+      shots(t, [
+        { len: 1.8, fn: u => orbit(u, { az0: -70, az1: -22, el0: 34, el1: 12, d0: 16.0, d1: 11.4, fov0: 34, fov1: 30, ease: 'out' }) },
+        { len: 2.2, fn: u => orbit(u, { az0: -22, az1: 62, el0: 12, el1: -8, d0: 11.4, d1: 10.0, ease: 'inout' }) },
+        { len: 1.8, fn: u => orbit(u, { az0: 62, az1: 128, el0: -8, el1: 14, d0: 10.0, d1: 8.2, fov0: 30, fov1: 26, tgt:[0,0.4,0], ease: 'inout' }) },
+        { len: 1.2, fn: u => orbit(u, { az0: 128, az1: 170, el0: 14, el1: 6, d0: 8.2, d1: 15.0, fov0: 26, fov1: 34, ease: 'out' }) },
+      ]);
+    },
+    dispose() { stage.remove(P.root); resetLights(); }
+  };
+});
+
+/* ---- 8. Strateosphere: two armies, ranks hidden until they lift --------- */
+define('strateo', 7.5, () => {
+  const P = strateoSphere();
+  stage.add(P.root);
+  return {
+    frame(t) {
+      const p = cl(t / 7.5);
+      P.body.rotation.y = -p * Math.PI * 0.95;
+      // the whole blue army lifts, then the red, exposing the rank discs
+      const bu = eInOut(cl((p - 0.30) / 0.20));
+      const ru = eInOut(cl((p - 0.52) / 0.20));
+      for (const pc of P.pieces) {
+        const u = pc.up ? bu : ru;
+        pc.obj.position.copy(pc.base).addScaledVector(pc.dir, u * 0.52);
+        pc.rank.visible = u > 0.45;
+        pc.rank.scale.setScalar(cl((u - 0.45) / 0.4) || 0.001);
+      }
+      rimCool.intensity = 0.7 + bu * 0.6;
+      rimWarm.intensity = 2.1 + ru * 1.1;
+      renderer.toneMappingExposure = 1.17;
+      shots(t, [
+        { len: 2.0, fn: u => orbit(u, { az0: 12, az1: -40, el0: 30, el1: 6, d0: 17.0, d1: 12.0, fov0: 35, fov1: 31, ease: 'out' }) },
+        { len: 2.0, fn: u => orbit(u, { az0: -40, az1: -96, el0: 6, el1: -2, d0: 12.0, d1: 10.6, ease: 'inout' }) },
+        { len: 2.0, fn: u => orbit(u, { az0: -96, az1:-166, el0: -2, el1:-24, d0: 10.6, d1: 11.4, fov0: 31, fov1: 30, ease: 'inout' }) },
+        { len: 1.5, fn: u => orbit(u, { az0:-166, az1:-214, el0:-24, el1: 12, d0: 11.4, d1: 16.4, fov0: 30, fov1: 35, ease: 'out' }) },
+      ]);
+    },
+    dispose() { stage.remove(P.root); resetLights(); }
+  };
+});
+
+/* ---- 9. Canvas Sphere: a blank one, and paint taking it over ------------ */
+define('canvas', 7.5, () => {
+  const P = canvasSphere();
+  stage.add(P.root);
+  const { canvas: mc, ctx: mx, tex } = P.mask;
+  return {
+    frame(t) {
+      const p = cl(t / 7.5);
+      P.body.rotation.y = p * Math.PI * 1.10;
+      // paint is revealed by repainting the alpha map: a soft band that sweeps
+      // down the sphere, with a ragged edge so it reads as brushed, not wiped
+      const u = cl((p - 0.16) / 0.56);
+      mx.clearRect(0, 0, mc.width, mc.height);
+      mx.fillStyle = '#000'; mx.fillRect(0, 0, mc.width, mc.height);
+      const edge = u * (mc.height + 90) - 45;
+      const g = mx.createLinearGradient(0, edge - 52, 0, edge + 14);
+      g.addColorStop(0, '#fff'); g.addColorStop(1, '#000');
+      mx.fillStyle = '#fff'; mx.fillRect(0, 0, mc.width, Math.max(0, edge - 52));
+      mx.fillStyle = g;       mx.fillRect(0, Math.max(0, edge - 52), mc.width, 66);
+      mx.fillStyle = '#fff';
+      for (let i = 0; i < 26; i++) {
+        const x0 = (i / 26) * mc.width;
+        const h = Math.sin(i * 2.7 + u * 9) * 22 + Math.cos(i * 1.3) * 12;
+        mx.beginPath(); mx.ellipse(x0, edge - 20 + h * 0.5, 26, 16, 0, 0, Math.PI * 2); mx.fill();
+      }
+      tex.needsUpdate = true;
+      P.pots.forEach((pot, i) => {
+        const pu = cl((p - 0.10 - i * 0.03) / 0.16);
+        pot.position.y = FLOOR_Y + 0.13 + Math.sin(cl(pu) * Math.PI) * 0.55;
+        pot.rotation.z = Math.sin(pu * Math.PI * 2) * 0.3;
+      });
+      renderer.toneMappingExposure = 1.24 - u * 0.06;
+      shots(t, [
+        { len: 1.8, fn: v => orbit(v, { az0: 48, az1: 8, el0: -18, el1: 4, d0: 18.0, d1: 12.4, fov0: 36, fov1: 32, ease: 'out' }) },
+        { len: 2.4, fn: v => orbit(v, { az0: 8, az1: -72, el0: 4, el1: 20, d0: 12.4, d1: 10.2, tgt:[0,0.5,0], ease: 'inout' }) },
+        { len: 1.9, fn: v => orbit(v, { az0: -72, az1:-134, el0: 20, el1: 2, d0: 10.2, d1: 8.4, fov0: 32, fov1: 28, ease: 'inout' }) },
+        { len: 1.4, fn: v => orbit(v, { az0:-134, az1:-186, el0: 2, el1: 14, d0: 8.4, d1: 16.0, fov0: 28, fov1: 35, ease: 'out' }) },
+      ]);
+    },
+    dispose() { stage.remove(P.root); resetLights(); }
+  };
+});
+
+/* =============================== driver ================================= */
+let cur = null;
+
+window.__renderScene = function (name, t, scale) {
+  const tt = t * (scale || 1);
+  if (!cur || cur.name !== name || tt < cur.last - 1e-6) {
+    if (cur) cur.inst.dispose();
+    while (stage.children.length) stage.remove(stage.children[0]);
+    resetLights();
+    cur = { name, inst: SCENES[name].build(), last: 0 };
+    cur.inst.frame(0, 0);
+  }
+  const dt = Math.min(0.12, Math.max(0, tt - cur.last));
+  cur.inst.frame(tt, dt);
+  cur.last = tt;
+  // keep the soft fill just behind the lens unless the scene placed it itself
+  if (!cur.inst.ownFill) fill.position.copy(camera.position).multiplyScalar(0.88);
+  renderer.render(scene, camera);
+  return true;
+};
+
+window.__scenes = Object.values(SCENES).map(s => ({ name: s.name, dur: s.dur }));
+
+await RAPIER.init();
+window.__ready = true;
+</script>
+</body>
+</html>

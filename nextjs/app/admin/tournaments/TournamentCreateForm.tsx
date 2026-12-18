@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import styled from "styled-components";
 import { createTournamentAction } from "./actions";
 
-export default function TournamentCreateForm() {
+export default function TournamentCreateForm({ paidAllowed = false }: { paidAllowed?: boolean }) {
   const [state, formAction, pending] = useActionState(
     createTournamentAction, {} as { error?: string; ok?: boolean; slug?: string },
   );
@@ -70,6 +70,73 @@ export default function TournamentCreateForm() {
         <label>Description (optional)</label>
         <textarea name="description" rows={3} maxLength={2000} />
       </Field>
+
+      <Legend>Entry and prizes</Legend>
+      {paidAllowed ? (
+        <Note>
+          Any fee makes this a paid, prize-bearing competition: 18+, identity verification required,
+          and the excluded-jurisdiction list applies. The rules page is generated from these
+          settings, and entrants accept that exact version.
+        </Note>
+      ) : (
+        <Locked>
+          <strong>Entry is free. Prizes are non-cash.</strong> ADR-0003 (accepted, 2026-10-19) holds
+          paid competition until three things exist: external legal review per jurisdiction, written
+          Stripe approval to run prize contests, and a tax reporting workflow. Stripe&rsquo;s
+          acceptable-use policy restricts prize contests, and a suspension would freeze shop revenue
+          too. Describe the prize below instead — free product, a shop discount code, or the title.
+        </Locked>
+      )}
+      <Row>
+        <Field>
+          <label>Entry fee (USD)</label>
+          <input
+            name="entryFee" type="number" min="0" step="0.5" defaultValue="0"
+            disabled={!paidAllowed}
+            title={paidAllowed ? undefined : "Locked at $0 by ADR-0003"}
+          />
+        </Field>
+        <Field>
+          <label>Prize pool (USD, blank = from fees)</label>
+          <input
+            name="prizePool" type="number" min="0" step="1" placeholder={paidAllowed ? "auto" : "n/a"}
+            disabled={!paidAllowed}
+            title={paidAllowed ? undefined : "Locked at $0 by ADR-0003"}
+          />
+        </Field>
+      </Row>
+      <Row>
+        <Field>
+          <label>Non-cash prize (optional)</label>
+          <input name="prizeDescription" maxLength={500} placeholder="e.g. a signed Collector's sphere" />
+        </Field>
+        <Field>
+          <label>Prize sponsor (optional)</label>
+          <input name="prizeSponsor" maxLength={120} />
+        </Field>
+      </Row>
+      <Row>
+        <Field>
+          <label>Rating floor (optional)</label>
+          <input name="minRating" type="number" min="0" max="3000" placeholder="none" />
+        </Field>
+        <Field>
+          <label>Rating ceiling (optional)</label>
+          <input name="maxRating" type="number" min="0" max="3000" placeholder="none" />
+        </Field>
+      </Row>
+      <Check>
+        <label>
+          <input type="checkbox" name="verifiedOnly" /> Require identity verification (forced on for
+          paid events)
+        </label>
+        {paidAllowed && (
+          <label>
+            <input type="checkbox" name="freeEntryAvailable" /> Offer a free alternative method of
+            entry alongside the paid one
+          </label>
+        )}
+      </Check>
       {state?.error && <Err>{state.error}</Err>}
       {state?.ok && <Ok>Created — opening tournament…</Ok>}
       <Submit disabled={pending}>{pending ? "Creating…" : "Create"}</Submit>
@@ -90,6 +157,25 @@ const Field = styled.div`
     background:var(--bg3,#111009);color:var(--text,#f5f0e8);
     border:1px solid var(--border,#2a2218);border-radius:5px;padding:7px 9px;font-size:13px;font-family:inherit;
   }
+`;
+const Locked = styled.p`
+  margin:0;padding:10px 12px;border-radius:7px;font-size:11.5px;line-height:1.6;
+  color:var(--text-muted,#a89880);background:rgba(240,192,64,.06);
+  border:1px solid rgba(240,192,64,.3);
+  strong{color:var(--gold-light,#f0c040);}
+`;
+const Legend = styled.h3`
+  margin:14px 0 0;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gold,#c9a227);
+`;
+const Note = styled.p`
+  margin:0;font-size:11.5px;line-height:1.6;color:var(--text-muted,#a89880);
+`;
+const Check = styled.div`
+  display:grid;gap:6px;
+  label{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--text,#f5f0e8);
+        line-height:1.5;}
+  input{margin-top:2px;}
 `;
 const Submit = styled.button`
   align-self:flex-start;background:var(--gold,#c9a227);color:#000;border:none;border-radius:6px;

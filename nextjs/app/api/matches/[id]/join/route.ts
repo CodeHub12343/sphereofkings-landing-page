@@ -3,7 +3,7 @@ import { currentPlayer } from "@/lib/auth/player-session";
 import { claimOpenInvite, enforceInviteExpiry, getMatch, isOpenSeat } from "@/lib/db/collections/matches";
 import { broadcast, matchChannel } from "@/lib/realtime/pusher";
 import { pushNotification } from "@/lib/notifications";
-import { canSendChallenges, minorGateMessage } from "@/lib/safety-gates";
+import { guardPlayer } from "@/lib/trust/guard";
 
 export const runtime = "nodejs";
 
@@ -33,9 +33,8 @@ export async function POST(
         : "Someone else already took this seat.";
     return NextResponse.json({ error: reason }, { status: 409 });
   }
-  if (!canSendChallenges(me)) {
-    return NextResponse.json({ error: minorGateMessage("join matches") }, { status: 403 });
-  }
+  const g = await guardPlayer(me, "accept-challenge");
+  if (!g.ok) return g.response;
 
   const joined = await claimOpenInvite(id, {
     playerId: me.id, username: me.username, displayName: me.displayName,

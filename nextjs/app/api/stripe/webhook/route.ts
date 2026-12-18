@@ -27,6 +27,11 @@ import {
   tier as tierOf,
 } from "@/lib/sponsorship";
 import { createElement } from "react";
+import {
+  handlePlatformPaymentFailed,
+  handlePlatformPaymentSucceeded,
+  handlePlatformRefund,
+} from "@/lib/payments/platform-webhooks";
 
 // Stripe webhook endpoint. Verifies the signature with
 // STRIPE_WEBHOOK_SECRET, then handles the two events we care about:
@@ -89,6 +94,12 @@ export async function POST(req: NextRequest) {
   try {
     if (event.type === "payment_intent.succeeded") {
       const pi = event.data.object;
+      // Platform money paths (tournament entry fees, the digital store,
+      // print-on-demand merch) are tagged with their own metadata.kind
+      // and handled in lib/payments/platform-webhooks.ts.
+      if (await handlePlatformPaymentSucceeded(pi)) {
+        return NextResponse.json({ received: true });
+      }
       // Sponsorship intents are tagged with metadata.kind === "sponsorship".
       // Route them to a separate handler so order attribution/fulfillment
       // logic doesn't run against a sponsorship row that has no lines.
@@ -274,6 +285,9 @@ export async function POST(req: NextRequest) {
       }
     } else if (event.type === "payment_intent.payment_failed") {
       const pi = event.data.object;
+      if (await handlePlatformPaymentFailed(pi)) {
+        return NextResponse.json({ received: true });
+      }
       if (pi.metadata?.kind === "sponsorship") {
         const sponRef =
           (pi.metadata.sponsorshipRef as string | undefined) || undefined;
@@ -330,6 +344,9 @@ export async function POST(req: NextRequest) {
       // commission untouched, since we don't model proportional
       // adjustments yet.
       const charge = event.data.object;
+      if (await handlePlatformRefund(charge)) {
+        return NextResponse.json({ received: true });
+      }
       const intentId =
         typeof charge.payment_intent === "string"
           ? charge.payment_intent

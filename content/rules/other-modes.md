@@ -10,6 +10,7 @@ The seven-in-one lineup includes five modes that are **physical-product only** a
 
 ### 1. Spherical Puzzle™
 - **Digital status**: deferred to Phase 2 of the digital platform (official puzzles only) and Phase 2+ (custom-upload).
+- **Update 2026-11-25**: a digital jigsaw implementation now exists. Its rules are drafted at [spherical-puzzle.md](spherical-puzzle.md) and are **awaiting owner sign-off**; the mode stays provisional until that document is signed.
 - **Reason for deferral**: puzzle gameplay is a different interaction model than board games (drag-drop + rotation) and does not share engine code with Royal Checkers / Imperial Kings. Needs its own build-out.
 
 ### 2. DIY Paintable Experience™
@@ -40,8 +41,8 @@ The seven-in-one lineup includes five modes that are **physical-product only** a
 | Spherical Puzzle | ⏳ Later | Phase 2 | Different engine, different build-out |
 | DIY Paintable Experience | ⏳ Later | Phase 7 | Addressed by sphere painter |
 | Custom Sphere Upload | ⏳ Later | Phase 2+ | Shares pipeline with puzzle uploads |
-| Expanded Sphere Challenges | ❌ Not planned | — | Physical product; revisit if demand |
-| Creator's Edition | ❌ Not planned | — | Physical product; digital covered by Phase 7 painter |
+| Expanded Sphere Challenges | ❌ Not planned | — | Physical product; revisit if demand. **Reaffirmed by owner 2026-11-25**; a digital ladder built in error was removed |
+| Creator's Edition | ❌ Not planned | — | Physical product; digital covered by Phase 7 painter. **Reaffirmed by owner 2026-11-25** |
 
 ---
 

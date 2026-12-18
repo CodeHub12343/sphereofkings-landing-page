@@ -6,7 +6,7 @@ import {
 } from "@/lib/db/collections/matches";
 import type { GameId } from "@/lib/db/collections/players";
 import { initialState } from "@/lib/realtime/match-engine";
-import { canSendChallenges, minorGateMessage } from "@/lib/safety-gates";
+import { guardPlayer } from "@/lib/trust/guard";
 
 export const runtime = "nodejs";
 
@@ -29,9 +29,8 @@ export async function POST(req: Request) {
   if (body.game !== "royal-checkers" && body.game !== "imperial-kings") {
     return NextResponse.json({ error: "bad game" }, { status: 400 });
   }
-  if (!canSendChallenges(me)) {
-    return NextResponse.json({ error: minorGateMessage("invite other players") }, { status: 403 });
-  }
+  const g = await guardPlayer(me, "send-challenge");
+  if (!g.ok) return g.response;
 
   const pending = await listMatchesForPlayer(me.id, "pending");
   const now = Date.now();

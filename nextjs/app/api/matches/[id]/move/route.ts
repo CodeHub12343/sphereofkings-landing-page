@@ -88,6 +88,12 @@ export async function POST(
   await updateMatch(id, patch);
   const updated = { ...match, ...patch };
 
+  // A video call must not outlive the game it belongs to.
+  if (outcome.finished) {
+    const { endCallsForMatch } = await import("@/lib/video/sessions");
+    await endCallsForMatch(id).catch(() => {});
+  }
+
   // Ranked update: an opponent is a known-rated human (not AI), so
   // we feed each side's actual rating into the other's Glicko-2 update.
   if (outcome.finished && outcome.winnerSide) {

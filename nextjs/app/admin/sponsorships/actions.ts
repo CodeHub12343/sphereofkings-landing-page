@@ -3,6 +3,9 @@
 import { randomBytes } from "node:crypto";
 import { createElement } from "react";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { ADMIN_SESSION_COOKIE, readSessionToken } from "@/lib/auth/token";
+import { findAdminById } from "@/lib/db/collections/admin-users";
 import {
   addSponsorshipActivity,
   findSponsorshipByRef,
@@ -11,11 +14,29 @@ import {
   SponsorshipActivity,
   SponsorshipActivityKind,
   setMagicLink,
+  setSponsorBoardFulfilment,
 } from "@/lib/db/collections/sponsorships";
 import { recordAuditEvent } from "@/lib/db/collections/audit";
 import { sendEmail } from "@/lib/email/send";
 import SponsorMagicLinkEmail from "@/components/emails/SponsorMagicLinkEmail";
 import { tier as tierOf } from "@/lib/sponsorship";
+
+
+/**
+ * Defence in depth for the actions in this file.
+ *
+ * `middleware.ts` already gates /admin/*, and a server action posts to
+ * the page it was rendered on, so middleware does cover these. This
+ * checks again anyway: a matcher is one edit away from leaving an
+ * action that ships boards to a sponsor reachable by anyone.
+ */
+async function requireAdminSession(): Promise<{ id: string; label: string }> {
+  const jar = await cookies();
+  const payload = await readSessionToken(jar.get(ADMIN_SESSION_COOKIE)?.value, "admin");
+  if (!payload) throw new Error("admin only");
+  const user = await findAdminById(payload.id);
+  return { id: payload.id, label: user?.displayName ?? user?.email ?? payload.id };
+}
 
 export type ActivityInput = {
   ref: string;
@@ -157,5 +178,57 @@ export async function sendSponsorMagicLinkAction(input: {
     summary: `Admin issued magic link to ${row.contactEmail}`,
     details: { ref: row.ref },
   }).catch(() => {});
+  return { ok: true };
+}
+
+/**
+ * Record that a sponsor's three included boards have been dispatched.
+ *
+ * Refused until the sponsor has actually chosen, because otherwise
+ * there is nothing to have sent — and refused twice, so a second click
+ * cannot overwrite the first record with a blank one.
+ */
+export async function recordSponsorBoardsSentAction(input: {
+  ref: string;
+  carrier?: string;
+  tracking?: string;
+  note?: string;
+}): Promise<ActionResult> {
+  await requireAdminSession();
+  const row = await findSponsorshipByRef(input.ref);
+  if (!row) return { ok: false, message: "Sponsorship not found." };
+  if (row.state !== "paid") {
+    return { ok: false, message: "This sponsorship is not paid." };
+  }
+  if (!row.boardChoices || row.boardChoices.length === 0) {
+    return { ok: false, message: "The sponsor has not chosen their boards yet." };
+  }
+  if (row.boardFulfilment) {
+    return { ok: false, message: "These boards are already recorded as sent." };
+  }
+
+  await setSponsorBoardFulfilment(input.ref, {
+    recordedISO: new Date().toISOString(),
+    recordedBy: "admin",
+    ...(input.carrier?.trim() ? { carrier: input.carrier.trim() } : {}),
+    ...(input.tracking?.trim() ? { tracking: input.tracking.trim() } : {}),
+    ...(input.note?.trim() ? { note: input.note.trim() } : {}),
+  });
+
+  await recordAuditEvent({
+    actor: { kind: "admin-session", id: "admin" },
+    action: "sponsor.boards.sent",
+    target: { collection: "sponsorships", id: input.ref },
+    summary: `Recorded ${row.boardChoices.length} sponsor boards as sent to ${row.businessName}`,
+    details: {
+      boards: row.boardChoices.map((c) => c.boardName),
+      carrier: input.carrier ?? null,
+      tracking: input.tracking ?? null,
+    },
+  }).catch(() => {});
+
+  revalidatePath("/admin/sponsorships");
+  revalidatePath(`/admin/sponsorships/${input.ref}`);
+  revalidatePath("/sponsor");
   return { ok: true };
 }

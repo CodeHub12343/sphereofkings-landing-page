@@ -56,11 +56,12 @@ export default function HowToPlayPage() {
           <Wrap>
             <Head>
               <SectionEyebrow>How to Play</SectionEyebrow>
-              <GoldTitle as="h1">Seven games on one spherical board.</GoldTitle>
+              <GoldTitle as="h1">Every mode on one spherical board.</GoldTitle>
               <p>
-                Rules are published only when the owner has approved them. The
-                sections below start with Royal Checkers and Imperial Kings;
-                the other five modes are still being finalised.
+                Rules are published only when the owner has approved them.
+                Royal Checkers and Imperial Kings are approved and final; the
+                rest are marked <strong>draft</strong>, which means they are
+                written down and open to correction rather than settled.
               </p>
               <PlayLink href="/play">Play it now in your browser →</PlayLink>
             </Head>

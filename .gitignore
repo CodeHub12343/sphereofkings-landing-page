@@ -69,3 +69,25 @@ chat*.md
 # renders, and the contest video the site actually embeds, are tracked.
 nextjs/public/videos/sok-kickstarter-video.mp4
 nextjs/public/videos/sok-kickstarter-promo-2026.mp4
+
+# Unpacked reward-asset bundles: 196 MB of Kickstarter page imagery
+# across three folders, and the same content as the .zip archives
+# excluded above — tracking the folders would defeat excluding the
+# archives. No application code reads them; they are deliverables for
+# the Kickstarter page, so they belong in Drive beside the zips. Still
+# on the dev box, nothing is deleted.
+SOK_Jellop_Reward_Assets/
+SPHERE_OF_KINGS_GAME_BOARDS_KICKSTARTER_REWARDS/
+Sphere_of_Kings_Kickstarter_Rewards/
+
+# Video masters: several are 150-200 MB, above GitHub's hard 100 MB
+# per-file limit, so a push carrying them is refused. They stay on the
+# dev box; host them on a CDN or Vercel Blob.
+*.mp4
+# Re-include only the small renders the site actually serves. Listed one
+# by one on purpose: a wildcard here would sit AFTER the two exclusions
+# above and override them, which is how the 150 MB master crept back in.
+!nextjs/public/videos/contest-challenge.mp4
+!nextjs/public/videos/sok-sphere-render-1080p.mp4
+!nextjs/public/videos/sok-sphere-exploded-1080p.mp4
+!nextjs/public/videos/sok-royal-checkers-render-1080p.mp4

@@ -104,7 +104,10 @@ const LicenseBody = styled.div`
   min-width: 0;
 `;
 
-const LicenseTitle = styled.h3`
+/* Not a heading: this labels a licence badge inside a card, and as an
+   h3 straight after the page h1 it skipped a level. The margin below is
+   set explicitly, so a <p> renders identically. */
+const LicenseTitle = styled.p`
   font-family: "Cinzel", serif;
   font-size: 0.82rem;
   font-weight: 700;
@@ -345,7 +348,7 @@ export default function CompanyPage() {
         <HeroSection>
           <Wrap>
             <HeroEyebrow>Parent Company</HeroEyebrow>
-            <HeroHeading>Creative Design Networks</HeroHeading>
+            <HeroHeading as="h1">Creative Design Networks</HeroHeading>
             <HeroLede>
               The technology and product-design company behind Sphere of
               Kings — bridging physical craftsmanship with digital

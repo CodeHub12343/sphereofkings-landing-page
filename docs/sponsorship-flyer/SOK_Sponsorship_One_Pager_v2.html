@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sphere of Kings — Sponsorship Invitation (Royal Edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --royal: #0A1E3F;
+    --royal-deep: #050F23;
+    --gold: #D4AF37;
+    --gold-light: #F0D264;
+    --gold-soft: #B4883A;
+    --crimson: #8B1B2E;
+    --ivory: #FAF6EC;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4A4A;
+    --paper: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 10pt; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background: #d1d5db;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 8.5in; height: 11in;
+    margin: 20px auto;
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 2.9in 5.6in;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 30px rgba(0,0,0,0.2);
+  }
+
+  /* =============== LEFT RAIL — ROYAL =============== */
+  .rail {
+    background:
+      radial-gradient(ellipse at top, rgba(212, 175, 55, 0.18) 0%, transparent 55%),
+      linear-gradient(170deg, var(--royal) 0%, var(--royal-deep) 100%);
+    color: #fff;
+    padding: 0.5in 0.35in 0.45in;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  /* Ornamental gold crown pattern */
+  .rail::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.08) 0, transparent 2px),
+      radial-gradient(circle at 80% 25%, rgba(212, 175, 55, 0.08) 0, transparent 2px),
+      radial-gradient(circle at 40% 85%, rgba(212, 175, 55, 0.08) 0, transparent 2px),
+      radial-gradient(circle at 70% 60%, rgba(212, 175, 55, 0.08) 0, transparent 2px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .rail > * { position: relative; z-index: 1; }
+
+  /* Gold edge */
+  .rail::after {
+    content: ""; position: absolute; right: 0; top: 0; bottom: 0;
+    width: 3px; background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-soft) 100%);
+  }
+
+  .cdn-wrap {
+    text-align: center;
+    padding-bottom: 0.22in;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  .cdn-wrap img { width: 1.9in; height: auto; display: block; margin: 0 auto 0.1in; }
+  .cdn-wrap .role {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-weight: 500;
+    color: var(--gold-light);
+    font-size: 8.5pt;
+    letter-spacing: 0.08em;
+  }
+  .cdn-wrap .role .pipe { color: rgba(255,255,255,0.3); margin: 0 6pt; }
+
+  /* The giant price — hero of the left rail */
+  .price-block {
+    margin-top: 0.4in;
+    text-align: center;
+    padding: 0.28in 0.1in;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 2pt;
+    background: rgba(255,255,255,0.03);
+    position: relative;
+  }
+  .price-block::before, .price-block::after {
+    content: "♛"; position: absolute; color: var(--gold); font-size: 14pt;
+    top: -11pt; background: var(--royal); padding: 0 6pt;
+  }
+  .price-block::before { left: 50%; transform: translateX(-50%); }
+  .price-block::after { display: none; }
+
+  .price-block .investment {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-weight: 500;
+    color: var(--gold-light); font-size: 9pt;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 4pt;
+  }
+  .price-block .amount {
+    font-family: 'Bebas Neue', 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 72pt; line-height: 0.9;
+    color: #fff;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 20px rgba(212, 175, 55, 0.3);
+    margin: 0;
+  }
+  .price-block .amount .dollar {
+    font-size: 36pt; color: var(--gold-light);
+    vertical-align: top; position: relative; top: 8pt; margin-right: 2pt;
+  }
+  .price-block .tier {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--gold); font-size: 11pt;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-top: 6pt;
+  }
+  .price-block .subtier {
+    font-family: 'Inter', sans-serif;
+    color: rgba(255,255,255,0.65);
+    font-size: 7.5pt;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-top: 4pt;
+  }
+  .price-block .slots {
+    display: inline-block; margin-top: 10pt;
+    background: var(--crimson); color: #fff;
+    font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: 7.5pt; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 4pt 10pt; border-radius: 1pt;
+  }
+
+  /* Quick facts stack */
+  .facts {
+    margin-top: 0.28in;
+    display: flex; flex-direction: column; gap: 0.08in;
+  }
+  .fact {
+    display: flex; align-items: baseline; gap: 6pt;
+    padding: 5pt 0;
+    border-bottom: 1px dotted rgba(212, 175, 55, 0.25);
+    font-size: 8pt;
+  }
+  .fact:last-child { border-bottom: 0; }
+  .fact .k {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    color: var(--gold-light); font-size: 9pt;
+    min-width: 12pt;
+  }
+  .fact .v { color: #fff; font-weight: 500; line-height: 1.4; }
+  .fact .v b { color: var(--gold-light); font-weight: 700; }
+
+  /* Rail CTA */
+  .rail-cta {
+    margin-top: auto;
+    padding-top: 0.2in;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    text-align: center;
+  }
+  .rail-cta .signature {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    color: var(--gold-light); font-size: 8.5pt;
+    margin-bottom: 4pt;
+  }
+  .rail-cta .founder {
+    color: #fff;
+    font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: 9.5pt; letter-spacing: 0.02em;
+  }
+  .rail-cta .founder-title {
+    color: rgba(255,255,255,0.55);
+    font-size: 7pt; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-top: 2pt;
+  }
+
+  /* =============== RIGHT STAGE — EDITORIAL =============== */
+  .stage {
+    padding: 0.42in 0.45in 0.3in;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 35%),
+      linear-gradient(180deg, var(--ivory) 0%, var(--paper) 40%);
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+
+  /* Issue-style header */
+  .issue-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: 7pt; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold-soft);
+    padding-bottom: 6pt; border-bottom: 2px solid var(--royal);
+  }
+  .issue-bar .spacer { color: var(--ink); font-weight: 700; letter-spacing: 0.15em; }
+
+  /* SOK brand hero */
+  .sok-hero {
+    text-align: center;
+    padding: 0.18in 0 0.1in;
+    position: relative;
+  }
+  .sok-hero img {
+    height: 1.55in; width: auto;
+    filter: drop-shadow(0 4px 12px rgba(139, 27, 46, 0.25));
+  }
+
+  /* Magazine headline */
+  .headline {
+    text-align: center;
+    padding: 0 0 0.12in;
+  }
+  .headline .overline {
+    font-family: 'Inter', sans-serif; font-weight: 600;
+    color: var(--crimson);
+    font-size: 8pt; letter-spacing: 0.35em; text-transform: uppercase;
+    margin-bottom: 6pt;
+  }
+  .headline h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 26pt; line-height: 1.05;
+    color: var(--royal);
+    letter-spacing: -0.015em;
+  }
+  .headline h1 em {
+    font-style: italic; font-weight: 500;
+    color: var(--crimson);
+  }
+  .headline .lede {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-weight: 500;
+    color: var(--ink-soft);
+    font-size: 10pt; line-height: 1.45;
+    max-width: 4.6in; margin: 10pt auto 0;
+  }
+
+  /* Divider ornament */
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8pt; margin: 0.14in 0 0.1in;
+    color: var(--gold);
+  }
+  .ornament .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); max-width: 1.2in; }
+  .ornament .mark { font-size: 10pt; }
+
+  /* The three channels — editorial */
+  .channels-ed {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.14in;
+    margin-bottom: 0.14in;
+  }
+  .channel-ed {
+    text-align: left;
+    padding-top: 6pt;
+    border-top: 1px solid var(--royal);
+  }
+  .channel-ed .no {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--crimson);
+    font-size: 18pt; line-height: 1;
+    letter-spacing: 0.05em;
+  }
+  .channel-ed .pname {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    color: var(--royal); font-size: 10pt;
+    margin: 2pt 0 2pt;
+    line-height: 1.15;
+  }
+  .channel-ed .pname em { font-style: italic; color: var(--gold-soft); font-weight: 500; }
+  .channel-ed p {
+    font-size: 8pt; color: var(--ink-soft); line-height: 1.4;
+  }
+
+  /* "What sponsors receive" — two-column editorial */
+  .receive-block {
+    background: var(--ivory);
+    border-left: 3pt solid var(--gold);
+    padding: 0.14in 0.2in;
+    margin-bottom: 0.12in;
+  }
+  .receive-block h2 {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    color: var(--royal); font-size: 11pt;
+    letter-spacing: 0.02em;
+    margin-bottom: 8pt;
+    display: flex; align-items: center; gap: 8pt;
+  }
+  .receive-block h2 .diamond { color: var(--gold); font-size: 10pt; }
+  .receive-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3pt 0.2in;
+  }
+  .receive-grid .r {
+    font-size: 8pt; color: var(--ink); line-height: 1.4;
+    padding-left: 14pt; position: relative;
+  }
+  .receive-grid .r::before {
+    content: "✓"; position: absolute; left: 0; top: 0;
+    color: var(--gold-soft); font-weight: 700; font-size: 9pt;
+  }
+  .receive-grid .r b { color: var(--royal); font-weight: 700; }
+
+  /* CTA — royal invitation card */
+  .invitation {
+    margin-top: auto;
+    background: linear-gradient(135deg, var(--royal) 0%, var(--royal-deep) 100%);
+    color: #fff;
+    border: 1.5px solid var(--gold);
+    border-radius: 2pt;
+    padding: 0.18in 0.22in;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.18in;
+    align-items: center;
+  }
+  .invitation::before {
+    content: "⚜"; position: absolute; top: -10pt; left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold); font-size: 14pt;
+    background: var(--ivory); padding: 0 6pt;
+  }
+  .invitation .inv-text {
+    padding-right: 0.1in;
+  }
+  .invitation .inv-eyebrow {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    color: var(--gold-light); font-size: 8.5pt;
+    letter-spacing: 0.1em;
+    margin-bottom: 2pt;
+  }
+  .invitation .inv-title {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    color: #fff; font-size: 14pt; line-height: 1.1;
+    margin-bottom: 4pt;
+    letter-spacing: 0.01em;
+  }
+  .invitation .url-row {
+    display: flex; align-items: center; gap: 8pt;
+    font-family: 'Inter', sans-serif; font-weight: 600;
+    color: var(--gold-light); font-size: 11pt;
+    letter-spacing: 0.05em;
+  }
+  .invitation .url-row a { color: var(--gold-light); text-decoration: none; }
+  .invitation .url-row .arrow {
+    color: var(--gold); font-family: 'Playfair Display', serif;
+    font-size: 14pt;
+  }
+
+  .invitation .action {
+    background: var(--gold);
+    color: var(--royal-deep);
+    font-family: 'Bebas Neue', sans-serif;
+    text-align: center;
+    padding: 12pt 14pt;
+    border-radius: 2pt;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    min-width: 1.5in;
+    border: 1px solid var(--gold-soft);
+  }
+  .invitation .action .big {
+    display: block; font-size: 15pt;
+    color: var(--royal-deep);
+    margin-bottom: 4pt;
+  }
+  .invitation .action .small {
+    font-family: 'Inter', sans-serif;
+    font-size: 7pt; font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--royal);
+    opacity: 0.8;
+  }
+
+  /* Legal footer */
+  .legal {
+    margin-top: 10pt;
+    font-size: 6.5pt;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    text-align: center;
+    font-style: italic;
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+    @page { size: 8.5in 11in; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+
+  <!-- ============================ LEFT RAIL ============================ -->
+  <aside class="rail">
+
+    <div class="cdn-wrap">
+      <img src="cdn-logo.jpg" alt="Creative Design Networks" />
+      <div class="role">
+        Parent Company <span class="pipe">·</span> Est. Creative Design Networks
+      </div>
+    </div>
+
+    <div class="price-block">
+      <div class="investment">Partnership Investment</div>
+      <div class="amount"><span class="dollar">$</span>5,000</div>
+      <div class="tier">Premier Sponsorship</div>
+      <div class="subtier">One Flat Rate · One Partnership</div>
+      <div class="slots">Only 10 Slots Available</div>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <span class="k">I.</span>
+        <span class="v"><b>90–120 Days</b> of multi-channel marketing exposure</span>
+      </div>
+      <div class="fact">
+        <span class="k">II.</span>
+        <span class="v"><b>1,000,000</b> combined promotional-view commitment</span>
+      </div>
+      <div class="fact">
+        <span class="k">III.</span>
+        <span class="v">Kickstarter launches <b>November 19, 2026</b></span>
+      </div>
+      <div class="fact">
+        <span class="k">IV.</span>
+        <span class="v">Official <b>Sponsor Recognition</b> on-site &amp; in-campaign</span>
+      </div>
+    </div>
+
+    <div class="rail-cta">
+      <div class="signature">Extended personally by</div>
+      <div class="founder">James Scott Bowser</div>
+      <div class="founder-title">Founder · Creative Design Networks</div>
+    </div>
+
+  </aside>
+
+  <!-- ============================ RIGHT STAGE ============================ -->
+  <main class="stage">
+
+    <div class="issue-bar">
+      <span>Volume I · № 01</span>
+      <span class="spacer">A ROYAL SPONSORSHIP INVITATION</span>
+      <span>San Francisco · 2026</span>
+    </div>
+
+    <div class="sok-hero">
+      <img src="sok-logo.png" alt="Sphere of Kings — 7 in 1" />
+    </div>
+
+    <div class="headline">
+      <div class="overline">— A Creative Design Networks Production —</div>
+      <h1>Partner With <em>the Launch</em><br/>of Sphere of Kings™</h1>
+      <p class="lede">
+        The premium 3-D spherical chess &amp; seven-in-one gaming system invites a select group of
+        businesses to stand alongside its global Kickstarter debut.
+      </p>
+    </div>
+
+    <div class="ornament">
+      <span class="line"></span>
+      <span class="mark">❖</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="channels-ed">
+      <div class="channel-ed">
+        <div class="no">01</div>
+        <div class="pname">Jellop <em>— Paid Advertising</em></div>
+        <p>Meta, Google Search &amp; Display, YouTube, Reddit, and permission-based email — targeted at gaming, tabletop, family and crowdfunding audiences.</p>
+      </div>
+      <div class="channel-ed">
+        <div class="no">02</div>
+        <div class="pname">PostcardMania <em>— Retail Outreach</em></div>
+        <p>Direct-mail campaigns to toy, hobby, board-game, puzzle and specialty retailers, plus distributors and wholesale buyers.</p>
+      </div>
+      <div class="channel-ed">
+        <div class="no">03</div>
+        <div class="pname">Owned Social <em>— Up to 3× / Day</em></div>
+        <p>Facebook, Instagram, TikTok and YouTube — Kickstarter campaign updates and creator collaborations.</p>
+      </div>
+    </div>
+
+    <div class="receive-block">
+      <h2><span class="diamond">◆</span> What our $5,000 Sponsors Receive</h2>
+      <div class="receive-grid">
+        <div class="r"><b>Official sponsor recognition</b> on the Sphere of Kings website &amp; in campaign placements.</div>
+        <div class="r"><b>1,000,000 promotional-view commitment</b> — campaign continues until it is met.</div>
+        <div class="r"><b>Audience introductions</b> to gamers, families, backers &amp; retail prospects.</div>
+        <div class="r"><b>Transparent reporting</b> on measurable views &amp; advertising metrics.</div>
+      </div>
+    </div>
+
+    <div class="invitation">
+      <div class="inv-text">
+        <div class="inv-eyebrow">Your invitation awaits</div>
+        <div class="inv-title">Secure Your Sponsorship Online</div>
+        <div class="url-row">
+          <a href="https://sphereofkings.com/sponsorship">sphereofkings.com/sponsorship</a>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+      <div class="action">
+        <span class="big">BECOME A SPONSOR</span>
+        <span class="small">VISIT · REVIEW · SPONSOR</span>
+      </div>
+    </div>
+
+    <div class="legal">
+      Sphere of Kings™ is owned and developed by Creative Design Networks. Specific sponsor placements, advertising budgets,
+      schedules and measurement methods are set out in the written sponsorship agreement delivered after payment.
+      Retail outreach does not guarantee retail placement.
+    </div>
+
+  </main>
+
+</section>
+
+</body>
+</html>

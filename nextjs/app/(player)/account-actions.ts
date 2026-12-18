@@ -15,6 +15,8 @@ import {
 } from "@/lib/db/collections/players";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { setPlayerSession, clearPlayerSession, currentPlayer } from "@/lib/auth/player-session";
+import { signInBlocker } from "@/lib/trust/sanctions";
+import { sanctionMessage } from "@/lib/trust/policy";
 
 export interface AccountFormState { error?: string; ok?: boolean; }
 
@@ -83,6 +85,14 @@ export async function signupAction(
     createdAt: new Date().toISOString(),
   };
   await createPlayer(player);
+
+  // Item 8, adopted 2026-11-30: confirming the address is what raises an
+  // account to the "email" trust level. Never blocks signup — a player
+  // who ignores the email keeps a full account and can ask for a fresh
+  // link later.
+  const { sendConfirmationEmail } = await import("@/lib/auth/email-confirm");
+  await sendConfirmationEmail(player).catch(() => {});
+
   await setPlayerSession(id);
   redirect(nextPath(formData));
 }
@@ -101,6 +111,18 @@ export async function signinAction(
   if (!player) return { error: "No account with those details." };
   const ok = await verifyPassword(password, player.passwordHash);
   if (!ok) return { error: "That password does not match." };
+
+  // Enforcement point for suspensions and bans. A moderation decision
+  // that cannot stop a sign-in is not a moderation decision.
+  const blocker = await signInBlocker(player.id);
+  if (blocker) {
+    return {
+      error:
+        `${sanctionMessage(blocker)} If you believe this is a mistake, appeal at ` +
+        `/me/appeal?sanction=${blocker.id}`,
+    };
+  }
+
   await markLogin(player.id);
   await setPlayerSession(player.id);
   redirect(nextPath(formData));

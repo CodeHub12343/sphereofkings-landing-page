@@ -16,18 +16,16 @@ import type { ReactNode } from "react";
 
 /* --------------------------- Palette ------------------------------- */
 
-export const SKIN = {
-  squareLight: "#f1ecde",       // ivory, matches the physical white squares
-  squareDark: "#171310",        // deep onyx
-  squareDarkStripe: "#1f1813",  // subtle shade for depth
-  seam: "#f0c040",              // gold wrap-around seam
-  selected: "#f0c040",
-  legalMove: "rgba(79, 176, 125, 0.55)",
-  captureMove: "rgba(239, 68, 97, 0.6)",
-  frame: "#c9a227",
-  framePolish: "#f0c040",
-  stage: "#0a0806",
-};
+/* The palettes live in lib/store/gates.ts, which is pure, so the
+ * storefront, the skin route and the conformance suite all read one
+ * table — and so a test can check them without loading a client
+ * component. Re-exported here because every board already imports SKIN
+ * from this file. */
+import { SKIN } from "@/lib/store/gates";
+
+export {
+  BOARD_PALETTES, paletteFor, SKIN, type BoardPalette,
+} from "@/lib/store/gates";
 
 /* -------------------------- SVG defs ------------------------------- */
 /* Gradients / filters used by the pieces. Mount <BoardDefs/> inside

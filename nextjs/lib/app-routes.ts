@@ -18,7 +18,7 @@ const APP_PREFIXES = [
 
 // Full-screen game screens: tab bar hidden, controls in the game dock.
 const GAME_PATTERNS = [
-  /^\/play\/(royal-checkers|imperial-kings)\/?$/,
+  /^\/play\/(royal-checkers|imperial-kings|spherical-puzzle)\/?$/,
   /^\/puzzles\/[^/]+\/?$/,
   /^\/match\/[^/]+(\/watch|\/replay)?\/?$/,
 ];

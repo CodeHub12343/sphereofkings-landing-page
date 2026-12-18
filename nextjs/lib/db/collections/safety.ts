@@ -1,6 +1,10 @@
 import "server-only";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/db/mongo";
+import type {
+  ReportCategory, ReportPriority as PolicyReportPriority,
+  ReportSubjectKind, Resolution,
+} from "@/lib/trust/moderation-policy";
 
 export type ConsentMechanism = "micro-charge" | "manual-admin";
 export type ConsentStatus = "pending" | "granted" | "revoked" | "expired";
@@ -22,6 +26,14 @@ export interface PlayerConsent {
   revokedAt?: string;
   // Account summary digest the parent saw, snapshotted.
   digest: string;
+  /**
+   * Which capability scopes the parent approved — child-safety.md §3 as
+   * clarified 2026-11-30. §4 step 3 shows them each capability being
+   * requested, so the record stores what they were actually shown
+   * rather than a single yes. Absent on a consent granted before this
+   * existed; lib/trust/policy.ts reads that as LEGACY_CONSENT_SCOPES.
+   */
+  scopes?: string[];
 }
 
 export interface Conversation {
@@ -52,6 +64,11 @@ export interface Message {
   moderationReason?: string;
   // Optional provider score (Perspective API toxicity 0..1).
   moderationScore?: number;
+  /* §6 redaction. The original text is kept so an appeal and the audit
+   * trail can show what was removed; it is never sent to a player. */
+  redactedBody?: string;
+  redactedAt?: string;
+  redactedByAdminId?: string;
 }
 
 export type NotificationKind =
@@ -62,7 +79,15 @@ export type NotificationKind =
   | "message-received"
   | "consent-granted"
   | "report-resolved"
-  | "tournament-starting";
+  | "tournament-starting"
+  | "verification-updated"
+  | "sanction-issued"
+  | "sanction-lifted"
+  | "appeal-decided"
+  | "video-call-request"
+  | "entitlement-granted"
+  | "merch-shipped"
+  | "prize-awarded";
 
 export interface Notification {
   _id?: ObjectId;
@@ -75,7 +100,17 @@ export interface Notification {
   readAt?: string;
 }
 
-export type ReportSubject = "player" | "message" | "match" | "conversation" | "profile";
+/**
+ * What a report can be about.
+ *
+ * Aliases of the pure vocabulary in lib/trust/moderation-policy.ts so
+ * the stored shape and the policy that triages it cannot drift apart.
+ * "video-session" is a live or finished audio/video call: there is no
+ * transcript to read, so a moderator must act on timing alone.
+ */
+export type ReportSubject = ReportSubjectKind;
+
+export type ReportPriority = PolicyReportPriority;
 
 export interface ModerationReport {
   _id?: ObjectId;
@@ -84,13 +119,33 @@ export interface ModerationReport {
   subjectKind: ReportSubject;
   subjectId: string;
   reason: string;              // free-text, 1..500
-  category?: "harassment" | "spam" | "cheating" | "age" | "other";
+  /** Required reason category — child-safety policy §7. */
+  category?: ReportCategory;
   status: "open" | "reviewing" | "resolved" | "dismissed";
-  resolution?: "no-action" | "warning" | "suspension" | "ban";
+  resolution?: Resolution;
   resolvedByAdminId?: string;
   resolutionNote?: string;
   createdAt: string;
   resolvedAt?: string;
+  /**
+   * The account the report is ABOUT, resolved at filing time from the
+   * subject. Without it a moderator cannot sanction anyone from a
+   * message or match report, and the queue cannot group by offender.
+   */
+  offenderId?: string;
+  offenderUsername?: string;
+  /** Triage order. Age-safety and live A/V reports jump the queue. */
+  priority: ReportPriority;
+  /** Where it happened — matchId / conversationId / tournament slug. */
+  context?: Record<string, string>;
+  /**
+   * Immutable snapshot of what the reporter was looking at, captured at
+   * filing time. Evidence that can be edited after the fact is not
+   * evidence.
+   */
+  evidence?: string[];
+  /** Sanctions issued from this report. */
+  sanctionIds?: string[];
 }
 
 export async function ensureSafetyIndexes(): Promise<void> {

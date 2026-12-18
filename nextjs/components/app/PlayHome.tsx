@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import styled, { css } from "styled-components";
 import type { GameId } from "@/lib/db/collections/players";
+import { PLAYABLE_GAMES } from "@/lib/games/catalog";
 import { useCreateInvite, useQuickMatch } from "@/components/game/usePlayOnline";
 import AppIcon, { AppIconName } from "./AppIcon";
 import BottomSheet from "./BottomSheet";
@@ -197,10 +198,28 @@ export default function PlayHome({ player, ratings, yourTurn, waiting, daily }: 
         </Section>
       )}
 
+      <Section aria-labelledby="h-all-games">
+        <SectionHead>
+          <h2 id="h-all-games">All games</h2>
+          <Link href="/play/games">See all</Link>
+        </SectionHead>
+        <List>
+          {/* Read from the catalog so this list cannot claim something is
+              playable that is not. The two board games have their own
+              cards above, so they are excluded here rather than repeated. */}
+          {PLAYABLE_GAMES.filter((g) => g.mode !== "board").map((g) => (
+            <MoreLink key={g.id} href={g.href} icon="puzzle" label={g.name.replace(/™$/, "")} />
+          ))}
+          <MoreLink href="/sphere/creation-station/marketplace" icon="swords" label="Community designs" />
+        </List>
+      </Section>
+
       <Section aria-labelledby="h-more">
         <SectionHead><h2 id="h-more">More</h2></SectionHead>
         <List>
           <MoreLink href="/tournaments" icon="trophy" label="Tournaments" />
+          <MoreLink href="/store" icon="trophy" label="Store &amp; upgrades" />
+          <MoreLink href="/merch" icon="globe" label="Merch" />
           <MoreLink href="/champions" icon="swords" label="Champions" />
           <MoreLink href="/how-to-play" icon="book" label="How to play" />
           <MoreLink href="/" icon="globe" label="Sphere of Kings website" />

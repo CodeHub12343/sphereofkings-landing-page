@@ -337,6 +337,15 @@ const NAV = [
   { href: "/admin/finance", label: "Finance" },
   { href: "/admin/subscribers", label: "Subscribers" },
   { href: "/admin/emails", label: "Emails" },
+  // Platform / player-facing operations.
+  { href: "/admin/reports", label: "Reports" },
+  { href: "/admin/trust", label: "Trust" },
+  { href: "/admin/tournaments", label: "Tournaments" },
+  { href: "/admin/contests", label: "Contests" },
+  { href: "/admin/partners", label: "Partners" },
+  { href: "/admin/videos", label: "Video campaign" },
+  { href: "/admin/licensing", label: "Licensing" },
+  { href: "/admin/merch", label: "Merch" },
   { href: "/admin/audit", label: "Audit" },
 ];
 

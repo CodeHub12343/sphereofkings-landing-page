@@ -32,5 +32,7 @@ export async function POST(
     turnExpiresAt: undefined,
   });
   await broadcast(matchChannel(id), "resign", { matchId: id, by: me.id, winnerId: winner.playerId });
+  const { endCallsForMatch } = await import("@/lib/video/sessions");
+  await endCallsForMatch(id).catch(() => {});
   return NextResponse.json({ ok: true });
 }

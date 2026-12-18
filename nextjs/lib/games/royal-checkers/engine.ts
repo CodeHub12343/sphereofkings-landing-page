@@ -22,6 +22,18 @@ export type PieceKind = "man" | "king";
 export interface Piece {
   color: Color;
   kind: PieceKind;
+  /**
+   * §10, as settled by the owner decision of 2026-11-30 (item 3): the
+   * Stacked King Returns Home split is available **once per king**.
+   * Set once this king has used its split — and set on a king that was
+   * itself produced by a split, which is born with its split spent.
+   *
+   * Without that second half the rule is still a factory: each new king
+   * could go home and make another, so the army grows without limit,
+   * just more slowly. "A reward for getting a king home" bounds it at
+   * one extra king per king you crowned.
+   */
+  splitSpent?: boolean;
 }
 
 /** Game state is immutable; every operation returns a fresh value. */
@@ -56,10 +68,14 @@ export interface Move {
   // True when the moving piece ends the move crowned (mid-combo
   // kinging does NOT continue the combo per rules §12).
   crowned: boolean;
-  // True when this move is the home-row split action for the
-  // "stacked king returns home" variation — expands into two kings
-  // placed on the home row. Not implemented at MVP; schema reserved.
+  // Rules §10, "Stacked King Returns Home": set when this move also
+  // takes the optional split. The king stays on its landing square and
+  // a second king appears on `splitTo`. Every split is offered as its
+  // own move alongside the plain landing, so declining is simply
+  // picking the move without it — which is what "option, not
+  // obligation" means.
   splitHomeRow?: boolean;
+  splitTo?: Square;
 }
 
 export type Outcome =
@@ -300,7 +316,57 @@ export function legalMoves(state: GameState): Move[] {
       else simples.push(...simpleMoves(state, sq, piece));
     }
   }
-  return jumps.length ? jumps : simples;
+  return withHomeRowSplits(state, jumps.length ? jumps : simples);
+}
+
+/* ------------- §10 Stacked King Returns Home ------------------------ *
+ *
+ * A king that ends its turn on its OWN home row may split into two
+ * kings: it stays put and a second king is placed on any unoccupied
+ * dark square of that row. The option expires with the turn, so it is
+ * modelled as extra move variants rather than as a separate action —
+ * a player who wants to decline just takes the plain move.
+ *
+ * §11 disables this in Kings Face Off, where every piece is already
+ * stacked at the start.
+ * ------------------------------------------------------------------ */
+
+/** Red's home row is 1; Black's is 8 (rules §1). */
+export function homeRow(color: Color): number {
+  return color === "red" ? 1 : ROWS;
+}
+
+/** Empty dark squares on `row`, excluding `except`. */
+function freeHomeSquares(
+  state: GameState, row: number, except: Square,
+): Square[] {
+  const out: Square[] = [];
+  for (let col = 1; col <= COLS; col += 1) {
+    if (!isDark(col, row)) continue;
+    if (col === except.col && row === except.row) continue;
+    if (state.board[row - 1][col - 1]) continue;
+    out.push({ col, row });
+  }
+  return out;
+}
+
+function withHomeRowSplits(state: GameState, moves: Move[]): Move[] {
+  if (state.variant === "kings-face-off") return moves;  // §11
+  const out: Move[] = [];
+  for (const move of moves) {
+    out.push(move);
+    const piece = pieceAt(state, move.from);
+    // Only a king already stacked before the move qualifies: a man that
+    // crowns this turn has reached the OPPONENT's home row, not its own.
+    if (!piece || piece.kind !== "king") continue;
+    if (piece.splitSpent) continue;  // §10 — once per king (item 3)
+    const land = move.path[move.path.length - 1];
+    if (land.row !== homeRow(piece.color)) continue;
+    for (const target of freeHomeSquares(state, land.row, land)) {
+      out.push({ ...move, splitHomeRow: true, splitTo: target });
+    }
+  }
+  return out;
 }
 
 /* --------------------------- Apply a move --------------------------- */
@@ -326,9 +392,24 @@ export function apply(state: GameState, move: Move): GameState {
     : originalPiece;
   setPiece(board, landing, landed);
 
+  // §10: the optional split places a second king on the home row. The
+  // king that travelled home stays where it landed.
+  if (move.splitHomeRow && move.splitTo) {
+    // Both kings come away with the split spent: the one that used it,
+    // and the new one, which is born having used it.
+    setPiece(board, landing, { ...landed, splitSpent: true });
+    setPiece(board, move.splitTo, {
+      color: originalPiece.color, kind: "king", splitSpent: true,
+    });
+  }
+
   const isCapture = move.captured.length > 0;
   const movedMan = originalPiece.kind === "man";
-  const nextHalfmove = isCapture || movedMan ? 0 : state.halfmoveClock + 1;
+  // §9 + item 3: a split is progress — material just changed — so it
+  // resets the no-progress clock even though it is neither a capture
+  // nor a man move.
+  const nextHalfmove =
+    isCapture || movedMan || move.splitHomeRow ? 0 : state.halfmoveClock + 1;
 
   const nextState: GameState = {
     board,
@@ -402,8 +483,12 @@ export function encode(state: GameState): string {
     for (let c = 0; c < COLS; c++) {
       const p = state.board[r][c];
       if (!p) s += ".";
-      else if (p.color === "red") s += p.kind === "king" ? "R" : "r";
-      else s += p.kind === "king" ? "B" : "b";
+      // A king whose §10 split is spent encodes as "S"/"T", so the
+      // right does not come back when a match is reloaded. An older
+      // payload has no such characters and decodes as "unspent", which
+      // is what was true when it was written.
+      else if (p.color === "red") s += p.kind === "king" ? (p.splitSpent ? "S" : "R") : "r";
+      else s += p.kind === "king" ? (p.splitSpent ? "T" : "B") : "b";
     }
     rows.push(s);
   }
@@ -425,9 +510,10 @@ export function decode(s: string): GameState {
   const board: (Piece | null)[][] = rowsStr.split("/").map((row) =>
     [...row].map((ch) => {
       if (ch === ".") return null;
-      const color: Color = ch === "r" || ch === "R" ? "red" : "black";
+      const color: Color = ch === "r" || ch === "R" || ch === "S" ? "red" : "black";
       const kind: PieceKind = ch === ch.toUpperCase() ? "king" : "man";
-      return { color, kind };
+      const splitSpent = ch === "S" || ch === "T";
+      return splitSpent ? { color, kind, splitSpent } : { color, kind };
     }),
   );
   const toMove: Color = toMoveStr === "r" ? "red" : "black";

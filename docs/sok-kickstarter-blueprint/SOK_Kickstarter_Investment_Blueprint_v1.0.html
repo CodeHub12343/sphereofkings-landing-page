@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sphere of Kings Game Boards · Kickstarter Campaign Investment Blueprint · v1.0</title>
+<meta name="description" content="Investment blueprint for the Sphere of Kings Game Boards Kickstarter campaign launching January 19, 2027. Performance-based marketing capital, proposed investor compensation, financial scenarios and risk disclosure.">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --navy:#0E2A47;      --navy-2:#173A5E;   --navy-3:#1F4A75;   --navy-4:#2C5C8A;
+    --gold:#C8961E;      --gold-dk:#8F6508;  --gold-lt:#E8C56A;  --gold-bg:#FFF8E9;
+    --ink:#16202B;       --ink-2:#2A3B4C;    --ink-3:#55636F;    --mute:#8A95A1;
+    --page:#F4F6F9;      --card:#FFFFFF;     --line:#E3E8EE;     --line-2:#EEF1F4;
+    --green:#1E5B3F;     --green-bg:#E4F1E9; --green-ln:#9FCDB2;
+    --amber:#7D5900;     --amber-bg:#FFF4DC; --amber-ln:#E5C77A;
+    --red:#A8352A;       --red-bg:#FDECEC;   --red-ln:#E6A49B;
+    --blue-bg:#E8EFF6;   --blue-ln:#B9CDE2;
+    --purple:#6B2D8A;    --purple-bg:#F3E8F8; --purple-ln:#D4B5E3;
+  }
+
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:"Inter","Plus Jakarta Sans","Manrope",-apple-system,BlinkMacSystemFont,
+                "Segoe UI",Roboto,Arial,Helvetica,sans-serif;
+    background:var(--page); color:var(--ink); line-height:1.58;
+    padding:26px 14px 70px; -webkit-text-size-adjust:100%;
+    font-feature-settings:"kern" 1,"liga" 1;
+  }
+  .wrap { max-width:900px; margin:0 auto; }
+  h1,h2,h3,h4,.mv,.big { font-family:"Manrope","Plus Jakarta Sans","Inter",
+                          -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* ─── PRINT / DOWNLOAD BUTTON ──────────────────── */
+  .toolbar { max-width:900px; margin:0 auto 14px; display:flex; justify-content:flex-end; gap:9px; }
+  .btn {
+    appearance:none; border:1px solid var(--navy-3); background:var(--navy); color:#fff;
+    font:inherit; font-size:13px; font-weight:700; padding:9px 17px; border-radius:8px;
+    cursor:pointer; letter-spacing:.2px; text-decoration:none; display:inline-flex;
+    align-items:center; gap:7px;
+  }
+  .btn:hover { background:var(--navy-2); }
+  .btn.alt { background:#fff; color:var(--navy); }
+  .btn.alt:hover { background:var(--blue-bg); }
+
+  /* ─── COVER ────────────────────────────────────── */
+  .cover {
+    background:
+      radial-gradient(circle at 82% 14%, rgba(200,150,30,.20) 0%, rgba(200,150,30,0) 46%),
+      linear-gradient(135deg, #091E33 0%, var(--navy) 38%, var(--navy-2) 72%, var(--navy-3) 100%);
+    color:#fff; border-radius:18px; padding:0; margin-bottom:20px; overflow:hidden;
+    box-shadow:0 14px 38px rgba(14,42,71,.26);
+  }
+  .cover-in { padding:44px 38px 38px; position:relative; }
+  .crest { display:flex; align-items:center; gap:14px; margin-bottom:30px; }
+  .crest svg { width:52px; height:52px; flex:none; }
+  .crest .cw { font-size:15px; font-weight:800; letter-spacing:1.4px; line-height:1.25; }
+  .crest .cw span { display:block; font-size:10.5px; font-weight:700; letter-spacing:2.6px;
+    color:var(--gold-lt); margin-top:3px; }
+  .cover .kicker { font-size:11.5px; font-weight:800; letter-spacing:3.4px; color:var(--gold-lt); }
+  .cover h1 { font-size:46px; font-weight:800; line-height:1.04; margin-top:13px; letter-spacing:-.4px; }
+  .cover h1 em { font-style:normal; color:var(--gold-lt); }
+  .cover .sub { font-size:16px; color:#C9DCEF; margin-top:16px; max-width:650px; line-height:1.62; }
+  .cover .rule { height:2px; background:linear-gradient(90deg,var(--gold) 0%,rgba(200,150,30,0) 100%);
+    margin:26px 0 22px; }
+  .cover-meta { display:grid; grid-template-columns:repeat(2,1fr); gap:16px 26px; max-width:600px; }
+  .cm .cml { font-size:10px; font-weight:800; letter-spacing:1.8px; color:#8FB4D8;
+    text-transform:uppercase; }
+  .cm .cmv { font-size:14.5px; font-weight:700; color:#fff; margin-top:3px; }
+  .cover-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:7px; background:rgba(159,196,232,.14);
+    border:1px solid rgba(159,196,232,.36); color:#fff; font-size:12px; font-weight:700;
+    padding:7px 13px; border-radius:30px;
+  }
+  .chip.g { background:rgba(200,150,30,.16); border-color:rgba(232,197,106,.48); color:var(--gold-lt); }
+  .cover-foot { background:rgba(0,0,0,.22); padding:14px 38px; font-size:11.5px;
+    color:#A8C4DD; letter-spacing:.3px; border-top:1px solid rgba(159,196,232,.18); }
+
+  /* ─── NOTICES ──────────────────────────────────── */
+  .notice { border-radius:12px; padding:15px 18px; margin-bottom:13px; font-size:13.8px;
+    display:flex; gap:13px; align-items:flex-start; line-height:1.56; }
+  .notice .ic { font-size:18px; line-height:1.3; flex:none; }
+  .notice b { display:block; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    margin-bottom:4px; }
+  .notice.legal { background:var(--red-bg); border:2px solid var(--red); color:#7A2A20; }
+  .notice.legal b { color:var(--red); }
+  .notice.terms { background:var(--amber-bg); border:2px solid var(--gold); color:#574718; }
+  .notice.terms b { color:var(--gold-dk); }
+  .notice.info  { background:var(--blue-bg); border:2px solid var(--navy-4); color:#1C3A55; }
+  .notice.info b { color:var(--navy); }
+
+  /* ─── STATUS KEY + TAGS ────────────────────────── */
+  .key { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 17px;
+    font-size:12.2px; color:#43505E; display:flex; flex-wrap:wrap; gap:8px 15px;
+    align-items:center; margin-bottom:10px; }
+  .key b { color:var(--navy); font-size:11px; letter-spacing:1.3px; }
+  .tag { display:inline-block; font-size:9.6px; font-weight:800; letter-spacing:.6px;
+    padding:2px 8px; border-radius:20px; vertical-align:1px; white-space:nowrap; }
+  .t-c  { background:var(--green-bg); color:var(--green); border:1px solid var(--green-ln); }
+  .t-pr { background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-ln); }
+  .t-il { background:var(--blue-bg);  color:var(--navy);  border:1px solid var(--blue-ln); }
+  .t-pe { background:var(--red-bg);   color:var(--red);   border:1px solid var(--red-ln); }
+  .t-fl { background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-ln); }
+
+  /* ─── CONTENTS ─────────────────────────────────── */
+  .toc { background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px 24px; margin-bottom:14px; box-shadow:0 2px 6px rgba(16,32,43,.04); }
+  .toc h3 { font-size:11.5px; font-weight:800; letter-spacing:1.6px; color:var(--gold-dk);
+    text-transform:uppercase; margin-bottom:13px; }
+  .toc ol { list-style:none; counter-reset:t; columns:2; column-gap:30px; }
+  .toc li { counter-increment:t; font-size:13.2px; padding:5px 0 5px 27px; position:relative;
+    break-inside:avoid; }
+  .toc li::before { content:counter(t,decimal-leading-zero); position:absolute; left:0; top:5px;
+    font-size:10.5px; font-weight:800; color:var(--mute); letter-spacing:.5px; }
+  .toc a { color:var(--ink-2); text-decoration:none; }
+  .toc a:hover { color:var(--gold-dk); text-decoration:underline; }
+
+  /* ─── SECTIONS ─────────────────────────────────── */
+  .sec-head { display:flex; align-items:center; gap:13px; margin:42px 0 16px; }
+  .sec-head .bar { width:6px; height:34px; background:var(--gold); border-radius:4px; flex:none; }
+  .sec-head h2 { font-size:25px; font-weight:800; color:var(--navy); letter-spacing:-.2px; }
+  .sec-head .n { font-size:11.5px; font-weight:800; color:var(--mute); letter-spacing:1.6px;
+    margin-left:auto; flex:none; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:21px 23px; margin-bottom:13px; box-shadow:0 2px 6px rgba(16,32,43,.04); }
+  .card h3 { font-size:17.5px; font-weight:800; color:var(--navy); margin-bottom:9px; }
+  .card h4 { font-size:11.5px; font-weight:800; letter-spacing:1.2px; color:var(--gold-dk);
+    text-transform:uppercase; margin:18px 0 9px; }
+  .card h4:first-child { margin-top:0; }
+  .card p { font-size:14.4px; color:var(--ink-2); margin-bottom:11px; }
+  .card p:last-child { margin-bottom:0; }
+  .card.dark { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    border-color:var(--navy); color:#D7E6F4; }
+  .card.dark h3 { color:#fff; }
+  .card.dark h4 { color:var(--gold-lt); }
+  .card.dark p { color:#C3D8EC; }
+  .card.dark strong { color:#fff; }
+  .card.dark .lead { background:rgba(200,150,30,.12); border-left-color:var(--gold-lt); color:#fff; }
+
+  .lead { background:var(--gold-bg); border-left:4px solid var(--gold); border-radius:0 8px 8px 0;
+    padding:13px 16px; font-size:15.4px; font-weight:700; color:var(--navy); margin-bottom:13px;
+    line-height:1.5; }
+
+  ul.pts { list-style:none; }
+  ul.pts li { position:relative; padding:7px 0 7px 21px; font-size:14.2px; color:var(--ink-2);
+    border-bottom:1px solid var(--line-2); }
+  ul.pts li:last-child { border-bottom:none; }
+  ul.pts li::before { content:""; position:absolute; left:3px; top:15px; width:7px; height:7px;
+    border-radius:50%; background:var(--gold); }
+  ul.pts li strong { color:var(--navy); }
+  .card.dark ul.pts li { color:#C3D8EC; border-bottom-color:rgba(159,196,232,.16); }
+  .card.dark ul.pts li strong { color:#fff; }
+
+  ol.steps { list-style:none; counter-reset:s; }
+  ol.steps li { counter-increment:s; position:relative; padding:9px 0 9px 38px; font-size:14.2px;
+    color:var(--ink-2); border-bottom:1px solid var(--line-2); }
+  ol.steps li:last-child { border-bottom:none; }
+  ol.steps li::before { content:counter(s); position:absolute; left:0; top:10px; width:25px;
+    height:25px; border-radius:50%; background:var(--navy); color:#fff; font-size:11.5px;
+    font-weight:800; display:flex; align-items:center; justify-content:center; }
+  ol.steps li strong { color:var(--navy); }
+
+  /* ─── TABLES ───────────────────────────────────── */
+  .tbl-wrap { overflow-x:auto; margin:13px 0; -webkit-overflow-scrolling:touch; }
+  table { width:100%; border-collapse:collapse; font-size:13.2px; min-width:480px; }
+  caption { caption-side:top; text-align:left; font-size:11.5px; font-weight:800;
+    letter-spacing:1.1px; color:var(--gold-dk); text-transform:uppercase; padding-bottom:9px; }
+  thead th { background:var(--navy); color:#fff; font-size:11px; font-weight:800; letter-spacing:.7px;
+    text-transform:uppercase; padding:10px 11px; text-align:left; white-space:nowrap;
+    vertical-align:bottom; }
+  thead th:not(:first-child) { text-align:right; }
+  thead th.l { text-align:left; }
+  tbody td, tbody th { padding:9px 11px; border-bottom:1px solid var(--line-2); color:var(--ink-2);
+    text-align:left; }
+  tbody td:not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; }
+  tbody td.l { text-align:left; }
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:nth-child(even) { background:#FAFBFC; }
+  tbody td strong, tbody th { color:var(--navy); font-weight:700; }
+  tbody tr.total td { background:var(--gold-bg); font-weight:800; color:var(--navy);
+    border-top:2px solid var(--gold); }
+  tbody tr.sub td { background:var(--blue-bg); font-weight:700; color:var(--navy); }
+  tbody tr.neg td:not(:first-child) { color:var(--red); }
+  tbody td.gold { color:var(--gold-dk); font-weight:800; }
+  .tbl-note { font-size:11.8px; color:var(--ink-3); font-style:italic; margin-top:8px;
+    line-height:1.5; }
+
+  /* ─── METRICS ──────────────────────────────────── */
+  .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:13px 0; }
+  .metric { background:var(--page); border:1px solid var(--line); border-top:4px solid var(--navy);
+    border-radius:9px; padding:14px 11px; text-align:center; }
+  .metric.g { border-top-color:var(--gold); }
+  .metric .mv { font-size:21px; font-weight:800; color:var(--navy); line-height:1.12;
+    font-variant-numeric:tabular-nums; }
+  .metric .ml { font-size:10.8px; color:var(--ink-3); font-weight:700; margin-top:4px;
+    line-height:1.32; }
+
+  /* ─── AT A GLANCE CARDS ────────────────────────── */
+  .glance { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:13px 0; }
+  .gl { border:1px solid var(--line); border-radius:12px; padding:16px 17px; background:var(--card);
+    border-left:4px solid var(--navy); }
+  .gl.a { border-left-color:var(--gold); }
+  .gl.b { border-left-color:var(--navy-3); }
+  .gl.c { border-left-color:var(--green); }
+  .gl.d { border-left-color:var(--purple); }
+  .gl .gt { font-size:10.5px; font-weight:800; letter-spacing:1.5px; color:var(--ink-3);
+    text-transform:uppercase; }
+  .gl .gv { font-size:19px; font-weight:800; color:var(--navy); margin:5px 0 4px;
+    line-height:1.2; font-variant-numeric:tabular-nums; }
+  .gl .gd { font-size:12.8px; color:var(--ink-3); line-height:1.46; }
+
+  /* ─── DEFINITIONS GRID ─────────────────────────── */
+  .defs { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:13px 0; }
+  .def { border:1px solid var(--line); border-radius:12px; padding:15px 16px; background:var(--card);
+    border-top:4px solid var(--navy); }
+  .def.a { border-top-color:var(--gold); }
+  .def.b { border-top-color:var(--navy-3); }
+  .def.c { border-top-color:var(--green); }
+  .def.d { border-top-color:var(--purple); }
+  .def .dt { font-size:14.4px; font-weight:800; color:var(--navy); margin-bottom:5px; }
+  .def .dd { font-size:13px; color:var(--ink-2); line-height:1.5; }
+  .def .dn { font-size:11.2px; font-weight:700; color:var(--ink-3); margin-top:9px;
+    padding-top:9px; border-top:1px solid var(--line-2); }
+
+  /* ─── FORMULA ──────────────────────────────────── */
+  .formula { background:var(--navy); color:#fff; border-radius:12px; padding:18px 22px;
+    margin:13px 0; text-align:center; }
+  .formula .fl { font-size:10.5px; font-weight:800; letter-spacing:1.8px; color:var(--gold-lt);
+    text-transform:uppercase; margin-bottom:11px; }
+  .formula .fe { font-size:17px; font-weight:700; line-height:1.72; font-variant-numeric:tabular-nums; }
+  .formula .fe span { color:var(--gold-lt); font-weight:800; }
+  .formula .fn { font-size:11.8px; color:#A8C4DD; margin-top:11px; line-height:1.5; }
+
+  /* ─── DIAGRAMS ─────────────────────────────────── */
+  .diagram { background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:21px; margin-bottom:13px; box-shadow:0 2px 6px rgba(16,32,43,.04); }
+  .diagram .dcap { font-size:11.2px; font-weight:800; letter-spacing:1.2px; color:var(--gold-dk);
+    text-transform:uppercase; margin-bottom:14px; }
+  .diagram svg { width:100%; height:auto; display:block; }
+  .diagram .dnote { font-size:11.8px; color:var(--ink-3); font-style:italic; margin-top:11px;
+    line-height:1.5; }
+
+  /* ─── TIMELINE ─────────────────────────────────── */
+  .tl { position:relative; padding-left:34px; margin:14px 0; }
+  .tl::before { content:""; position:absolute; left:11px; top:8px; bottom:8px; width:2px;
+    background:linear-gradient(180deg,var(--gold) 0%,var(--navy-4) 100%); }
+  .ph { position:relative; margin-bottom:20px; }
+  .ph:last-child { margin-bottom:0; }
+  .ph::before { content:""; position:absolute; left:-29px; top:5px; width:14px; height:14px;
+    border-radius:50%; background:var(--gold); border:3px solid var(--card);
+    box-shadow:0 0 0 2px var(--gold); }
+  .ph .pn { font-size:10.5px; font-weight:800; letter-spacing:1.6px; color:var(--gold-dk);
+    text-transform:uppercase; }
+  .ph .pt { font-size:16px; font-weight:800; color:var(--navy); margin-top:2px; }
+  .ph .pw { font-size:12.2px; font-weight:800; color:var(--navy-4); margin-top:3px;
+    font-variant-numeric:tabular-nums; }
+  .ph .pd { font-size:13.6px; color:var(--ink-2); margin-top:6px; line-height:1.55; }
+
+  /* ─── RISK ─────────────────────────────────────── */
+  .risk-sev { display:inline-block; font-size:9.6px; font-weight:800; letter-spacing:.5px;
+    padding:3px 9px; border-radius:5px; white-space:nowrap; }
+  .sev-h { background:var(--red-bg); color:var(--red); border:1px solid var(--red-ln); }
+  .sev-m { background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-ln); }
+  .sev-l { background:var(--green-bg); color:var(--green); border:1px solid var(--green-ln); }
+
+  /* ─── FLAG PANELS ──────────────────────────────── */
+  .flag { background:var(--purple-bg); border:1px solid var(--purple-ln); border-left:4px solid
+    var(--purple); border-radius:0 10px 10px 0; padding:15px 17px; margin:13px 0; }
+  .flag .ft { font-size:11.2px; font-weight:800; letter-spacing:1.3px; color:var(--purple);
+    text-transform:uppercase; margin-bottom:6px; }
+  .flag p { font-size:13.6px; color:#4A2560; margin-bottom:8px; line-height:1.56; }
+  .flag p:last-child { margin-bottom:0; }
+  .flag strong { color:var(--purple); }
+
+  .assume { background:var(--blue-bg); border:1px solid var(--blue-ln); border-radius:10px;
+    padding:15px 17px; margin:13px 0; }
+  .assume .at { font-size:11.2px; font-weight:800; letter-spacing:1.3px; color:var(--navy);
+    text-transform:uppercase; margin-bottom:7px; }
+  .assume dl { font-size:13.2px; color:var(--ink-2); }
+  .assume dt { font-weight:800; color:var(--navy); margin-top:7px; }
+  .assume dt:first-child { margin-top:0; }
+  .assume dd { margin-left:0; line-height:1.5; }
+
+  /* ─── CHECKLIST ────────────────────────────────── */
+  .chk { list-style:none; }
+  .chk li { position:relative; padding:9px 0 9px 29px; font-size:13.8px; color:var(--ink-2);
+    border-bottom:1px solid var(--line-2); line-height:1.52; }
+  .chk li:last-child { border-bottom:none; }
+  .chk li::before { content:""; position:absolute; left:2px; top:12px; width:14px; height:14px;
+    border:2px solid var(--red-ln); border-radius:3px; background:#fff; }
+  .chk li strong { color:var(--navy); }
+
+  /* ─── CTA ──────────────────────────────────────── */
+  .cta { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);
+    color:#fff; border-radius:16px; padding:34px 32px; margin:14px 0;
+    box-shadow:0 10px 30px rgba(14,42,71,.2); }
+  .cta h3 { font-size:25px; font-weight:800; color:#fff; margin-bottom:11px; letter-spacing:-.2px; }
+  .cta p { font-size:14.6px; color:#C9DCEF; margin-bottom:13px; line-height:1.6; }
+  .cta .contact { display:grid; grid-template-columns:repeat(2,1fr); gap:14px 26px; margin-top:22px;
+    padding-top:20px; border-top:1px solid rgba(159,196,232,.26); }
+  .cta .ci .cil { font-size:10px; font-weight:800; letter-spacing:1.7px; color:var(--gold-lt);
+    text-transform:uppercase; }
+  .cta .ci .civ { font-size:14.5px; font-weight:700; color:#fff; margin-top:3px; }
+  .cta .ci .civ a { color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35); }
+
+  .motto { text-align:center; font-size:15px; font-weight:800; color:var(--gold-dk);
+    letter-spacing:.6px; margin:26px 0 8px; }
+
+  .foot { margin-top:40px; text-align:center; font-size:11.5px; color:var(--mute);
+    border-top:2px solid var(--navy); padding-top:17px; line-height:1.65; }
+  .foot .fl { margin-top:7px; }
+
+  /* ─── RESPONSIVE ───────────────────────────────── */
+  @media (max-width:760px){
+    .toc ol { columns:1; }
+    .glance, .defs { grid-template-columns:1fr; }
+    .cover-meta { grid-template-columns:1fr; }
+    .cta .contact { grid-template-columns:1fr; }
+  }
+  @media (max-width:640px){
+    body { padding:16px 10px 50px; }
+    .cover-in { padding:30px 21px 26px; }
+    .cover-foot { padding:13px 21px; }
+    .cover h1 { font-size:31px; }
+    .cover .sub { font-size:14.5px; }
+    .sec-head h2 { font-size:20px; }
+    .sec-head .n { display:none; }
+    .metrics { grid-template-columns:repeat(2,1fr); }
+    .card { padding:17px 16px; }
+    .formula .fe { font-size:14.5px; }
+    .cta { padding:26px 21px; }
+    .cta h3 { font-size:21px; }
+  }
+
+  /* ─── PRINT ────────────────────────────────────── */
+  @page { size:A4; margin:13mm 12mm; }
+  @media print {
+    html { scroll-behavior:auto; }
+    body { background:#fff; padding:0; font-size:9.6pt; line-height:1.48; }
+    .wrap { max-width:none; }
+    .toolbar, .no-print { display:none !important; }
+    .cover { border-radius:0; box-shadow:none; margin-bottom:12pt;
+      break-after:page; break-inside:avoid; }
+    .cover-in { padding:30pt 26pt 24pt; }
+    .cover h1 { font-size:32pt; }
+    .cover .sub { font-size:11pt; }
+    .card, .diagram, .glance .gl, .defs .def, .formula, .flag, .assume, .cta, .toc,
+      .notice, .metrics, .tbl-wrap { box-shadow:none; break-inside:avoid; }
+    .sec-head { break-after:avoid; margin:18pt 0 9pt; page-break-after:avoid; }
+    .sec-head h2 { font-size:15pt; }
+    .card h3, .card h4, caption, .diagram .dcap { break-after:avoid; }
+    table { min-width:0; font-size:8.3pt; }
+    thead { display:table-header-group; }
+    tr, img, svg { break-inside:avoid; }
+    .tbl-wrap { overflow:visible; }
+    .ph { break-inside:avoid; }
+    a { color:inherit; text-decoration:none; }
+    .toc { break-after:page; }
+    .page-break { break-before:page; }
+    .foot { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <button class="btn" onclick="window.print()">&#128424;&nbsp; Print / Save as PDF</button>
+</div>
+
+<div class="wrap">
+
+<!-- ══════════════════ COVER ══════════════════ -->
+<div class="cover">
+  <div class="cover-in">
+    <div class="crest">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Sphere of Kings Game Boards mark">
+        <defs>
+          <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E8C56A"/><stop offset="1" stop-color="#A97C0B"/>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="36" r="23" fill="none" stroke="url(#gg)" stroke-width="2.4"/>
+        <ellipse cx="32" cy="36" rx="23" ry="8.5" fill="none" stroke="url(#gg)"
+                 stroke-width="1.5" opacity=".75"/>
+        <ellipse cx="32" cy="36" rx="9" ry="23" fill="none" stroke="url(#gg)"
+                 stroke-width="1.5" opacity=".75"/>
+        <path d="M18 17 L23 25 L32 14 L41 25 L46 17 L43 29 L21 29 Z"
+              fill="url(#gg)"/>
+      </svg>
+      <div class="cw">SPHERE OF KINGS<span>GAME BOARDS</span></div>
+    </div>
+
+    <div class="kicker">CAMPAIGN INVESTMENT BLUEPRINT</div>
+    <h1>Performance-Based<br>Marketing Capital for a<br><em>30-Day Kickstarter Launch</em></h1>
+    <p class="sub">A proposal for a single qualified investor to finance campaign marketing in
+    staged tranches tied to verified pledge performance &mdash; with capital repayment and agreed
+    compensation targeted shortly after Kickstarter settles campaign proceeds.</p>
+
+    <div class="rule"></div>
+
+    <div class="cover-meta">
+      <div class="cm"><div class="cml">Company</div>
+        <div class="cmv">Creative Design Networks</div></div>
+      <div class="cm"><div class="cml">Founder</div>
+        <div class="cmv">James Scott Bowser</div></div>
+      <div class="cm"><div class="cml">Campaign launch</div>
+        <div class="cmv">January 19, 2027</div></div>
+      <div class="cm"><div class="cml">Campaign duration</div>
+        <div class="cmv">30 days &middot; closes February 18, 2027</div></div>
+      <div class="cm"><div class="cml">Capital purpose</div>
+        <div class="cmv">Kickstarter campaign marketing only</div></div>
+      <div class="cm"><div class="cml">Document</div>
+        <div class="cmv">Version 1.0 &middot; December 10, 2026</div></div>
+    </div>
+
+    <div class="cover-chips">
+      <span class="chip g">&#9898; Campaign-level capital</span>
+      <span class="chip">&#9898; Staged against pledge milestones</span>
+      <span class="chip">&#9898; Short-dated settlement target</span>
+      <span class="chip">&#9888;&#65039; Terms proposed, not agreed</span>
+    </div>
+  </div>
+  <div class="cover-foot">
+    Prepared for private discussion with qualified investors &middot; sphereofkings.com &middot;
+    San Jose, California &middot; Not an offer to sell or a solicitation to buy any security
+  </div>
+</div>
+
+<!-- ══════════════════ NOTICES ══════════════════ -->
+<div class="notice legal">
+  <div class="ic">&#9878;</div>
+  <div>
+    <b>Important legal notice &mdash; read first</b>
+    This document is an informational business blueprint prepared to support private discussion.
+    It is <strong>not an offer to sell, nor a solicitation of an offer to buy, any security</strong>,
+    and it is not a loan commitment. The financing arrangement described is a <strong>proposal under
+    development</strong>. It has not been reviewed by securities counsel, it is not registered with
+    any regulator, and no exemption from registration has been established. Every financial figure
+    in this document is <strong>illustrative</strong> &mdash; a model of how the structure would
+    behave at an assumed campaign outcome, not a forecast, projection of likely results, or promise.
+    <strong>No return is guaranteed. An investor could lose some or all of their capital.</strong>
+    Any investment would proceed only under separate definitive documentation prepared with
+    qualified counsel for both sides.
+  </div>
+</div>
+
+<div class="notice terms">
+  <div class="ic">&#128269;</div>
+  <div>
+    <b>Four commercial terms are not yet settled</b>
+    Honesty about what is undecided is part of the proposal. The graduated compensation schedule
+    between 3% and 15% is <strong>not fully defined</strong>; the <strong>revenue definition</strong>
+    (gross pledges versus successfully collected proceeds) is not fixed; the
+    <strong>maximum capital commitment</strong> has not been reconciled with a previously stated
+    $100,000 ceiling; and the <strong>settlement date</strong> depends on Kickstarter's transfer
+    schedule. These are marked <span class="tag t-fl">FLAGGED</span> throughout and set out in full
+    in section&nbsp;14. They require the founder's written confirmation before this blueprint is
+    treated as a finalised investment proposal.
+  </div>
+</div>
+
+<div class="key">
+  <b>STATUS KEY</b>
+  <span><span class="tag t-c">CONFIRMED</span> stated by founder or independently verifiable</span>
+  <span><span class="tag t-pr">PROPOSED</span> discussed, not agreed or signed</span>
+  <span><span class="tag t-il">ILLUSTRATIVE</span> model output, not a forecast</span>
+  <span><span class="tag t-pe">PENDING</span> founder must supply</span>
+  <span><span class="tag t-fl">FLAGGED</span> validation issue &mdash; see &sect;14</span>
+</div>
+
+<!-- ══════════════════ CONTENTS ══════════════════ -->
+<div class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#s1">Executive Investment Summary</a></li>
+    <li><a href="#s2">The Opportunity at a Glance</a></li>
+    <li><a href="#s3">Introducing Sphere of Kings Game Boards</a></li>
+    <li><a href="#s4">The Commercial Opportunity</a></li>
+    <li><a href="#s5">Kickstarter Campaign Overview</a></li>
+    <li><a href="#s6">Why Additional Marketing Capital Is Needed</a></li>
+    <li><a href="#s7">The 20% Performance-Based Funding Model</a></li>
+    <li><a href="#s8">Staged Capital Deployment</a></li>
+    <li><a href="#s9">Marketing and Campaign Growth Strategy</a></li>
+    <li><a href="#s10">Investor Compensation Structure</a></li>
+    <li><a href="#s11">Investment Economics &amp; Financial Assumptions</a></li>
+    <li><a href="#s12">Financial Scenarios and Potential Payments</a></li>
+    <li><a href="#s13">Funding and Repayment Timeline</a></li>
+    <li><a href="#s14">Open Terms Requiring Confirmation</a></li>
+    <li><a href="#s15">Investment Monitoring and Accountability</a></li>
+    <li><a href="#s16">Risk Factors and Important Considerations</a></li>
+    <li><a href="#s17">Proposed Investment Terms and Conditions</a></li>
+    <li><a href="#s18">Strategic Growth Opportunities</a></li>
+    <li><a href="#s19">Why Consider This Opportunity</a></li>
+    <li><a href="#s20">Next Steps &amp; Investment Disclaimer</a></li>
+  </ol>
+</div>
+
+<!-- ══════════════════ 1 · EXECUTIVE SUMMARY ══════════════════ -->
+<div class="sec-head" id="s1"><div class="bar"></div>
+  <h2>Executive Investment Summary</h2><span class="n">01</span></div>
+
+<div class="card">
+  <div class="lead">Crowdfunding outcomes are decided by paid reach in the first 72 hours and the
+  final 48 &mdash; and the creator's own money does not arrive until roughly two weeks after the
+  campaign has already closed.</div>
+
+  <p>Sphere of Kings Game Boards launches on Kickstarter on <strong>January 19, 2027</strong> with a
+  collection of spherical board games &mdash; a format that puts familiar strategy play onto a
+  curved, three-dimensional playing surface. The campaign runs for 30 days and closes on
+  <strong>February 18, 2027</strong>. Marketing is to be executed with
+  <strong>Jellop</strong>, a specialist Kickstarter marketing agency, as the proposed campaign
+  marketing partner. <span class="tag t-pr">PROPOSED</span></p>
+
+  <p>The structural problem this proposal addresses is one of timing, not merit. Kickstarter holds
+  pledged funds until after a campaign ends; a creator therefore cannot spend campaign revenue to
+  grow the campaign that generates it. Every dollar of advertising during the live window must come
+  from capital the creator already holds. <strong>Creative Design Networks is seeking a single
+  qualified investor to supply that advertising capital</strong> &mdash; not as an equity investment
+  in the company, but as short-dated, performance-linked financing for the campaign itself.</p>
+
+  <h4>The proposed structure in four sentences</h4>
+  <ul class="pts">
+    <li><strong>Capital is sized to performance.</strong> Marketing capital is set at a proposed
+    <strong>20% of cumulative campaign pledges</strong> &mdash; so the investor's commitment grows
+    only as the campaign demonstrates real consumer demand.</li>
+    <li><strong>Capital is released in tranches.</strong> Nothing is drawn upfront beyond an opening
+    tranche. Each further tranche is authorised only when an agreed pledge milestone is verified in
+    Kickstarter's own dashboard.</li>
+    <li><strong>Compensation is a share of campaign revenue.</strong> A graduated rate between a
+    proposed 3% and 15% applies according to total capital deployed; an investor deploying
+    $100,000 or more qualifies for the 15% rate under the structure as currently described.
+    <span class="tag t-fl">FLAGGED</span></li>
+    <li><strong>Settlement is short-dated.</strong> The objective is to repay deployed capital plus
+    agreed compensation shortly after Kickstarter transfers campaign proceeds &mdash; a matter of
+    weeks after campaign close, not years. <span class="tag t-fl">FLAGGED</span></li>
+  </ul>
+
+  <h4>What an investor should understand before reading further</h4>
+  <p>This blueprint does not present the structure at its most flattering. Section&nbsp;11 restates
+  every headline figure from the source proposal on explicit, disclosed assumptions &mdash; and
+  those restated figures are <strong>lower</strong> than the source figures, because the source
+  treats pledged money and collected money as the same thing. They are not. Section&nbsp;14 lists
+  the four terms still open. Section&nbsp;16 sets out ten risks, including the circumstances in
+  which the campaign would be unable to repay at all. An investor who reads only the upside tables
+  has not read the proposal.</p>
+</div>
+
+<div class="card dark">
+  <h3>The single most important thing to understand</h3>
+  <p>The investor's claim in this structure is <strong>senior in economics but not in security</strong>.
+  Capital repayment and compensation are both paid out of campaign proceeds, and campaign proceeds
+  must also fund Kickstarter's fees, payment processing, product manufacturing and worldwide
+  fulfilment of every reward pledged. <strong>If the campaign succeeds but product costs run higher
+  than modelled, the money to repay the investor may simply not exist.</strong></p>
+  <p>Section&nbsp;11 quantifies exactly where that boundary sits. On the assumptions disclosed there,
+  the campaign retains roughly <strong>14.6% of collected revenue</strong> after all obligations
+  including the investor &mdash; and reaches <strong>breakeven at a combined product and fulfilment
+  cost of about 54.6%</strong> of collected revenue. The bill of materials that determines which
+  side of that line the campaign lands on is <strong>not yet validated</strong>. Validating it is
+  therefore a precondition of this financing, not a manufacturing detail.</p>
+</div>
+
+<!-- ══════════════════ 2 · AT A GLANCE ══════════════════ -->
+<div class="sec-head" id="s2"><div class="bar"></div>
+  <h2>The Opportunity at a Glance</h2><span class="n">02</span></div>
+
+<div class="metrics">
+  <div class="metric g"><div class="mv">Jan 19</div>
+    <div class="ml">2027 campaign launch</div></div>
+  <div class="metric"><div class="mv">30 days</div>
+    <div class="ml">Campaign duration</div></div>
+  <div class="metric g"><div class="mv">20%</div>
+    <div class="ml">Of pledges as marketing capital</div></div>
+  <div class="metric"><div class="mv">3&ndash;15%</div>
+    <div class="ml">Proposed compensation range</div></div>
+</div>
+
+<div class="glance">
+  <div class="gl a">
+    <div class="gt">What the capital is for</div>
+    <div class="gv">Campaign advertising only</div>
+    <div class="gd">Paid acquisition, creative production and campaign optimisation during the live
+    30-day window. Not working capital, not product development, not company overhead.</div>
+  </div>
+  <div class="gl b">
+    <div class="gt">How much is committed upfront</div>
+    <div class="gv">Opening tranche only</div>
+    <div class="gd">The full commitment is a ceiling, not a cheque. Each subsequent tranche requires
+    a verified pledge milestone. An investor is never obliged to fund a campaign that is not
+    performing. <span class="tag t-fl">FLAGGED</span> &mdash; ceiling not yet fixed.</div>
+  </div>
+  <div class="gl c">
+    <div class="gt">How the investor is paid</div>
+    <div class="gv">Capital + revenue share</div>
+    <div class="gd">Return of capital actually deployed, plus a percentage of eligible campaign
+    revenue at the applicable graduated rate. Two separate legs &mdash; see &sect;10.</div>
+  </div>
+  <div class="gl d">
+    <div class="gt">When</div>
+    <div class="gv">Weeks, not years</div>
+    <div class="gd">Settlement follows Kickstarter's transfer of campaign proceeds, which typically
+    occurs around 14 days after campaign close. See &sect;13 for the honest timeline.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h4>What this opportunity is not</h4>
+  <ul class="pts">
+    <li><strong>Not an equity investment.</strong> No shares in Creative Design Networks are offered.
+    The investor takes no ownership and no board position.</li>
+    <li><strong>Not a secured loan.</strong> No collateral, guarantee, insurance or security interest
+    is offered or implied. Repayment depends entirely on campaign proceeds existing.</li>
+    <li><strong>Not a committed facility.</strong> Neither side is bound until definitive
+    documentation is executed.</li>
+    <li><strong>Not a platform investment.</strong> A separate initiative, PledgeFunding.com, would
+    operate marketing finance as a platform business across many campaigns. That is documented
+    separately and is <strong>not part of this proposal</strong>. This blueprint covers the Sphere of
+    Kings campaign only.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════ 3 · THE PRODUCT ══════════════════ -->
+<div class="sec-head" id="s3"><div class="bar"></div>
+  <h2>Introducing Sphere of Kings Game Boards</h2><span class="n">03</span></div>
+
+<div class="card">
+  <div class="lead">Board gaming has been played on flat surfaces for five thousand years. Sphere of
+  Kings asks a simple question: what happens to familiar strategy when the board curves away from
+  you?</div>
+
+  <p><strong>Sphere of Kings Game Boards</strong> is a collection of spherical board games developed
+  by James Scott Bowser under Creative Design Networks. Play takes place on and around a
+  three-dimensional spherical surface rather than a flat grid. The change is not decorative: it
+  alters how players see threats, because a sphere has no edges, no corners to retreat into, and no
+  single viewing angle from which the whole position is visible at once. A player must physically
+  rotate the board to understand it.</p>
+
+  <p>The collection is built as a <strong>platform rather than a single product</strong>. The brand
+  was deliberately restructured from a single multi-game product into "Sphere of Kings Game Boards"
+  so that additional titles can be introduced over time on a shared physical and visual system.
+  <span class="tag t-c">CONFIRMED</span></p>
+
+  <h4>Titles represented in the campaign</h4>
+  <ul class="pts">
+    <li><strong>Royal Checkers</strong> &mdash; the entry title; familiar rules, unfamiliar
+    geometry. Also implemented for digital play.</li>
+    <li><strong>Imperial Kings</strong> &mdash; the deeper strategic title in the collection. Also
+    implemented for digital play.</li>
+    <li><strong>SOK Takeover, SOK Marble Maze, SOK: Risk It All, SOK Strateosphere and MindSphere
+    Quest</strong> &mdash; further titles presented as campaign rewards, extending the collection
+    across territory control, dexterity, wagering and puzzle formats.</li>
+    <li><strong>Creation Station</strong> &mdash; customisation, allowing backers to personalise
+    boards and pieces.</li>
+  </ul>
+
+  <h4>The digital companion already exists</h4>
+  <p>A web platform at <strong>sphereofkings.com</strong> supports online play of the lead titles,
+  with identity verification, player reporting and moderation, structured tournaments, in-platform
+  purchases and print-on-demand merchandise implemented or in progress.
+  <span class="tag t-c">CONFIRMED</span> This matters to an investor for one specific reason: a
+  backer who clicks through from a Kickstarter advertisement lands on a working product rather than
+  a placeholder page, which is a measurable factor in paid-traffic conversion.</p>
+
+  <div class="flag">
+    <div class="ft">Source note &mdash; terminology</div>
+    <p>The founder's source video script contains two apparent transcription artefacts, describing
+    the products as "satirical game boards" and "spiritual game boards". Both are understood to mean
+    <strong>spherical</strong>. This document uses "spherical" throughout. The founder should confirm
+    before any version of the script is published.</p>
+  </div>
+</div>
+
+<!-- ══════════════════ 4 · COMMERCIAL OPPORTUNITY ══════════════════ -->
+<div class="sec-head" id="s4"><div class="bar"></div>
+  <h2>The Commercial Opportunity</h2><span class="n">04</span></div>
+
+<div class="card">
+  <p>The commercial case rests on a format difference that is immediately visible in a three-second
+  advertisement. Paid social acquisition rewards products that can be understood without
+  explanation, and a spherical board is self-explanatory in a single image. That is a marketing
+  property, and it is the property this financing is designed to exploit.</p>
+
+  <div class="defs">
+    <div class="def a">
+      <div class="dt">Families and gift buyers</div>
+      <div class="dd">A visually distinctive object that reads as a present. Board games are a
+      seasonal gift category, and novelty of form is a recognised driver in that category.</div>
+      <div class="dn">Strategic opportunity &mdash; not an established result</div>
+    </div>
+    <div class="def b">
+      <div class="dt">Strategy gamers</div>
+      <div class="dd">Players who already know checkers and chess and are drawn to a genuine change
+      in the spatial problem rather than a reskin.</div>
+      <div class="dn">Strategic opportunity &mdash; not an established result</div>
+    </div>
+    <div class="def c">
+      <div class="dt">Collectors</div>
+      <div class="dd">A multi-title collection on a shared system supports set completion, limited
+      editions and numbered runs.</div>
+      <div class="dn">Strategic opportunity &mdash; not an established result</div>
+    </div>
+    <div class="def d">
+      <div class="dt">Institutions</div>
+      <div class="dd">Libraries, schools, churches and community programmes as bulk purchasers.
+      Outreach to public and academic library purchasing contacts has begun.</div>
+      <div class="dn">Outreach commenced &mdash; no orders placed</div>
+    </div>
+  </div>
+
+  <h4>Longer-horizon opportunities</h4>
+  <p>Beyond the campaign, the collection creates optionality in digital subscriptions and premium
+  online play, competitive tournaments, customisation, licensing of the spherical format, retail
+  distribution and manufacturing partnerships. These are described in &sect;18.</p>
+
+  <div class="notice info" style="margin-top:16px;">
+    <div class="ic">&#9432;</div>
+    <div>
+      <b>What this document does not claim</b>
+      No market size figure, demand estimate, unit forecast, retail agreement, licensing contract,
+      distribution relationship or manufacturing commitment is asserted anywhere in this blueprint,
+      because none has been independently established. Sphere of Kings has
+      <strong>no sales history and no completed crowdfunding campaign</strong>. Every audience above
+      is a reasoned hypothesis to be tested by the campaign itself &mdash; which is precisely what
+      the campaign is for. An investor requiring validated demand data should treat its absence as a
+      material risk, and should read &sect;16.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 5 · CAMPAIGN OVERVIEW ══════════════════ -->
+<div class="sec-head" id="s5"><div class="bar"></div>
+  <h2>Kickstarter Campaign Overview</h2><span class="n">05</span></div>
+
+<div class="card">
+  <div class="tbl-wrap">
+    <table>
+      <caption>Campaign parameters</caption>
+      <thead><tr><th class="l">Parameter</th><th class="l">Detail</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><strong>Platform</strong></td><td class="l">Kickstarter
+          (all-or-nothing funding)</td><td><span class="tag t-c">CONFIRMED</span></td></tr>
+        <tr><td class="l"><strong>Launch date</strong></td><td class="l">January 19, 2027</td>
+          <td><span class="tag t-c">CONFIRMED</span></td></tr>
+        <tr><td class="l"><strong>Duration</strong></td><td class="l">30 days</td>
+          <td><span class="tag t-pr">PROPOSED</span></td></tr>
+        <tr><td class="l"><strong>Close date</strong></td><td class="l">February 18, 2027
+          (derived)</td><td><span class="tag t-il">ILLUSTRATIVE</span></td></tr>
+        <tr><td class="l"><strong>Initial funding goal</strong></td><td class="l">$10,000</td>
+          <td><span class="tag t-pr">PROPOSED</span></td></tr>
+        <tr><td class="l"><strong>Marketing partner</strong></td><td class="l">Jellop</td>
+          <td><span class="tag t-pr">PROPOSED</span></td></tr>
+        <tr><td class="l"><strong>Reward delivery</strong></td><td class="l">Approximately six
+          months after campaign close</td><td><span class="tag t-pr">PROPOSED</span></td></tr>
+        <tr><td class="l"><strong>Ambition stated by founder</strong></td><td class="l">Up to
+          $30,000,000 in pledges</td><td><span class="tag t-il">ILLUSTRATIVE</span></td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">The $10,000 initial goal and the $30,000,000 ambition are not inconsistent:
+    Kickstarter's all-or-nothing model rewards a low, certain-to-clear goal, because clearing it
+    early produces the "funded" social proof that paid traffic converts against. The goal is a
+    threshold, not a target.</p>
+  </div>
+
+  <h4>Why all-or-nothing matters to an investor</h4>
+  <p>If the campaign fails to reach its $10,000 goal, <strong>Kickstarter collects nothing and
+  transfers nothing</strong>. There would be no campaign proceeds from which to repay capital or
+  compensation. Any marketing capital already spent in that scenario is spent. This is the single
+  cleanest downside case in the structure and it is addressed directly in &sect;16.</p>
+</div>
+
+<!-- ══════════════════ 6 · WHY CAPITAL IS NEEDED ══════════════════ -->
+<div class="sec-head" id="s6"><div class="bar"></div>
+  <h2>Why Additional Marketing Capital Is Needed</h2><span class="n">06</span></div>
+
+<div class="card">
+  <div class="lead">The constraint is not belief in the product. It is that Kickstarter pays
+  creators after the campaign, while campaigns are won during it.</div>
+
+  <p>Three facts, taken together, create the funding gap this proposal fills.</p>
+
+  <ol class="steps">
+    <li><strong>Campaign trajectory is set early and closed late.</strong> Kickstarter's own ranking
+    and discovery surfaces reward early velocity, and a campaign's final 48 hours concentrate
+    deadline-driven conversion. Paid acquisition in those two windows disproportionately determines
+    the final total. Capital that arrives after the campaign cannot buy either window.</li>
+    <li><strong>Pledged money is not available money.</strong> Kickstarter does not disburse during a
+    live campaign. Funds are collected after close and transferred roughly two weeks later. A
+    campaign therefore cannot reinvest its own success while that success is still compounding.</li>
+    <li><strong>The founder's available capital is committed.</strong> Creative Design Networks is a
+    pre-revenue venture. Founder funds available for the campaign are allocated to the marketing
+    partner engagement and launch preparation. There is no internal reserve from which to scale
+    advertising if the campaign starts performing. <span class="tag t-c">CONFIRMED</span></li>
+  </ol>
+
+  <h4>The consequence, stated plainly</h4>
+  <p>Without external marketing capital, the campaign's advertising budget is fixed at launch and
+  cannot respond to its own results. If the campaign finds an audience, that audience goes
+  unexploited &mdash; demand exists and cannot be reached. The purpose of this financing is to make
+  the advertising budget <strong>a function of demonstrated performance rather than of the founder's
+  pre-launch bank balance</strong>.</p>
+
+  <div class="assume">
+    <div class="at">The honest counter-argument an investor should weigh</div>
+    <dl>
+      <dt>Marketing spend does not mechanically produce revenue.</dt>
+      <dd>The structure sizes capital as a percentage of pledges already achieved, which is a
+      sensible discipline. But it does not guarantee that the next tranche of advertising produces a
+      proportional increase in pledges. Paid acquisition exhibits diminishing returns as an audience
+      saturates, and cost per acquisition typically rises through a campaign. A tranche authorised at
+      a milestone may convert at materially worse economics than the tranche before it.</dd>
+      <dt>There is a circularity in the model that should be named.</dt>
+      <dd>Capital is sized at 20% of pledges, and pledges are partly caused by the capital. The
+      structure is self-referential by design. It works as a <em>governor on exposure</em> &mdash;
+      it caps what the investor can be asked for &mdash; but it should not be read as evidence that
+      spending 20% of pledges on advertising is the efficient level of spend. No campaign data
+      exists yet to support that figure, and the founder should confirm whether it was derived from
+      the marketing partner's experience or set as a round number.
+      <span class="tag t-pe">PENDING</span></dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ══════════════════ 7 · THE 20% MODEL ══════════════════ -->
+<div class="sec-head" id="s7"><div class="bar"></div>
+  <h2>The 20% Performance-Based Funding Model</h2><span class="n">07</span></div>
+
+<div class="card">
+  <div class="lead">The investor does not fund a plan. The investor funds a result that has already
+  been recorded on Kickstarter's own dashboard.</div>
+
+  <p>The mechanism is a single rule applied repeatedly: <strong>cumulative marketing capital is
+  sized at 20% of cumulative campaign pledges</strong>. As pledges rise, the ceiling on marketing
+  capital rises with them. If pledges stop rising, the ceiling stops rising, and no further capital
+  is called.</p>
+</div>
+
+<div class="formula">
+  <div class="fl">The sizing rule</div>
+  <div class="fe">Cumulative Marketing Capital &nbsp;=&nbsp;
+    Cumulative Campaign Pledges &nbsp;&times;&nbsp; <span>20%</span></div>
+  <div class="fn">Applied continuously, not only at the named milestones. The milestones below are
+  authorisation checkpoints, not the only points at which the rule holds.</div>
+</div>
+
+<div class="card">
+  <div class="tbl-wrap">
+    <table>
+      <caption>Proposed milestone schedule &mdash; cumulative, not additive</caption>
+      <thead><tr>
+        <th class="l">Pledge milestone</th><th>Cumulative marketing capital</th>
+        <th>Incremental tranche</th><th>Check</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="l"><strong>$10,000</strong> <span style="font-size:11px;color:#8A95A1">
+          initial goal</span></td><td>$2,000</td><td>$2,000</td><td>20.0% &check;</td></tr>
+        <tr><td class="l"><strong>$100,000</strong></td><td>$20,000</td><td>$18,000</td>
+          <td>20.0% &check;</td></tr>
+        <tr><td class="l"><strong>$500,000</strong></td><td>$100,000</td><td>$80,000</td>
+          <td>20.0% &check;</td></tr>
+        <tr><td class="l"><strong>$1,000,000</strong></td><td>$200,000</td><td>$100,000</td>
+          <td>20.0% &check;</td></tr>
+        <tr><td class="l"><strong>$5,000,000</strong></td><td>$1,000,000</td><td>$800,000</td>
+          <td>20.0% &check;</td></tr>
+        <tr class="total"><td class="l"><strong>$30,000,000</strong></td><td>$6,000,000</td>
+          <td>$5,000,000</td><td>20.0% &check;</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note"><strong>Independently verified:</strong> every row computes to exactly 20.0%
+    of the stated pledge milestone. The arithmetic in the source proposal is correct and internally
+    consistent. The "incremental tranche" column is this document's addition &mdash; it is the new
+    money called at each step, and it is the figure that matters to an investor planning liquidity.
+    Figures are <span class="tag t-il">ILLUSTRATIVE</span> model outputs at assumed pledge levels.</p>
+  </div>
+
+  <div class="notice terms" style="margin:16px 0 0;">
+    <div class="ic">&#8252;</div>
+    <div>
+      <b>The $6,000,000 figure is a ceiling at an extreme outcome, not a request</b>
+      The $30,000,000 row is the upper bound of the founder's stated ambition, not an expectation.
+      A $30M board game campaign would rank among the largest in Kickstarter's history. An investor
+      is <strong>not being asked to commit $6,000,000</strong>, and under the staged structure could
+      never be called for it unless the campaign had already collected $30,000,000 in pledges.
+      Separately, the founder has previously referred to a <strong>$100,000 maximum</strong> in the
+      context of marketing finance; that figure and this table have not been reconciled.
+      <span class="tag t-fl">FLAGGED</span> &mdash; see &sect;14.2.
+    </div>
+  </div>
+</div>
+
+<div class="diagram">
+  <div class="dcap">How exposure scales with verified performance</div>
+  <svg viewBox="0 0 860 300" role="img"
+       aria-label="Chart showing marketing capital rising as a constant 20 percent of cumulative pledges across six milestones">
+    <g font-family="Inter,Segoe UI,Arial,sans-serif">
+      <!-- axis -->
+      <line x1="62" y1="238" x2="830" y2="238" stroke="#E3E8EE" stroke-width="2"/>
+      <line x1="62" y1="38" x2="62" y2="238" stroke="#E3E8EE" stroke-width="2"/>
+      <text x="62" y="266" font-size="11" fill="#8A95A1">Cumulative pledges &rarr;</text>
+      <text x="14" y="34" font-size="11" fill="#8A95A1">Capital</text>
+
+      <!-- bars: log-ish spacing, heights proportional to log of capital -->
+      <g>
+        <rect x="92"  y="206" width="78" height="32"  fill="#1F4A75" rx="3"/>
+        <rect x="212" y="178" width="78" height="60"  fill="#1F4A75" rx="3"/>
+        <rect x="332" y="150" width="78" height="88"  fill="#1F4A75" rx="3"/>
+        <rect x="452" y="124" width="78" height="114" fill="#2C5C8A" rx="3"/>
+        <rect x="572" y="90"  width="78" height="148" fill="#C8961E" rx="3"/>
+        <rect x="692" y="56"  width="78" height="182" fill="#C8961E" rx="3"/>
+      </g>
+
+      <!-- capital labels -->
+      <g font-size="12" font-weight="700" fill="#0E2A47" text-anchor="middle">
+        <text x="131" y="198">$2k</text>
+        <text x="251" y="170">$20k</text>
+        <text x="371" y="142">$100k</text>
+        <text x="491" y="116">$200k</text>
+        <text x="611" y="82">$1.0M</text>
+        <text x="731" y="48">$6.0M</text>
+      </g>
+      <!-- pledge labels -->
+      <g font-size="11" fill="#55636F" text-anchor="middle">
+        <text x="131" y="255">$10k</text>
+        <text x="251" y="255">$100k</text>
+        <text x="371" y="255">$500k</text>
+        <text x="491" y="255">$1M</text>
+        <text x="611" y="255">$5M</text>
+        <text x="731" y="255">$30M</text>
+      </g>
+      <!-- constant ratio band -->
+      <g>
+        <rect x="92" y="282" width="678" height="1.5" fill="#C8961E" opacity=".5"/>
+        <text x="431" y="296" font-size="11" font-weight="700" fill="#8F6508"
+              text-anchor="middle">Ratio held constant at 20% of pledges at every milestone</text>
+      </g>
+    </g>
+  </svg>
+  <p class="dnote">Bar heights are scaled for legibility across four orders of magnitude and do not
+  represent a linear value axis. The point of the chart is the constancy of the ratio, not the
+  relative bar heights.</p>
+</div>
+
+<!-- ══════════════════ 8 · STAGED DEPLOYMENT ══════════════════ -->
+<div class="sec-head" id="s8"><div class="bar"></div>
+  <h2>Staged Capital Deployment</h2><span class="n">08</span></div>
+
+<div class="card">
+  <p>Staging is the risk control at the centre of this proposal. It converts a single large
+  commitment decision into a series of small ones, each informed by data that did not exist when the
+  previous one was made.</p>
+
+  <ol class="steps">
+    <li><strong>Establish the opening marketing budget.</strong> The initial tranche is agreed and
+    placed before launch so that day-one advertising can run without delay.</li>
+    <li><strong>Launch the campaign.</strong> January 19, 2027. Advertising begins immediately to
+    build early velocity.</li>
+    <li><strong>Monitor actual pledges and campaign performance.</strong> Kickstarter's creator
+    dashboard provides pledge totals, backer counts and referral attribution. The investor is given
+    visibility into the same figures the founder sees.</li>
+    <li><strong>Evaluate advertising performance and momentum.</strong> Cost per acquisition, return
+    on ad spend, conversion rate and pledge velocity are reviewed against the previous tranche
+    &mdash; daily during the campaign.</li>
+    <li><strong>Authorise the next tranche only on a verified milestone.</strong> Capital is called
+    when a pledge threshold is evidenced, and only if the performance review supports further spend.
+    A milestone reached on deteriorating advertising economics is a reason to pause, not an
+    obligation to fund.</li>
+    <li><strong>Record every contribution against its marketing allocation.</strong> Each tranche is
+    logged with date, amount, authorising milestone and the specific campaign activity funded.</li>
+    <li><strong>Reconcile after the campaign.</strong> Total capital deployed, eligible campaign
+    revenue, applicable compensation rate and the final settlement figure are computed and
+    evidenced. See &sect;15.</li>
+  </ol>
+
+  <h4>The investor's practical protection</h4>
+  <p>Because capital is called rather than committed, the realistic worst case for an investor is
+  <strong>not the ceiling &mdash; it is the opening tranche plus any tranche called before the
+  campaign's weakness became visible</strong>. A campaign that stalls at $40,000 in pledges will
+  have drawn capital at the $10,000 milestone and possibly toward the $100,000 milestone, and
+  nothing beyond. This should be the figure an investor sizes their risk against, and it should be
+  written into the agreement as an explicit pause right. <span class="tag t-pe">PENDING</span></p>
+</div>
+
+<div class="diagram">
+  <div class="dcap">Deployment and authorisation loop</div>
+  <svg viewBox="0 0 860 212" role="img"
+       aria-label="Flow diagram: budget set, campaign launches, performance measured, milestone verified, tranche authorised, loop repeats, then reconciliation">
+    <g font-family="Inter,Segoe UI,Arial,sans-serif">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8A95A1"/></marker>
+        <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C8961E"/></marker>
+      </defs>
+
+      <g>
+        <rect x="8"   y="52" width="128" height="62" rx="9" fill="#0E2A47"/>
+        <rect x="178" y="52" width="128" height="62" rx="9" fill="#1F4A75"/>
+        <rect x="348" y="52" width="128" height="62" rx="9" fill="#1F4A75"/>
+        <rect x="518" y="52" width="128" height="62" rx="9" fill="#C8961E"/>
+        <rect x="688" y="52" width="164" height="62" rx="9" fill="#1E5B3F"/>
+      </g>
+      <g font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">
+        <text x="72"  y="78">Opening</text><text x="72"  y="95">budget set</text>
+        <text x="242" y="78">Campaign</text><text x="242" y="95">live &amp; advertising</text>
+        <text x="412" y="78">Performance</text><text x="412" y="95">measured daily</text>
+        <text x="582" y="78">Milestone</text><text x="582" y="95">verified &rarr; tranche</text>
+        <text x="770" y="78">Post-campaign</text><text x="770" y="95">reconciliation</text>
+      </g>
+
+      <g stroke="#8A95A1" stroke-width="2" marker-end="url(#ar)" fill="none">
+        <line x1="140" y1="83" x2="172" y2="83"/>
+        <line x1="310" y1="83" x2="342" y2="83"/>
+        <line x1="480" y1="83" x2="512" y2="83"/>
+        <line x1="650" y1="83" x2="682" y2="83"/>
+      </g>
+
+      <!-- feedback loop -->
+      <path d="M582 118 L582 150 L412 150 L412 120" stroke="#C8961E" stroke-width="2"
+            fill="none" marker-end="url(#arg)" stroke-dasharray="5 4"/>
+      <text x="497" y="168" font-size="11" font-weight="700" fill="#8F6508" text-anchor="middle">
+        repeats while performance supports further spend</text>
+
+      <text x="430" y="196" font-size="11" fill="#8A95A1" text-anchor="middle">
+        Each tranche is a fresh decision &mdash; reaching a milestone creates an option to fund,
+        not an obligation</text>
+    </g>
+  </svg>
+</div>
+
+<!-- ══════════════════ 9 · MARKETING STRATEGY ══════════════════ -->
+<div class="sec-head" id="s9"><div class="bar"></div>
+  <h2>Marketing and Campaign Growth Strategy</h2><span class="n">09</span></div>
+
+<div class="card">
+  <h4>How the capital is intended to be spent</h4>
+  <ul class="pts">
+    <li><strong>Kickstarter campaign advertising.</strong> Paid acquisition driving qualified traffic
+    to the campaign page, weighted to the launch and closing windows.</li>
+    <li><strong>Jellop marketing collaboration.</strong> Jellop is proposed as the campaign marketing
+    partner, operating paid acquisition on the campaign's behalf, subject to the arrangement actually
+    agreed between Creative Design Networks and Jellop.
+    <span class="tag t-pr">PROPOSED</span></li>
+    <li><strong>Audience targeting and acquisition.</strong> Testing across board-game, collector,
+    family-gift and strategy-gaming audiences, concentrating budget on segments that convert.</li>
+    <li><strong>Creative advertising materials.</strong> Video and static creative built around the
+    format's visual distinctiveness, including the revised campaign video.</li>
+    <li><strong>Social media promotion.</strong> Organic and paid activity across the brand's
+    existing channels.</li>
+    <li><strong>Influencer collaborations.</strong> Board-game reviewers and family-content creators,
+    where cost per acquisition compares favourably with paid social.</li>
+    <li><strong>Campaign optimisation.</strong> Iteration on page content, reward presentation,
+    pricing tiers and creative based on observed conversion.</li>
+    <li><strong>Performance monitoring and pledge tracking.</strong> Daily reporting on spend,
+    attributed pledges, cost per acquisition and return on ad spend.</li>
+    <li><strong>Incremental budget allocation.</strong> Reallocation toward the best-performing
+    channels, and the evidence base for each milestone authorisation decision.</li>
+  </ul>
+
+  <div class="notice info" style="margin-top:16px;">
+    <div class="ic">&#9432;</div>
+    <div>
+      <b>What is and is not claimed about Jellop</b>
+      Jellop is named because the founder has identified it as the intended Kickstarter marketing
+      partner and has been in direct contact regarding the January 19, 2027 launch.
+      <strong>Jellop has not agreed to finance any part of this investment, has not guaranteed any
+      campaign result, and has not endorsed or reviewed this investor arrangement.</strong> Jellop
+      would be a paid service provider to the campaign. Marketing services and investment funding
+      are entirely separate: the investor supplies capital, and the marketing partner is paid out of
+      that capital to perform services.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Four terms that must never be conflated</h3>
+  <p>Much of the confusion in performance-based campaign finance comes from using one word for four
+  different things. This document keeps them separate throughout.</p>
+  <div class="defs">
+    <div class="def a">
+      <div class="dt">Investor Capital</div>
+      <div class="dd">Money provided by the investor under the financing arrangement. A balance owed,
+      not income. Repaid, not earned.</div>
+    </div>
+    <div class="def b">
+      <div class="dt">Marketing Capital</div>
+      <div class="dd">Investor capital once allocated to approved marketing activities. The same
+      money, tracked by its use.</div>
+    </div>
+    <div class="def c">
+      <div class="dt">Campaign Revenue</div>
+      <div class="dd">Kickstarter proceeds. Critically, <strong>pledged</strong> and
+      <strong>successfully collected</strong> are two different amounts &mdash; see &sect;11.</div>
+    </div>
+    <div class="def d">
+      <div class="dt">Investor Compensation</div>
+      <div class="dd">The agreed performance-based payment. This alone is the investor's profit.
+      Everything else is the return of their own money.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 10 · COMPENSATION ══════════════════ -->
+<div class="sec-head" id="s10"><div class="bar"></div>
+  <h2>Investor Compensation Structure</h2><span class="n">10</span></div>
+
+<div class="card">
+  <div class="lead">The total payment to an investor has two legs with completely different
+  characters: the return of money they already owned, and the profit they earned on it.</div>
+</div>
+
+<div class="formula">
+  <div class="fl">Total proposed investor payment</div>
+  <div class="fe">
+    Repayment of Capital Deployed<br>
+    <span style="color:#8FB4D8;font-weight:400;font-size:14px;">plus</span><br>
+    Eligible Campaign Revenue &nbsp;&times;&nbsp; <span>Applicable Rate (3%&ndash;15%)</span>
+  </div>
+  <div class="fn">At the 15% rate: Investor Compensation = Eligible Campaign Revenue &times; 15%.<br>
+  "Eligible Campaign Revenue" is <strong>not yet defined</strong> &mdash; see &sect;11.2 and &sect;14.1.</div>
+</div>
+
+<div class="card">
+  <h4>The graduated schedule as currently described</h4>
+  <p>The source proposal gives a range of <strong>3% to 15%</strong> according to total capital
+  deployed, and one defined point: <strong>$100,000 or more deployed qualifies for the 15%
+  rate</strong>. The intermediate steps are not specified.</p>
+
+  <div class="flag">
+    <div class="ft">Flagged &mdash; the schedule has a gap that affects most realistic outcomes</div>
+    <p>Chain the stated rules together and a structural hole appears. The 15% rate requires $100,000
+    deployed. Under the 20% sizing rule, $100,000 deployed requires $500,000 in pledges.
+    <strong>Therefore for any campaign outcome below $500,000 in pledges, no compensation rate is
+    defined at all.</strong></p>
+    <p>That undefined zone covers the $10,000 and $100,000 milestones &mdash; the two outcomes most
+    likely for a first-time creator with no crowdfunding history. Meanwhile every worked example in
+    the source proposal applies the 15% rate, and the $500,000 example sits exactly on the
+    threshold. An investor could reasonably read the examples as representative when they in fact
+    describe only the top of the range.</p>
+    <p>A further unresolved point: the founder has elsewhere described the range as
+    <strong>"3 to 20%"</strong> rather than 3% to 15% &mdash; a five-point difference in the
+    ceiling. <strong>The founder must confirm which is correct.</strong></p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <caption>Illustrative schedule for the founder to approve, amend or replace</caption>
+      <thead><tr>
+        <th class="l">Capital deployed</th><th>Illustrative rate</th>
+        <th class="l">Pledges required to reach this band</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="l">Under $25,000</td><td>3%</td><td class="l">Under $125,000</td></tr>
+        <tr><td class="l">$25,000 &ndash; $49,999</td><td>6%</td>
+          <td class="l">$125,000 &ndash; $249,999</td></tr>
+        <tr><td class="l">$50,000 &ndash; $74,999</td><td>9%</td>
+          <td class="l">$250,000 &ndash; $374,999</td></tr>
+        <tr><td class="l">$75,000 &ndash; $99,999</td><td>12%</td>
+          <td class="l">$375,000 &ndash; $499,999</td></tr>
+        <tr class="total"><td class="l">$100,000 and above</td><td>15%</td>
+          <td class="l">$500,000 and above</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note"><strong>This table is not a term and not a recommendation of rates.</strong>
+    It is a worked illustration of how the stated 3%&ndash;15% range could be made complete,
+    constructed solely so the gap above is visible and decidable. The bands are
+    <span class="tag t-pe">PENDING</span> founder confirmation. Nothing in this table should be
+    presented to an investor as agreed.</p>
+  </div>
+
+  <h4>A design question the founder should consider</h4>
+  <p>Because both legs of the payment are flat percentages of the same revenue base, the
+  <strong>return on capital is constant at every campaign scale</strong> &mdash; 15 divided by 20,
+  or 75%, whether the campaign raises $500,000 or $30,000,000. The structure therefore pays the
+  investor the same rate for financing a modest campaign as for financing a record-breaking one,
+  despite the risk profiles being very different. &sect;11.4 quantifies what that rate implies on an
+  annualised basis, and why it may work against the founder in investor conversations.</p>
+</div>
+
+<!-- ══════════════════ 11 · ECONOMICS & ASSUMPTIONS ══════════════════ -->
+<div class="sec-head page-break" id="s11"><div class="bar"></div>
+  <h2>Investment Economics &amp; Financial Assumptions</h2><span class="n">11</span></div>
+
+<div class="card">
+  <div class="lead">This section exists so that an investor can disagree with the model. Every
+  assumption behind every figure is stated, and the figures are rebuilt from scratch rather than
+  copied from the source proposal.</div>
+
+  <p>The arithmetic in the source proposal is <strong>correct</strong>. Each marketing-capital figure
+  is exactly 20% of its pledge milestone, and each compensation figure is exactly 15% of its revenue
+  figure. The issue is not computation. It is that the source proposal applies the two percentages to
+  <strong>two different revenue bases while presenting the result as a single consistent model</strong>.</p>
+</div>
+
+<div class="card">
+  <h3>11.1 &nbsp;Assumptions used throughout this document</h3>
+  <div class="assume">
+    <div class="at">Disclosed modelling assumptions</div>
+    <dl>
+      <dt>Pledge collection rate: 90%</dt>
+      <dd>Not every Kickstarter pledge converts to cash. Cards decline, expire and are cancelled
+      during the collection window. A shortfall of 8&ndash;15% is ordinary, and campaigns built on
+      heavy paid traffic &mdash; precisely this campaign &mdash; tend toward the worse end, because
+      impulse pledges from cold audiences fail more often than pledges from an existing community.
+      90% is used as a central case. <span class="tag t-il">ILLUSTRATIVE</span></dd>
+
+      <dt>Kickstarter platform fee: 5% of collected funds</dt>
+      <dd>Kickstarter's standard fee on successfully funded projects.
+      <span class="tag t-c">CONFIRMED</span></dd>
+
+      <dt>Payment processing: approximately 3.15% of collected funds</dt>
+      <dd>Roughly 3% plus a small per-pledge charge, modelled as a 3.15% blended rate at an assumed
+      average pledge value. Varies with actual pledge mix.
+      <span class="tag t-il">ILLUSTRATIVE</span></dd>
+
+      <dt>Product cost and worldwide fulfilment: 40% of collected funds</dt>
+      <dd>Manufacturing, packaging, freight, warehousing and shipping of physical rewards.
+      <strong>This is the single most important and least validated assumption in the entire
+      model.</strong> See &sect;11.5. <span class="tag t-pe">PENDING</span></dd>
+
+      <dt>Compensation rate applied: 15%</dt>
+      <dd>Used in all worked examples because it is the only rate the source proposal defines. For
+      outcomes below $500,000 in pledges this rate would not in fact apply &mdash; and no rate is
+      defined. <span class="tag t-fl">FLAGGED</span></dd>
+
+      <dt>Excluded from the model entirely</dt>
+      <dd>Taxes and duties; customs brokerage; injection-mould tooling (which a campaign above
+      roughly $500,000 would need to fund); customer-service and replacement costs; currency
+      effects; and any founder compensation. Their omission makes every figure below
+      <strong>more favourable than reality</strong>, not less.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="card">
+  <h3>11.2 &nbsp;The dual-base problem &mdash; the most consequential finding</h3>
+  <p>In the source proposal, <strong>capital is sized on pledges</strong> (20% of cumulative pledges)
+  while <strong>compensation is described against collected revenue</strong> (15% of successfully
+  collected Kickstarter revenue). The worked examples then place both against a single revenue column
+  &mdash; which silently assumes that pledged and collected are equal. They never are.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <caption>The headline $30M case, restated at realistic collection rates</caption>
+      <thead><tr>
+        <th class="l">Line</th><th>As presented</th><th>At 90% collection</th><th>At 85% collection</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="l">Campaign pledges</td><td>$30,000,000</td><td>$30,000,000</td>
+          <td>$30,000,000</td></tr>
+        <tr><td class="l">Successfully collected</td>
+          <td><em style="font-size:11.5px">assumed equal</em></td><td>$27,000,000</td>
+          <td>$25,500,000</td></tr>
+        <tr><td class="l">Capital repayment (20% &times; <strong>pledges</strong>)</td>
+          <td>$6,000,000</td><td>$6,000,000</td><td>$6,000,000</td></tr>
+        <tr><td class="l">Compensation (15% &times; <strong>collected</strong>)</td>
+          <td>$4,500,000</td><td>$4,050,000</td><td>$3,825,000</td></tr>
+        <tr class="total"><td class="l">Combined payment</td><td>$10,500,000</td>
+          <td>$10,050,000</td><td>$9,825,000</td></tr>
+        <tr class="neg"><td class="l">Overstatement in source proposal</td><td>&mdash;</td>
+          <td>$450,000</td><td>$675,000</td></tr>
+        <tr class="sub"><td class="l">Capital claim as % of money actually received</td>
+          <td>20.0%</td><td>22.2%</td><td>23.5%</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">The overstatement is the smaller problem. The <strong>last row</strong> is
+    the real one: because the capital claim is indexed to pledges rather than cash, it grows as a
+    share of the money that actually arrives. The campaign absorbs 100% of collection-failure risk
+    while the investor's principal is fully insulated from it. That asymmetry is not disclosed
+    anywhere in the source proposal, and a diligent investor will spot it &mdash; favourably to
+    them, and to the founder's cost.</p>
+  </div>
+
+  <div class="flag">
+    <div class="ft">Recommended resolution &mdash; requires founder decision</div>
+    <p><strong>Calculate both legs on the same base, and make that base successfully collected
+    proceeds.</strong> It is the only base that corresponds to money that exists. It aligns the
+    investor with cash rather than with promises, it removes the hidden asymmetry, and it is simpler
+    to audit. On that basis the $30M case settles at <strong>$9,450,000</strong> &mdash; $5,400,000
+    capital plus $4,050,000 compensation.</p>
+    <p>Until the founder fixes the base in writing, <strong>every figure in &sect;12 is indicative
+    only</strong>, and the difference between the two readings runs to hundreds of thousands of
+    dollars at scale. This is the first question an investor's counsel will ask.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>11.3 &nbsp;Capital repayment is not investor profit</h3>
+  <p>The source proposal's "Total Proposed Payment" column invites a misreading that flatters the
+  opportunity. At the $30M outcome, the headline figure is $10,500,000 &mdash; but
+  <strong>$6,000,000 of that is the investor's own money coming back</strong>. The profit is
+  $4,500,000. Presenting the combined figure as the investor's return would overstate the economics
+  by a factor of more than two.</p>
+  <div class="metrics">
+    <div class="metric"><div class="mv">$6.00M</div>
+      <div class="ml">Return of capital &mdash; not profit</div></div>
+    <div class="metric g"><div class="mv">$4.05M</div>
+      <div class="ml">Compensation at 90% collection &mdash; the actual profit</div></div>
+    <div class="metric"><div class="mv">$10.05M</div>
+      <div class="ml">Combined payment, restated</div></div>
+    <div class="metric g"><div class="mv">67.5%</div>
+      <div class="ml">Return on capital deployed</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>11.4 &nbsp;The implied return rate, stated plainly</h3>
+  <p>Because both legs are flat percentages, the return multiple is constant at every scale. On the
+  source proposal's own basis it is 15 &divide; 20 = <strong>75%</strong>; restated at 90% collection
+  it is <strong>67.5%</strong>. Over a settlement period of roughly 45&ndash;75 days, that is
+  approximately <strong>330% to 600% on a simple annualised basis</strong>, depending on the actual
+  settlement date.</p>
+
+  <div class="notice terms">
+    <div class="ic">&#9888;</div>
+    <div>
+      <b>Why this should concern the founder more than the investor</b>
+      For context, merchant cash advances &mdash; among the most expensive legitimate forms of
+      business finance available &mdash; typically price between 40% and 130% APR. A rate several
+      times that level produces three distinct problems, in increasing order of severity:
+      <strong>(1) Credibility.</strong> A sophisticated investor reading an implied 600% APR
+      concludes either that the model is mispriced or that the founder has not calculated the cost
+      of the capital. It can lose the investor rather than attract them.
+      <strong>(2) Affordability.</strong> It is the largest single claim on campaign proceeds after
+      product cost &mdash; see &sect;11.5.
+      <strong>(3) Regulatory exposure.</strong> Returns at this level materially raise the profile of
+      the securities-law question in &sect;16 and, in some structures, invite usury analysis.
+      <strong>A lower, defensible rate is a stronger proposal than an implausible one.</strong> The
+      founder should sanity-check the rate against what the campaign can actually bear before this
+      document is circulated.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>11.5 &nbsp;Can the campaign actually afford to repay? The full waterfall</h3>
+  <p>This is the question that determines whether the structure is viable at all, and the source
+  proposal does not address it. Campaign proceeds must satisfy Kickstarter, the payment processor,
+  the investor <em>and</em> the physical obligation to manufacture and ship every reward pledged.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <caption>Complete waterfall &mdash; source model, 90% collection, 40% product cost</caption>
+      <thead><tr>
+        <th class="l">Line</th><th>$500k pledges</th><th>$1M pledges</th>
+        <th>$5M pledges</th><th>$30M pledges</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="l">Pledges</td><td>$500,000</td><td>$1,000,000</td><td>$5,000,000</td>
+          <td>$30,000,000</td></tr>
+        <tr class="sub"><td class="l">Collected at 90%</td><td>$450,000</td><td>$900,000</td>
+          <td>$4,500,000</td><td>$27,000,000</td></tr>
+        <tr class="neg"><td class="l">Kickstarter fee (5%)</td><td>($22,500)</td><td>($45,000)</td>
+          <td>($225,000)</td><td>($1,350,000)</td></tr>
+        <tr class="neg"><td class="l">Payment processing (3.15%)</td><td>($14,175)</td>
+          <td>($28,350)</td><td>($141,750)</td><td>($850,500)</td></tr>
+        <tr class="neg"><td class="l">Investor capital repaid</td><td>($100,000)</td>
+          <td>($200,000)</td><td>($1,000,000)</td><td>($6,000,000)</td></tr>
+        <tr class="neg"><td class="l">Investor compensation (15%)</td><td>($67,500)</td>
+          <td>($135,000)</td><td>($675,000)</td><td>($4,050,000)</td></tr>
+        <tr class="neg"><td class="l">Product + fulfilment (40%)</td><td>($180,000)</td>
+          <td>($360,000)</td><td>($1,800,000)</td><td>($10,800,000)</td></tr>
+        <tr class="total"><td class="l">Remaining to the campaign</td><td>$65,825</td>
+          <td>$131,650</td><td>$658,250</td><td>$3,949,500</td></tr>
+        <tr class="sub"><td class="l">As % of collected</td><td>14.6%</td><td>14.6%</td>
+          <td>14.6%</td><td>14.6%</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">The structure is linear, so it preserves approximately
+    <strong>14.6% of collected revenue</strong> to the campaign at every scale. On these
+    assumptions the model <strong>works</strong> &mdash; the investor can be repaid and the campaign
+    survives. Figures are <span class="tag t-il">ILLUSTRATIVE</span>.</p>
+  </div>
+
+  <h4>But the result depends almost entirely on one unvalidated number</h4>
+  <div class="tbl-wrap">
+    <table>
+      <caption>Sensitivity to product and fulfilment cost &mdash; $30M pledges, $27M collected</caption>
+      <thead><tr><th class="l">Product + fulfilment cost</th><th>Remaining to campaign</th>
+        <th>As % of collected</th><th class="l">Outcome</th></tr></thead>
+      <tbody>
+        <tr><td class="l">30%</td><td>$6,649,500</td><td>24.6%</td>
+          <td class="l">Comfortable</td></tr>
+        <tr><td class="l">35%</td><td>$5,299,500</td><td>19.6%</td>
+          <td class="l">Comfortable</td></tr>
+        <tr><td class="l"><strong>40% (central case)</strong></td><td>$3,949,500</td><td>14.6%</td>
+          <td class="l">Workable</td></tr>
+        <tr><td class="l">45%</td><td>$2,599,500</td><td>9.6%</td><td class="l">Thin</td></tr>
+        <tr><td class="l">50%</td><td>$1,249,500</td><td>4.6%</td>
+          <td class="l">Very thin</td></tr>
+        <tr class="total"><td class="l">54.6%</td><td>$0</td><td>0.0%</td>
+          <td class="l"><strong>Breakeven</strong></td></tr>
+        <tr class="neg"><td class="l">55%</td><td>($100,500)</td><td>(0.4%)</td>
+          <td class="l">Loss &mdash; cannot fully repay</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flag">
+    <div class="ft">The precondition of this financing</div>
+    <p><strong>Breakeven sits at roughly 54.6% combined product and fulfilment cost.</strong> Above
+    that line, the campaign cannot both deliver its rewards and repay the investor in full.</p>
+    <p>Prior Sphere of Kings documentation targets a direct product cost of approximately $30
+    against a blended reward price near $130 &mdash; around 23% &mdash; but that same documentation
+    explicitly records the <strong>bill of materials as not yet validated</strong>, and the 23%
+    figure <strong>excludes fulfilment and shipping entirely</strong>. For a heavy spherical boxed
+    product shipping internationally, fulfilment commonly adds 15&ndash;25 percentage points. That
+    places the realistic central case at <strong>40&ndash;48%</strong>, and a bill-of-materials miss
+    takes it comfortably past 55%.</p>
+    <p>Two consequences follow. First, <strong>validating the bill of materials and obtaining firm
+    fulfilment quotations is a precondition of this financing, not a manufacturing task to be
+    completed later.</strong> Second, a campaign above roughly $500,000 will need to fund
+    <strong>injection-mould tooling</strong>, a capital call that appears nowhere in the waterfall
+    above and nowhere in the source proposal. <span class="tag t-pe">PENDING</span></p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>11.6 &nbsp;Pledges are not cash &mdash; a summary for the first-time reader</h3>
+  <ul class="pts">
+    <li><strong>A pledge is a promise to pay.</strong> It becomes cash only when the card is charged
+    after the campaign closes.</li>
+    <li><strong>Kickstarter is all-or-nothing.</strong> Below the $10,000 goal, nothing is charged
+    and nothing is transferred.</li>
+    <li><strong>Collection failures are normal, not exceptional.</strong> They are a cost of doing
+    business in crowdfunding, and they fall hardest on campaigns built from cold paid traffic.</li>
+    <li><strong>Refunds continue after settlement.</strong> Backers request refunds during
+    fulfilment, sometimes months later. If the investor has already been paid on gross revenue, those
+    refunds are absorbed entirely by the campaign. A <strong>reconciliation holdback</strong> should
+    be negotiated. <span class="tag t-pe">PENDING</span></li>
+    <li><strong>Kickstarter may hold a reserve.</strong> On large or unusual campaigns the platform
+    can withhold a portion of funds pending review, delaying availability.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════ 12 · SCENARIOS ══════════════════ -->
+<div class="sec-head" id="s12"><div class="bar"></div>
+  <h2>Financial Scenarios and Potential Payments</h2><span class="n">12</span></div>
+
+<div class="notice info">
+  <div class="ic">&#9432;</div>
+  <div>
+    <b>How to read this section</b>
+    These are <strong>scenarios, not projections</strong>. They answer the question "if the campaign
+    reached X, what would the structure pay?" &mdash; not "what will the campaign reach?" No
+    probability is attached to any row, because none can honestly be estimated for a first campaign
+    from a creator with no crowdfunding history. The lower rows are not less likely than the upper
+    ones; if anything, the reverse.
+  </div>
+</div>
+
+<div class="card">
+  <h4>12.1 &nbsp;As presented in the source proposal</h4>
+  <div class="tbl-wrap">
+    <table>
+      <caption>Source figures &mdash; 15% rate, pledged and collected treated as equal</caption>
+      <thead><tr>
+        <th class="l">Campaign revenue</th><th>Capital deployed</th><th>Compensation</th>
+        <th>Total payment</th><th>Return on capital</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="l">$500,000</td><td>$100,000</td><td class="gold">$75,000</td>
+          <td>$175,000</td><td>75%</td></tr>
+        <tr><td class="l">$1,000,000</td><td>$200,000</td><td class="gold">$150,000</td>
+          <td>$350,000</td><td>75%</td></tr>
+        <tr><td class="l">$5,000,000</td><td>$1,000,000</td><td class="gold">$750,000</td>
+          <td>$1,750,000</td><td>75%</td></tr>
+        <tr><td class="l">$10,000,000</td><td>$2,000,000</td><td class="gold">$1,500,000</td>
+          <td>$3,500,000</td><td>75%</td></tr>
+        <tr><td class="l">$20,000,000</td><td>$4,000,000</td><td class="gold">$3,000,000</td>
+          <td>$7,000,000</td><td>75%</td></tr>
+        <tr class="total"><td class="l">$30,000,000</td><td>$6,000,000</td><td>$4,500,000</td>
+          <td>$10,500,000</td><td>75%</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note"><strong>Verified:</strong> every compensation figure is exactly 15% of its
+    revenue figure, and every total is exactly capital plus compensation. The source arithmetic is
+    sound. The assumption that collected equals pledged is what makes these figures optimistic
+    &mdash; see &sect;11.2.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h4>12.2 &nbsp;Restated on disclosed assumptions &mdash; the figures to rely on</h4>
+  <div class="tbl-wrap">
+    <table>
+      <caption>Same structure, 90% collection, capital on pledges and compensation on collected</caption>
+      <thead><tr>
+        <th class="l">Pledges</th><th>Collected</th><th>Capital</th><th>Compensation</th>
+        <th>Total payment</th><th>ROC</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="l">$10,000</td><td>$9,000</td><td>$2,000</td>
+          <td class="gold">undefined</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td class="l">$100,000</td><td>$90,000</td><td>$20,000</td>
+          <td class="gold">undefined</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td class="l">$500,000</td><td>$450,000</td><td>$100,000</td>
+          <td class="gold">$67,500</td><td>$167,500</td><td>67.5%</td></tr>
+        <tr><td class="l">$1,000,000</td><td>$900,000</td><td>$200,000</td>
+          <td class="gold">$135,000</td><td>$335,000</td><td>67.5%</td></tr>
+        <tr><td class="l">$5,000,000</td><td>$4,500,000</td><td>$1,000,000</td>
+          <td class="gold">$675,000</td><td>$1,675,000</td><td>67.5%</td></tr>
+        <tr><td class="l">$10,000,000</td><td>$9,000,000</td><td>$2,000,000</td>
+          <td class="gold">$1,350,000</td><td>$3,350,000</td><td>67.5%</td></tr>
+        <tr><td class="l">$20,000,000</td><td>$18,000,000</td><td>$4,000,000</td>
+          <td class="gold">$2,700,000</td><td>$6,700,000</td><td>67.5%</td></tr>
+        <tr class="total"><td class="l">$30,000,000</td><td>$27,000,000</td><td>$6,000,000</td>
+          <td>$4,050,000</td><td>$10,050,000</td><td>67.5%</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">The first two rows read "undefined" because the 15% rate requires $100,000
+    deployed, which requires $500,000 in pledges. No rate exists in the source proposal for these
+    outcomes &mdash; and they are the outcomes a first-time campaign is most likely to produce. This
+    is &sect;10's flagged gap, shown in its practical effect.
+    <span class="tag t-il">ILLUSTRATIVE</span> <span class="tag t-fl">FLAGGED</span></p>
+  </div>
+</div>
+
+<div class="card">
+  <h4>12.3 &nbsp;Downside scenarios &mdash; the cases the source proposal omits</h4>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="l">Scenario</th><th class="l">What happens to the investor</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><strong>Campaign fails to reach $10,000</strong></td>
+          <td class="l">Kickstarter collects nothing and transfers nothing. There are no campaign
+          proceeds. Capital already spent on advertising is <strong>not recoverable from campaign
+          revenue</strong>. The investor's recourse depends entirely on terms not yet
+          drafted.</td></tr>
+        <tr><td class="l"><strong>Campaign stalls at $40,000</strong></td>
+          <td class="l">Capital drawn is limited by the staging rule to roughly $8,000, plus any
+          tranche called in anticipation. Compensation rate is undefined at this level. Settlement
+          would be a negotiated figure against a small collected sum, after product costs on 
+          delivered rewards.</td></tr>
+        <tr><td class="l"><strong>Campaign succeeds; product costs exceed 54.6%</strong></td>
+          <td class="l">Proceeds are insufficient to both fulfil rewards and repay in full. The
+          campaign faces a direct conflict between its obligations to backers and to the investor.
+          <strong>This is the most dangerous scenario in the structure</strong> because it is
+          triggered by success, not failure.</td></tr>
+        <tr><td class="l"><strong>Collection rate falls to 80%</strong></td>
+          <td class="l">Compensation falls proportionally, but capital repayment does not &mdash; it
+          is indexed to pledges. The investor's capital claim rises to 25% of cash actually received,
+          squeezing the campaign further.</td></tr>
+        <tr><td class="l"><strong>Kickstarter withholds a reserve</strong></td>
+          <td class="l">Settlement is delayed beyond the target window, potentially by months, with
+          no default by either party. The agreement must say what happens in this case.
+          <span class="tag t-pe">PENDING</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════ 13 · TIMELINE ══════════════════ -->
+<div class="sec-head" id="s13"><div class="bar"></div>
+  <h2>Funding and Repayment Timeline</h2><span class="n">13</span></div>
+
+<div class="card">
+  <div class="lead">A short-dated structure is the most attractive feature of this proposal. It is
+  also the feature most likely to be missed if it is stated carelessly.</div>
+  <p>The source proposal targets repayment "within approximately 45 days of campaign launch":
+  30 days of campaign followed by 15 days of collection, settlement and transfer. The phases below
+  are mapped to real dates from the January 19, 2027 launch.</p>
+</div>
+
+<div class="card">
+  <div class="tl">
+    <div class="ph">
+      <div class="pn">Phase 1</div>
+      <div class="pt">Campaign launch</div>
+      <div class="pw">Day 0 &middot; January 19, 2027</div>
+      <div class="pd">Kickstarter campaign goes live. The opening marketing tranche is already
+      deployed so that day-one advertising runs without delay. Early velocity work begins
+      immediately.</div>
+    </div>
+    <div class="ph">
+      <div class="pn">Phase 2</div>
+      <div class="pt">Performance-based funding</div>
+      <div class="pw">Days 1&ndash;30 &middot; January 19 &ndash; February 18, 2027</div>
+      <div class="pd">Pledges and advertising performance are reviewed daily. Additional marketing
+      capital is authorised incrementally as agreed pledge milestones are verified, and only where
+      advertising economics support further spend. Every tranche is logged against the milestone
+      that authorised it.</div>
+    </div>
+    <div class="ph">
+      <div class="pn">Phase 3</div>
+      <div class="pt">Campaign completion</div>
+      <div class="pw">Day 30 &middot; February 18, 2027</div>
+      <div class="pd">The 30-day campaign closes. Final pledge total is fixed. No further marketing
+      capital is called after this point.</div>
+    </div>
+    <div class="ph">
+      <div class="pn">Phase 4</div>
+      <div class="pt">Fund collection</div>
+      <div class="pw">Days 30&ndash;44 &middot; February 18 &ndash; March 4, 2027</div>
+      <div class="pd">Kickstarter charges backers' payment methods. Declined cards enter a grace
+      window during which backers may correct them. Collected proceeds, net of Kickstarter and
+      processing fees, begin transferring to the creator in the normal course around 14 days after
+      close.</div>
+    </div>
+    <div class="ph">
+      <div class="pn">Phase 5</div>
+      <div class="pt">Investor reconciliation</div>
+      <div class="pw">After proceeds are received and verified</div>
+      <div class="pd">Eligible proceeds are determined, total capital deployed is reconciled against
+      the tranche log, the applicable compensation rate is confirmed against the agreed schedule,
+      and the settlement figure is computed and evidenced to the investor.</div>
+    </div>
+    <div class="ph">
+      <div class="pn">Phase 6</div>
+      <div class="pt">Proposed repayment</div>
+      <div class="pw">Target: within approximately 15&ndash;30 days of receipt of proceeds</div>
+      <div class="pd">Repayment of deployed capital together with agreed compensation &mdash;
+      <strong>subject to successful funding of the campaign, actual collection of pledges,
+      settlement and transfer by Kickstarter, sufficiency of available proceeds after fulfilment
+      obligations, and the terms of the executed agreement.</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h4>Why this document does not state "repayment in 45 days"</h4>
+  <div class="flag">
+    <div class="ft">Flagged &mdash; the 45-day target leaves no margin</div>
+    <p>Mapped against Kickstarter's actual process, <strong>Day 44 is approximately the earliest
+    date on which campaign funds plausibly arrive</strong> &mdash; roughly March 4, 2027. The
+    45-day target therefore allows about one day to reconcile collections, compute entitlements and
+    remit payment. On a large campaign, where Kickstarter may apply additional review or hold a
+    reserve, funds may arrive materially later.</p>
+    <p><strong>Realistic full settlement is Day 55&ndash;75 from launch</strong>, and plausibly
+    Day 90 or beyond on a multi-million-dollar campaign. A 45-day promise is very likely to be
+    missed in week seven &mdash; through no fault of the founder, but a missed promise nonetheless,
+    and one that would sour the relationship exactly when the campaign needs goodwill.</p>
+    <p><strong>Recommended wording:</strong> "approximately 15&ndash;30 days following receipt and
+    reconciliation of campaign proceeds, which Kickstarter typically transfers around 14 days after
+    campaign close." This is accurate, remains attractively short-dated for the investor, and does
+    not create a deadline the founder cannot control. It is the wording used throughout this
+    document.</p>
+  </div>
+  <p><strong>Under no circumstances should the 45-day timeline be described as guaranteed.</strong>
+  It is a target dependent on campaign outcome, payment settlement and the executed agreement.</p>
+</div>
+
+<!-- ══════════════════ 14 · OPEN TERMS ══════════════════ -->
+<div class="sec-head" id="s14"><div class="bar"></div>
+  <h2>Open Terms Requiring Confirmation</h2><span class="n">14</span></div>
+
+<div class="card">
+  <div class="lead">Four commercial terms are unresolved. Each materially changes the economics.
+  This blueprint should not be presented as a finalised investment proposal until all four are
+  confirmed in writing by the founder.</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="l">#</th><th class="l">Open term</th><th class="l">Why it matters</th>
+        <th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><strong>14.1</strong></td>
+          <td class="l"><strong>Revenue definition.</strong> Does the compensation percentage apply
+          to gross pledges, gross collected proceeds, or proceeds net of Kickstarter and processing
+          fees?</td>
+          <td class="l">Changes the payment by hundreds of thousands of dollars at scale, and
+          determines who bears collection risk. Currently the two legs use different bases.</td>
+          <td><span class="risk-sev sev-h">CRITICAL</span></td></tr>
+        <tr><td class="l"><strong>14.2</strong></td>
+          <td class="l"><strong>Maximum commitment.</strong> The milestone table implies up to
+          $6,000,000; the founder has elsewhere referenced a $100,000 maximum.</td>
+          <td class="l">An investor's first question is maximum exposure. The structure currently
+          has no defined ceiling, and the two figures differ by 60&times;.</td>
+          <td><span class="risk-sev sev-h">CRITICAL</span></td></tr>
+        <tr><td class="l"><strong>14.3</strong></td>
+          <td class="l"><strong>Compensation schedule.</strong> The bands between 3% and 15% are
+          undefined, and the ceiling has been stated as both 15% and 20%.</td>
+          <td class="l">No rate exists for any outcome below $500,000 in pledges &mdash; the most
+          probable range of outcomes.</td>
+          <td><span class="risk-sev sev-h">CRITICAL</span></td></tr>
+        <tr><td class="l"><strong>14.4</strong></td>
+          <td class="l"><strong>Product cost validation.</strong> The bill of materials and
+          worldwide fulfilment costs are not validated; tooling capital is unmodelled.</td>
+          <td class="l">Determines whether the campaign can repay at all. Breakeven is at
+          approximately 54.6% combined cost.</td>
+          <td><span class="risk-sev sev-h">CRITICAL</span></td></tr>
+        <tr><td class="l">14.5</td>
+          <td class="l">Basis of the 20% sizing rule &mdash; derived from the marketing partner's
+          data, or set as a round number?</td>
+          <td class="l">Affects whether the spend level is defensible as efficient.</td>
+          <td><span class="risk-sev sev-m">HIGH</span></td></tr>
+        <tr><td class="l">14.6</td>
+          <td class="l">Treatment of refunds and chargebacks occurring after settlement.</td>
+          <td class="l">Without a holdback, the campaign absorbs all post-settlement refunds alone.</td>
+          <td><span class="risk-sev sev-m">HIGH</span></td></tr>
+        <tr><td class="l">14.7</td>
+          <td class="l">Consequence if the campaign does not reach its $10,000 goal.</td>
+          <td class="l">Determines whether the investor has any claim at all in the clean-failure
+          case.</td>
+          <td><span class="risk-sev sev-m">HIGH</span></td></tr>
+        <tr><td class="l">14.8</td>
+          <td class="l">Treatment of multiple investors, if more than one participates.</td>
+          <td class="l">No payment waterfall or pro-rata mechanism currently exists.</td>
+          <td><span class="risk-sev sev-m">HIGH</span></td></tr>
+        <tr><td class="l">14.9</td>
+          <td class="l">Whether the arrangement is documented as a revenue-participation note, a
+          loan, or a profit-share.</td>
+          <td class="l">Drives the securities, lending and tax analysis entirely.</td>
+          <td><span class="risk-sev sev-h">CRITICAL</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════ 15 · MONITORING ══════════════════ -->
+<div class="sec-head" id="s15"><div class="bar"></div>
+  <h2>Investment Monitoring and Financial Accountability</h2><span class="n">15</span></div>
+
+<div class="card">
+  <p>A performance-based structure only works if performance is independently visible. The following
+  are proposed as contractual obligations rather than courtesies.</p>
+
+  <h4>Tracking every contribution</h4>
+  <ul class="pts">
+    <li><strong>Tranche register.</strong> Each capital contribution recorded with date received,
+    amount, the pledge milestone that authorised it, and the campaign activity it funded.</li>
+    <li><strong>Marketing expenditure documentation.</strong> Invoices and platform billing records
+    for all spend funded by investor capital, reconciled to the tranche register.</li>
+    <li><strong>Segregation of purpose.</strong> Investor capital applied solely to approved
+    campaign marketing. Any other use requires prior written consent.</li>
+  </ul>
+
+  <h4>Campaign performance reporting</h4>
+  <ul class="pts">
+    <li><strong>Daily during the campaign:</strong> cumulative pledges, backer count, pledge
+    velocity, advertising spend, cost per acquisition and return on ad spend.</li>
+    <li><strong>Source of truth:</strong> Kickstarter's own creator dashboard, with screenshots or
+    read-access provided, so figures are not dependent on the founder's reporting alone.</li>
+    <li><strong>Milestone verification:</strong> each authorisation request evidenced by the
+    dashboard figure that triggered it, timestamped.</li>
+  </ul>
+
+  <h4>Post-campaign reconciliation</h4>
+  <ol class="steps">
+    <li><strong>Determine eligible proceeds</strong> on the agreed revenue definition
+    (&sect;14.1), evidenced by Kickstarter settlement statements.</li>
+    <li><strong>Reconcile capital deployed</strong> against the tranche register.</li>
+    <li><strong>Confirm the applicable rate</strong> against the agreed compensation schedule
+    (&sect;14.3).</li>
+    <li><strong>Compute and evidence</strong> the settlement figure, with the calculation shown
+    line by line.</li>
+    <li><strong>Remit</strong> in accordance with the executed agreement, with any agreed holdback
+    for post-settlement refunds separately identified.</li>
+  </ol>
+</div>
+
+<!-- ══════════════════ 16 · RISKS ══════════════════ -->
+<div class="sec-head page-break" id="s16"><div class="bar"></div>
+  <h2>Risk Factors and Important Considerations</h2><span class="n">16</span></div>
+
+<div class="notice legal">
+  <div class="ic">&#9888;</div>
+  <div>
+    <b>This is a high-risk proposal</b>
+    The arrangement described is <strong>unsecured, uninsured, uncollateralised and
+    unguaranteed</strong>. No security interest, personal guarantee, escrow, insurance or third-party
+    backing is offered or implied anywhere in this document. Repayment depends entirely on the
+    campaign succeeding, pledges being collected, Kickstarter transferring proceeds, and sufficient
+    funds remaining after the campaign's obligations to its backers.
+    <strong>An investor could lose some or all of their capital.</strong> Nothing in this document
+    should be read as a projection of likely results.
+  </div>
+</div>
+
+<div class="card">
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="l">#</th><th class="l">Risk</th><th class="l">Nature and consequence</th>
+        <th>Severity</th></tr></thead>
+      <tbody>
+        <tr><td class="l">1</td><td class="l"><strong>Campaign underperformance</strong></td>
+          <td class="l">Pledges fall materially short of modelled levels. Compensation falls
+          proportionally; at low outcomes no rate is even defined. The structure's upside scenarios
+          become irrelevant.</td><td><span class="risk-sev sev-h">HIGH</span></td></tr>
+        <tr><td class="l">2</td><td class="l"><strong>Failure to reach the funding goal</strong></td>
+          <td class="l">Kickstarter is all-or-nothing. Below $10,000 nothing is collected and
+          nothing is transferred. Marketing capital already spent produces no campaign proceeds from
+          which to repay.</td><td><span class="risk-sev sev-h">HIGH</span></td></tr>
+        <tr><td class="l">3</td><td class="l"><strong>Advertising costs exceed expectations</strong></td>
+          <td class="l">Cost per acquisition rises as audiences saturate. Capital is consumed
+          without producing proportional pledges, worsening the ratio the whole structure depends
+          on.</td><td><span class="risk-sev sev-h">HIGH</span></td></tr>
+        <tr><td class="l">4</td><td class="l"><strong>Lower-than-anticipated conversion</strong></td>
+          <td class="l">Traffic arrives but does not pledge. Spend is irrecoverable and the
+          milestone that would authorise further capital is never reached.</td>
+          <td><span class="risk-sev sev-m">MEDIUM</span></td></tr>
+        <tr><td class="l">5</td><td class="l"><strong>Payment processing delays</strong></td>
+          <td class="l">Kickstarter settlement, additional platform review, or a withheld reserve
+          delays availability of funds and therefore settlement, with no default by either
+          party.</td><td><span class="risk-sev sev-m">MEDIUM</span></td></tr>
+        <tr><td class="l">6</td><td class="l"><strong>Refunds and failed collections</strong></td>
+          <td class="l">Declined cards, cancellations and post-campaign refunds reduce collected
+          revenue below pledged revenue. Under the current structure the campaign absorbs this risk
+          alone.</td><td><span class="risk-sev sev-h">HIGH</span></td></tr>
+        <tr><td class="l">7</td><td class="l"><strong>Marketing partner performance</strong></td>
+          <td class="l">The arrangement with Jellop is not finalised. Terms, availability, fees and
+          results are not contractually established, and no performance guarantee exists.</td>
+          <td><span class="risk-sev sev-m">MEDIUM</span></td></tr>
+        <tr><td class="l">8</td><td class="l"><strong>Manufacturing and fulfilment</strong></td>
+          <td class="l">The bill of materials is <strong>not validated</strong> and tooling capital
+          is unmodelled. If combined product and fulfilment cost exceeds roughly 54.6% of collected
+          revenue, the campaign cannot both deliver rewards and repay in full.
+          <strong>This risk is triggered by success, not failure.</strong></td>
+          <td><span class="risk-sev sev-h">HIGH</span></td></tr>
+        <tr><td class="l">9</td><td class="l"><strong>Shipping and operational costs</strong></td>
+          <td class="l">International freight, duties, warehousing and replacements for a heavy
+          spherical product are volatile and historically the most common cause of crowdfunding
+          campaigns failing to deliver.</td><td><span class="risk-sev sev-h">HIGH</span></td></tr>
+        <tr><td class="l">10</td><td class="l"><strong>Inability to repay within the proposed
+          timeline</strong></td><td class="l">Settlement depends on factors outside the founder's
+          control. The 45-day target is not achievable with margin; realistic settlement is
+          Day 55&ndash;75 or later.</td><td><span class="risk-sev sev-m">MEDIUM</span></td></tr>
+        <tr><td class="l">11</td><td class="l"><strong>Securities and lending law</strong></td>
+          <td class="l">Passive capital supplied in expectation of a return derived from another
+          party's enterprise is the textbook definition of an investment contract. This arrangement
+          is <strong>very likely a security</strong> under US federal law, requiring registration or
+          a valid exemption, plus state filings. The implied return rate may additionally invite
+          usury analysis. <strong>Qualified securities counsel must review before any investor is
+          approached.</strong></td><td><span class="risk-sev sev-h">CRITICAL</span></td></tr>
+        <tr><td class="l">12</td><td class="l"><strong>Execution and concentration</strong></td>
+          <td class="l">Creative Design Networks is pre-revenue with no completed crowdfunding
+          campaign, and the venture depends substantially on a single founder. There is no
+          operating history against which to assess delivery capability.</td>
+          <td><span class="risk-sev sev-h">HIGH</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════ 17 · TERMS & GOVERNANCE ══════════════════ -->
+<div class="sec-head" id="s17"><div class="bar"></div>
+  <h2>Proposed Investment Terms and Conditions</h2><span class="n">17</span></div>
+
+<div class="notice terms">
+  <div class="ic">&#128220;</div>
+  <div>
+    <b>Proposed provisions only &mdash; no binding agreement exists</b>
+    Everything in this section is a <strong>proposed contractual provision requiring review,
+    negotiation and approval by both parties and their counsel</strong>. No binding agreement exists
+    between Creative Design Networks and any investor. No legal protection described here has been
+    drafted, reviewed or executed. This section is a negotiating framework, not a term sheet.
+  </div>
+</div>
+
+<div class="card">
+  <h4>Structure and records</h4>
+  <ul class="pts">
+    <li><strong>Investor identity and contribution records.</strong> A single register of the
+    investor's identity, each contribution, its date, amount and authorising milestone.</li>
+    <li><strong>Instrument.</strong> To be determined &mdash; revenue-participation note, loan, or
+    profit-share &mdash; on the advice of counsel for both sides.
+    <span class="tag t-pe">PENDING</span> &sect;14.9</li>
+    <li><strong>Purpose restriction.</strong> Capital applied exclusively to approved campaign
+    marketing.</li>
+    <li><strong>Maximum commitment.</strong> An express ceiling on total capital that may be called.
+    <span class="tag t-pe">PENDING</span> &sect;14.2</li>
+  </ul>
+
+  <h4>Deployment and authorisation</h4>
+  <ul class="pts">
+    <li><strong>Milestone authorisation.</strong> Each tranche requires evidence of the pledge
+    milestone and the investor's written authorisation. Reaching a milestone creates an option to
+    fund, not an obligation.</li>
+    <li><strong>Pause and discontinue rights.</strong> An express right for the investor to decline
+    further tranches on deteriorating advertising economics, without breach.</li>
+    <li><strong>Expenditure documentation.</strong> Invoices and platform records for all funded
+    spend, available to the investor on request.</li>
+  </ul>
+
+  <h4>Revenue, compensation and repayment</h4>
+  <ul class="pts">
+    <li><strong>Revenue definition.</strong> A single express definition of eligible revenue used
+    for both legs. <span class="tag t-pe">PENDING</span> &sect;14.1</li>
+    <li><strong>Compensation schedule.</strong> The complete graduated table, with every band
+    defined and the ceiling fixed. <span class="tag t-pe">PENDING</span> &sect;14.3</li>
+    <li><strong>Priority and fulfilment carve-out.</strong> Express treatment of the campaign's
+    obligation to manufacture and ship rewards relative to the investor's claim. Without this, the
+    parties will be in conflict precisely when the campaign succeeds.</li>
+    <li><strong>Repayment schedule.</strong> Tied to receipt and reconciliation of proceeds, not to
+    a fixed calendar date. <span class="tag t-pe">PENDING</span> &sect;14.1</li>
+    <li><strong>Refund holdback.</strong> A reserve against post-settlement refunds and chargebacks.
+    <span class="tag t-pe">PENDING</span> &sect;14.6</li>
+    <li><strong>Shortfall mechanics.</strong> What happens if proceeds are insufficient &mdash;
+    pro-rata payment, extension, or conversion. Must be decided in advance.</li>
+    <li><strong>Multiple investors.</strong> A pro-rata waterfall if more than one participates.
+    <span class="tag t-pe">PENDING</span> &sect;14.8</li>
+  </ul>
+
+  <h4>Governance and process</h4>
+  <ul class="pts">
+    <li><strong>Reporting frequency.</strong> Daily during the campaign; on settlement thereafter.</li>
+    <li><strong>Audit rights.</strong> Investor access to Kickstarter settlement statements and
+    marketing invoices.</li>
+    <li><strong>Dispute resolution.</strong> Governing law, forum and mechanism to be agreed.</li>
+    <li><strong>Conditions precedent.</strong> Validated bill of materials and firm fulfilment
+    quotations before capital is drawn &mdash; proposed as a condition, given &sect;11.5.</li>
+    <li><strong>Final agreement execution.</strong> No capital called before definitive
+    documentation is signed by both parties.</li>
+  </ul>
+
+  <div class="notice legal" style="margin-top:16px;">
+    <div class="ic">&#9878;</div>
+    <div>
+      <b>Compliance matters for qualified legal counsel</b>
+      The following require review by counsel qualified in the relevant jurisdictions
+      <strong>before this blueprint is circulated to any investor</strong>:
+      <strong>securities law</strong> (whether the instrument is a security; registration or
+      exemption such as Reg D 506(b)/506(c) with accredited-investor verification, or Reg CF; and
+      state blue-sky filings); <strong>lending and usury law</strong> (applicable interest-rate
+      limits given the implied return rate in &sect;11.4);
+      <strong>revenue-sharing characterisation</strong>; <strong>crowdfunding platform terms</strong>
+      (whether this arrangement complies with Kickstarter's own rules for the campaign);
+      <strong>financial promotion rules</strong> governing how an opportunity of this kind may be
+      advertised or introduced; <strong>consumer protection</strong> obligations to backers; and
+      <strong>tax treatment</strong> of compensation payments for both parties.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 18 · GROWTH ══════════════════ -->
+<div class="sec-head" id="s18"><div class="bar"></div>
+  <h2>Strategic Growth Opportunities</h2><span class="n">18</span></div>
+
+<div class="card">
+  <p>These are <strong>strategic opportunities, not commitments or achievements</strong>. None has a
+  signed agreement, committed customer or validated forecast behind it. They are presented because a
+  successful campaign creates optionality that a failed one does not &mdash; not because any of them
+  is relied upon in this proposal's economics.</p>
+
+  <div class="defs">
+    <div class="def a">
+      <div class="dt">Digital play and subscriptions</div>
+      <div class="dd">The existing platform supports online play, tournaments and in-platform
+      purchases. Recurring revenue is a possible extension.</div>
+      <div class="dn">Platform built &mdash; no revenue history</div>
+    </div>
+    <div class="def b">
+      <div class="dt">Collection expansion</div>
+      <div class="dd">The restructured brand allows new titles on a shared system, with further
+      concepts already designed and held for later release.</div>
+      <div class="dn">Concepts documented &mdash; not in production</div>
+    </div>
+    <div class="def c">
+      <div class="dt">Institutional purchasing</div>
+      <div class="dd">Libraries, schools, churches and community programmes. Outreach to public and
+      academic library contacts has commenced.</div>
+      <div class="dn">Outreach begun &mdash; no orders received</div>
+    </div>
+    <div class="def d">
+      <div class="dt">Retail distribution</div>
+      <div class="dd">A successful campaign is conventional evidence of demand when approaching
+      distributors and specialist retail.</div>
+      <div class="dn">No agreements, discussions or commitments</div>
+    </div>
+    <div class="def a">
+      <div class="dt">Licensing the format</div>
+      <div class="dd">The spherical format could be licensed to established publishers for their own
+      properties.</div>
+      <div class="dn">No contracts &mdash; IP position not assessed here</div>
+    </div>
+    <div class="def b">
+      <div class="dt">Manufacturing partnership</div>
+      <div class="dd">A long-term manufacturing relationship could reduce unit cost &mdash; directly
+      relevant to the breakeven analysis in &sect;11.5.</div>
+      <div class="dn">Under exploration &mdash; nothing agreed</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 19 · WHY CONSIDER ══════════════════ -->
+<div class="sec-head" id="s19"><div class="bar"></div>
+  <h2>Why Consider This Opportunity</h2><span class="n">19</span></div>
+
+<div class="card dark">
+  <h3>The case, stated fairly</h3>
+  <ul class="pts">
+    <li><strong>Exposure is governed by evidence, not by forecast.</strong> Capital is called against
+    pledge totals already recorded on Kickstarter's own dashboard. The investor funds a result, not
+    a plan.</li>
+    <li><strong>The decision is repeated, not single.</strong> Staging converts one large commitment
+    into a series of small ones, each made with data the previous one did not have, and each
+    declinable.</li>
+    <li><strong>The term is short.</strong> Settlement is measured in weeks after campaign close
+    rather than the multi-year horizon of conventional early-stage investment.</li>
+    <li><strong>The use of funds is narrow and auditable.</strong> Capital buys advertising for a
+    specific campaign over a specific 30 days, evidenced by platform billing records.</li>
+    <li><strong>The product is built and the digital platform is live.</strong> This is not a concept
+    seeking development funding. Campaign traffic lands on working product.</li>
+    <li><strong>The proposal discloses its own weaknesses.</strong> Every figure is rebuilt on stated
+    assumptions, the restated figures are lower than the source figures, and the four unresolved
+    terms are listed rather than buried.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>The case against, stated just as fairly</h3>
+  <p>An investor should weigh these against the above. They are not boilerplate.</p>
+  <ul class="pts">
+    <li><strong>No track record.</strong> No completed campaign, no sales history, no validated
+    demand data.</li>
+    <li><strong>Nothing is secured.</strong> No collateral, guarantee or insurance. Recovery depends
+    on campaign proceeds existing.</li>
+    <li><strong>Success can still produce failure.</strong> If product costs exceed roughly 54.6% of
+    collected revenue, a successful campaign still cannot repay in full.</li>
+    <li><strong>Four commercial terms remain open</strong>, three of which materially change the
+    payment.</li>
+    <li><strong>The legal structure is unresolved</strong> and is very likely a regulated securities
+    offering.</li>
+    <li><strong>The implied return rate is extraordinary</strong>, which should prompt an investor to
+    ask whether the risk is correspondingly extraordinary. It is a fair question, and the honest
+    answer is that it is.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════ 20 · NEXT STEPS ══════════════════ -->
+<div class="sec-head" id="s20"><div class="bar"></div>
+  <h2>Next Steps and Private Investment Discussion</h2><span class="n">20</span></div>
+
+<div class="card">
+  <h4>Before this document is circulated to any investor</h4>
+  <ul class="chk">
+    <li><strong>Confirm the revenue definition</strong> &mdash; one base for both legs (&sect;14.1).</li>
+    <li><strong>Fix the maximum capital commitment</strong> and reconcile it with the previously
+    stated $100,000 ceiling (&sect;14.2).</li>
+    <li><strong>Complete the compensation schedule</strong> &mdash; every band defined, ceiling
+    fixed at 15% or 20% (&sect;14.3).</li>
+    <li><strong>Validate the bill of materials</strong> and obtain firm worldwide fulfilment
+    quotations (&sect;14.4, &sect;11.5).</li>
+    <li><strong>Obtain securities-law advice</strong> on the instrument and the exemption relied
+    upon (&sect;16, risk 11).</li>
+    <li><strong>Confirm the Jellop engagement</strong> terms and fees in writing.</li>
+    <li><strong>Sanity-check the compensation rate</strong> against what the campaign can bear
+    (&sect;11.4).</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4>The proposed process with an interested investor</h4>
+  <ol class="steps">
+    <li><strong>Private introductory discussion.</strong> Review of the campaign, the product, the
+    marketing plan and this blueprint, including its open items.</li>
+    <li><strong>Information exchange.</strong> Campaign assets, reward structure, marketing plan,
+    validated product costings and the founder's confirmations on the four open terms.</li>
+    <li><strong>Commercial agreement in principle.</strong> Capital ceiling, milestone schedule,
+    revenue definition, compensation schedule and settlement mechanics.</li>
+    <li><strong>Legal documentation.</strong> Definitive agreement prepared with qualified counsel
+    for both sides, including the securities analysis.</li>
+    <li><strong>Pre-launch funding of the opening tranche</strong> and confirmation of reporting
+    arrangements.</li>
+    <li><strong>Campaign launch, January 19, 2027</strong>, with daily reporting and milestone-based
+    authorisation through to settlement.</li>
+  </ol>
+</div>
+
+<div class="cta">
+  <h3>Request a private investment discussion</h3>
+  <p>This opportunity is being discussed privately with a small number of qualified investors who
+  understand crowdfunding economics and performance-based campaign finance. If the structure is of
+  interest, the founder welcomes a direct conversation &mdash; including a conversation about the
+  open terms in section&nbsp;14, which are better resolved with an investor in the room than
+  decided unilaterally beforehand.</p>
+  <div class="contact">
+    <div class="ci"><div class="cil">Founder</div>
+      <div class="civ">James Scott Bowser</div></div>
+    <div class="ci"><div class="cil">Company</div>
+      <div class="civ">Creative Design Networks</div></div>
+    <div class="ci"><div class="cil">Website</div>
+      <div class="civ"><a href="https://sphereofkings.com">sphereofkings.com</a></div></div>
+    <div class="ci"><div class="cil">Location</div>
+      <div class="civ">San Jose, California</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════ DISCLAIMER ══════════════════ -->
+<div class="sec-head"><div class="bar"></div>
+  <h2>Important Investment Disclaimer</h2><span class="n">&mdash;</span></div>
+
+<div class="notice legal">
+  <div class="ic">&#9878;</div>
+  <div>
+    <b>Full disclaimer</b>
+    This document has been prepared by Creative Design Networks for information and private
+    discussion only. It does <strong>not</strong> constitute an offer to sell, a solicitation of an
+    offer to buy, or a recommendation with respect to any security or financial instrument, and it
+    is not a loan commitment, a term sheet, or a binding agreement of any kind.
+    <br><br>
+    All financial figures are <strong>illustrative models</strong> showing how the proposed structure
+    would behave at assumed campaign outcomes. They are not forecasts, projections of likely
+    results, estimates of probable performance, or promises. Assumptions are disclosed in
+    section&nbsp;11 and are not guaranteed to hold. Actual results will differ, and may differ
+    materially and adversely. Past or projected figures are not indicative of future results.
+    <br><br>
+    The proposed arrangement is <strong>unsecured, uninsured, uncollateralised and
+    unguaranteed</strong>. No security interest, personal guarantee, escrow arrangement, insurance
+    or third-party backing is offered or implied. Repayment of capital and payment of any
+    compensation depend entirely on the campaign reaching its funding goal, pledges being
+    successfully collected, Kickstarter transferring proceeds, and sufficient proceeds remaining
+    after the campaign's obligations to its backers. <strong>An investor may lose some or all of
+    their capital.</strong> No return is promised or guaranteed.
+    <br><br>
+    Several material commercial terms are <strong>not yet determined</strong>, as set out in
+    section&nbsp;14. The arrangement has not been reviewed by securities counsel; it is not
+    registered with any securities regulator; and no exemption from registration has been
+    established. The arrangement may constitute a security, in which case its offer and sale would
+    be subject to registration requirements or the availability of an exemption, and to state
+    securities laws.
+    <br><br>
+    Third parties named in this document, including <strong>Jellop</strong> and
+    <strong>Kickstarter</strong>, are identified for factual context only. They have not reviewed,
+    approved, endorsed or participated in the preparation of this document, have made no commitment
+    with respect to the proposed investment, and guarantee no outcome.
+    <br><br>
+    Prospective investors should conduct their own independent due diligence and obtain their own
+    legal, tax, accounting and financial advice before entering into any arrangement. Any investment
+    would be made solely on the terms of separate definitive documentation and not on the basis of
+    this document.
+  </div>
+</div>
+
+<div class="motto">Sphere of Kings Game Boards &mdash; A New Dimension of Gaming<br>
+  <span style="font-size:13px;color:#55636F;font-weight:700;">Together We Win. Together We Rise.</span></div>
+
+<div class="foot">
+  <strong>Sphere of Kings Game Boards &middot; Kickstarter Campaign Investment Blueprint</strong>
+  <div class="fl">Version 1.0 &middot; December 10, 2026 &middot; Creative Design Networks &middot;
+  San Jose, California</div>
+  <div class="fl">Private and confidential &middot; Prepared for discussion with qualified
+  investors &middot; Not for public distribution</div>
+  <div class="fl">Campaign launch January 19, 2027 &middot; sphereofkings.com</div>
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>

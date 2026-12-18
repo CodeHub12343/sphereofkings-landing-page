@@ -31,7 +31,8 @@ const MODES: Mode[] = [
     id: "royal-checkers",
     name: "Royal Checkers™",
     accent: "royal",
-    status: "approved-partial",
+    // Every section is owner-approved in content/rules/royal-checkers.md.
+    status: "approved",
     short: "Regular checkers on a 14 × 8 spherical board.",
     about: {
       tagline: "Classic strategy. A whole new perspective.",
@@ -103,10 +104,29 @@ const MODES: Mode[] = [
           ),
         },
         {
-          kind: "draft",
+          kind: "approved",
           no: "05",
           title: "Movement across the sphere's seam",
-          note: "The exact squares that connect at the sphere's seam, and whether multi-jumps may cross it mid-combo, are being finalised by the owner. We will publish the specific adjacency map once it is approved.",
+          body: (
+            <>
+              <p>
+                The board&rsquo;s long dimension wraps. A piece on{" "}
+                <strong>column 14</strong> moves diagonally as if the next column
+                were column 1 of the same row, and a piece on{" "}
+                <strong>column 1</strong> moves as if the previous column were
+                column 14. Rows do <strong>not</strong> wrap: a piece that
+                reaches the opponent&rsquo;s home row is crowned rather than
+                carrying on.
+              </p>
+              <p>
+                <strong>Multi-jump combos may cross the seam.</strong> A combo
+                that jumps from (13,&nbsp;3) over (14,&nbsp;4) and lands on
+                (1,&nbsp;5) is legal, and if a further jump is available from
+                there the combo continues. The jumped piece on the seam column is
+                captured normally.
+              </p>
+            </>
+          ),
         },
       ],
     },
@@ -115,7 +135,8 @@ const MODES: Mode[] = [
     id: "imperial-kings",
     name: "Imperial Kings™",
     accent: "crimson",
-    status: "approved-partial",
+    // Every section is owner-approved in content/rules/imperial-kings.md.
+    status: "approved",
     short: "Chess on the 14 × 8 spherical board.",
     about: {
       tagline: "Think like a strategist. Play like royalty.",
@@ -158,16 +179,70 @@ const MODES: Mode[] = [
           ),
         },
         {
-          kind: "draft",
+          kind: "approved",
           no: "03",
           title: "Setup",
-          note: "Starting positions on the 14 × 8 spherical board are being finalised. We will publish a diagram once the owner confirms placement for both players.",
+          body: (
+            <>
+              <p>
+                Along each player&rsquo;s home row — White on row 1, Black on
+                row 8 — the pieces stand, left to right:
+              </p>
+              <p>
+                <strong>
+                  Rook · Knight · Bishop · Queen · King · Bishop · Knight · Rook ·
+                  Rook · Knight · Bishop · King · Queen · Bishop
+                </strong>
+              </p>
+              <p>
+                Mirrored by colour, with <strong>fourteen pawns</strong> along the
+                second row (White row 2, Black row 7). Two kings a side — which is
+                what §01 is about.
+              </p>
+            </>
+          ),
         },
         {
-          kind: "draft",
+          kind: "approved",
           no: "04",
-          title: "Movement · captures · draws",
-          note: "Movement across the spherical seam, piece promotion, repetition and stalemate rules all remain open. We will publish them one section at a time, each tagged with the date of approval.",
+          title: "Movement across the seam",
+          body: (
+            <>
+              <p>
+                Every piece moves as it does in standard chess. The difference is
+                the seam: columns 1 and 14 are adjacent, so knights, bishops,
+                queens and kings cross it as part of their natural movement.
+              </p>
+              <p>
+                A <strong>rook or queen may wrap along its horizontal</strong>,
+                which gives it two distinct lines of attack along the row — one
+                each way around the sphere. It stops at the first occupied square
+                as usual, and may not wrap the whole way round to attack itself.
+                Rows never wrap, so a bishop&rsquo;s diagonal is still bounded by
+                rows 1 and 8.
+              </p>
+              <p>
+                Pawns move and capture as in chess, from the second row, and
+                promote on reaching the opponent&rsquo;s home row.
+              </p>
+            </>
+          ),
+        },
+        {
+          kind: "approved",
+          no: "05",
+          title: "Draws",
+          body: (
+            <p>
+              A game is drawn by the <strong>50-move rule</strong> (no pawn move
+              and no capture in fifty plies), by{" "}
+              <strong>threefold repetition</strong> of the same position with the
+              same side to move, by <strong>insufficient material</strong> when no
+              sequence of legal moves could capture both kings, or by{" "}
+              <strong>stalemate</strong> — no legal move available with kings
+              still on the board.
+            </p>
+          ),
         },
       ],
     },
@@ -189,6 +264,97 @@ const MODES: Mode[] = [
         "Patience",
         "Spatial awareness",
         "Creative problem-solving",
+      ],
+    },
+  },
+  {
+    id: "mindsphere-quest",
+    name: "MindSphere Quest™",
+    accent: "royal",
+    // content/rules/mindsphere-quest.md is a DRAFT. Every section below
+    // that states a number is flagged as a proposal, because none of
+    // them came from the owner — see §9 of that document.
+    status: "draft",
+    short: "Memory matching across the whole sphere.",
+    about: {
+      tagline: "Don't just remember the board. Remember the sphere.",
+      paragraphs: [
+        "Flat memory games ask you to remember a grid. MindSphere Quest asks you to remember a globe — every socket on the sphere hides a symbol under a stacked cover, and a symbol's partner can be anywhere, including right across the seam.",
+        "The sphere only shows about half its sockets at a time, so a card seen on the far side has to be held as a place in three dimensions rather than a position in a rectangle. That is the whole of what makes it different, and it is why it is harder than it looks.",
+      ],
+      develops: [
+        "Memory",
+        "Concentration",
+        "Spatial awareness",
+      ],
+    },
+    rules: {
+      headline: "Lift two. Match them. Go again.",
+      sections: [
+        {
+          kind: "approved",
+          no: "01",
+          title: "The board",
+          body: (
+            <p>
+              The same <strong>14 × 8 spherical board</strong> as the other
+              titles, with sockets on the dark cells. Three sizes:{" "}
+              <strong>Equator</strong> (7 pairs), <strong>Hemisphere</strong>{" "}
+              (14 pairs) and the <strong>full sphere</strong> (28 pairs). Every
+              size pairs exactly — a board that cannot be fully paired is not a
+              memory game.
+            </p>
+          ),
+        },
+        {
+          kind: "approved",
+          no: "02",
+          title: "A turn",
+          body: (
+            <p>
+              Lift a covered socket, then a second, different one.{" "}
+              <strong>If the symbols match</strong>, both are yours, you score
+              one, and <strong>you lift again</strong>. If they do not, both stay
+              face up for a moment and then cover back over — and the turn
+              passes. A claimed socket never returns to the board.
+            </p>
+          ),
+        },
+        {
+          kind: "approved",
+          no: "03",
+          title: "Rotation is free",
+          body: (
+            <p>
+              Rotate the sphere whenever you like, including while you are
+              deciding. It is never a move and never costs a turn. A match may
+              be anywhere on the sphere, and the seam between column 14 and
+              column 1 is continuous — the same geometry Royal Checkers uses.
+            </p>
+          ),
+        },
+        {
+          kind: "approved",
+          no: "04",
+          title: "Winning",
+          body: (
+            <p>
+              The game ends when every pair has been claimed — there is no other
+              ending, no resignation and no timeout.{" "}
+              <strong>Most pairs wins</strong>, and an exact tie at the top is a{" "}
+              <strong>shared win</strong> rather than a tie-break. Playing solo,
+              you are scored on lifts used: twice the pair count is a perfect
+              game.
+            </p>
+          ),
+        },
+        {
+          kind: "draft",
+          no: "05",
+          title: "Seven numbers await sign-off",
+          note:
+            "The brand's product description names the pieces, the action and the goal, and gives no numbers. The socket count, the repeat turn on a match, the symbol artwork, the four-second peek, the four-player cap, the shared win and the solo scoring are all engineering's proposals, recorded in content/rules/mindsphere-quest.md §9. The mode is a preview and is excluded from ranking and tournaments until they are confirmed.",
+        },
       ],
     },
   },
@@ -657,7 +823,7 @@ export default function HowToPlay() {
   return (
     <Layout>
       <Rail aria-label="Game modes">
-        <RailHead>Seven in one</RailHead>
+        <RailHead>The collection</RailHead>
         {MODES.map((m) => {
           const on = m.id === activeId;
           return (

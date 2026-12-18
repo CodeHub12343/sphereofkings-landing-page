@@ -1,21 +1,25 @@
 import { NextResponse } from "next/server";
 import { currentPlayer } from "@/lib/auth/player-session";
-import { createReport } from "@/lib/db/collections/safety-io";
+import { fileReport } from "@/lib/trust/reports";
 import type { ReportSubject } from "@/lib/db/collections/safety";
+import { isReportCategory, type ReportCategory } from "@/lib/trust/moderation-policy";
 
 export const runtime = "nodejs";
 
-const SUBJECTS: ReportSubject[] = ["player", "message", "match", "conversation", "profile"];
-const CATEGORIES = ["harassment", "spam", "cheating", "age", "other"] as const;
+const SUBJECTS: ReportSubject[] = [
+  "player", "message", "match", "conversation", "profile", "video-session", "creation",
+];
 
 export async function POST(req: Request) {
   const me = await currentPlayer();
   if (!me) return NextResponse.json({ error: "not signed in" }, { status: 401 });
+
   let body: {
     subjectKind?: ReportSubject;
     subjectId?: string;
     reason?: string;
-    category?: typeof CATEGORIES[number];
+    category?: ReportCategory;
+    alsoBlock?: boolean;
   };
   try { body = await req.json(); }
   catch { return NextResponse.json({ error: "bad json" }, { status: 400 }); }
@@ -25,18 +29,30 @@ export async function POST(req: Request) {
   }
   if (!body.subjectId) return NextResponse.json({ error: "subject id required" }, { status: 400 });
   if (!body.reason || body.reason.trim().length < 3) {
-    return NextResponse.json({ error: "reason too short" }, { status: 400 });
+    return NextResponse.json({ error: "Tell us briefly what happened." }, { status: 400 });
   }
-  if (body.category && !CATEGORIES.includes(body.category)) {
+  if (body.category && !isReportCategory(body.category)) {
     return NextResponse.json({ error: "bad category" }, { status: 400 });
   }
 
-  const row = await createReport({
+  const result = await fileReport({
     reporterId: me.id,
     subjectKind: body.subjectKind,
     subjectId: body.subjectId,
     reason: body.reason,
     category: body.category,
+    alsoBlock: !!body.alsoBlock,
   });
-  return NextResponse.json({ ok: true, reportId: row.id });
+
+  if (!result.ok) {
+    const status = result.code === "rate-limited" ? 429 : 409;
+    return NextResponse.json({ error: result.error, code: result.code }, { status });
+  }
+
+  return NextResponse.json({
+    ok: true,
+    reportId: result.report.id,
+    priority: result.report.priority,
+    escalated: result.escalated,
+  });
 }

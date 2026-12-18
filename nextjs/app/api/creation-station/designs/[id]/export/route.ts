@@ -1,6 +1,8 @@
 import { currentPlayer } from "@/lib/auth/player-session";
 import { getCreation } from "@/lib/db/collections/creation-designs";
 import { exportBundle, exportSphereBoardSTL, exportCheckerSetSTL } from "@/lib/creation-station/stl-export";
+import { hasEntitlement } from "@/lib/store/entitlements";
+import { ENTITLEMENTS } from "@/lib/store/catalog";
 
 export const runtime = "nodejs";
 
@@ -11,6 +13,22 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const c = await getCreation(id);
   if (!c) return new Response("not found", { status: 404 });
   if (c.playerId !== me.id && !c.isPublic) return new Response("forbidden", { status: 403 });
+
+  /* Creation Station Pro (lib/store/registry.ts). STL and the bundle
+   * manifest are the paid capability; the designer, saving and sharing
+   * stay free. Before this check the Pro item took $14.99 and unlocked
+   * nothing — every account could already download the files. */
+  if (!(await hasEntitlement(me.id, ENTITLEMENTS.studioPro))) {
+    return Response.json(
+      {
+        error:
+          "STL download is part of Creation Station Pro. Your design, and sharing it, stay free.",
+        code: "needs-studio-pro",
+        remedyHref: "/store#studio-pro",
+      },
+      { status: 402 },
+    );
+  }
 
   const url = new URL(req.url);
   const part = url.searchParams.get("part") ?? "board";

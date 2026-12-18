@@ -11,10 +11,20 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { getCollection, hasMongo } from "@/lib/db/mongo";
 
-export type AuditActorKind = "admin-session" | "env-basic" | "system";
+export type AuditActorKind =
+  | "admin-session"
+  | "env-basic"
+  | "system"
+  // Non-admin actors that now write to the log: an affiliate acting on
+  // their own account, and a player acting on theirs (verification,
+  // appeals, store purchases, tournament entries).
+  | "affiliate"
+  | "player";
 
 export type AuditActor = {
   kind: AuditActorKind;
+  /** Human-readable actor label for non-admin actors (username, code). */
+  label?: string;
   // Admin user id when kind === "admin-session". Env username when
   // kind === "env-basic". Absent for system events.
   id?: string;

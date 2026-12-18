@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sphere of Kings — Premier Sponsorship Invitation</title>
+<link rel="stylesheet" href="../../nextjs/app/fonts.css" />
+<style>
+  :root {
+    --navy: #0B1A33;
+    --navy-deep: #060F20;
+    --gold: #C9A227;
+    --gold-soft: #E5C867;
+    --ink: #1A2235;
+    --ink-soft: #5B6578;
+    --paper: #FFFFFF;
+    --cream: #FBF8F1;
+    --rule: #E1DDD2;
+    --crimson: #8B1B2E;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 10pt; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--ink);
+    background: #d1d5db;
+    margin: 0;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01','cv11','tnum' 1;
+  }
+  h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; font-weight: 600; margin: 0; color: var(--navy); letter-spacing: 0.015em; }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    margin: 20px auto;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== HEADER BAND ===== */
+  .header-band {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 60%, #000 100%);
+    color: #fff;
+    padding: 0.22in 0.5in 0.18in;
+    position: relative;
+    border-bottom: 3px solid var(--gold);
+  }
+  .header-band::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -3px;
+    height: 1px; background: var(--gold-soft);
+  }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.3in; }
+  .cdn-logo { height: 0.6in; width: auto; object-fit: contain; }
+  .relation {
+    text-align: center; color: var(--gold-soft);
+    font-family: 'Cinzel', serif; font-size: 7.5pt;
+    text-transform: uppercase; letter-spacing: 0.22em; line-height: 1.5;
+  }
+  .relation .arrow { color: rgba(255,255,255,0.45); font-size: 10pt; margin: 2pt 0; display: block; }
+  .relation .owns { color: #fff; font-size: 8pt; }
+  .sok-logo { height: 0.7in; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5)); }
+
+  .eyebrow-row {
+    margin-top: 0.14in;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Cinzel', serif; letter-spacing: 0.28em; font-size: 7pt;
+    text-transform: uppercase; color: var(--gold-soft);
+    padding-top: 0.1in; border-top: 1px solid rgba(201, 162, 39, 0.3);
+  }
+
+  /* ===== HERO TITLE ===== */
+  .hero {
+    padding: 0.2in 0.5in 0.14in;
+    text-align: center;
+    background: var(--paper);
+  }
+  .hero .kicker {
+    font-family: 'Cinzel', serif; color: var(--gold);
+    letter-spacing: 0.3em; text-transform: uppercase; font-size: 8pt;
+    margin-bottom: 0.06in;
+  }
+  .hero h1 {
+    font-size: 20pt; line-height: 1.1; color: var(--navy); margin-bottom: 0.06in;
+  }
+  .hero .deck {
+    font-size: 9.5pt; color: var(--ink-soft);
+    max-width: 6.5in; margin: 0 auto; line-height: 1.45;
+  }
+  .hero .deck b { color: var(--navy); font-weight: 600; }
+
+  /* ===== OFFER BLOCK ===== */
+  .offer {
+    margin: 0.12in 0.5in 0.12in;
+    border: 1.5px solid var(--navy);
+    border-radius: 4pt;
+    background: linear-gradient(180deg, #fff 0%, var(--cream) 100%);
+    padding: 0.14in 0.24in;
+    display: grid;
+    grid-template-columns: 1.3fr 2.3fr;
+    gap: 0.24in;
+    align-items: center;
+    position: relative;
+  }
+  .offer::before {
+    content: ""; position: absolute; left: -1.5px; top: -1.5px; bottom: -1.5px;
+    width: 6pt; background: var(--gold); border-radius: 4pt 0 0 4pt;
+  }
+  .offer-amount { text-align: center; border-right: 1px solid var(--rule); padding-right: 0.22in; }
+  .offer-amount .label {
+    font-family: 'Cinzel', serif; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.22em; font-size: 7pt;
+  }
+  .offer-amount .price {
+    font-family: 'Cinzel', serif; color: var(--navy);
+    font-size: 30pt; line-height: 1; margin: 2pt 0;
+  }
+  .offer-amount .name {
+    font-family: 'Cinzel', serif; color: var(--gold);
+    font-size: 9pt; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .offer-amount .slots {
+    font-size: 7.5pt; color: var(--ink-soft); margin-top: 4pt;
+  }
+  .offer-body h2 {
+    font-size: 11.5pt; color: var(--navy); margin-bottom: 4pt;
+  }
+  .offer-body p { font-size: 9pt; margin: 0 0 4pt; color: var(--ink); line-height: 1.45; }
+  .offer-body .term {
+    display: inline-block;
+    background: var(--navy); color: #fff;
+    font-family: 'Cinzel', serif; font-size: 7.5pt;
+    padding: 2pt 8pt; border-radius: 10pt;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-top: 4pt;
+  }
+
+  /* ===== 3-CHANNEL STRIP ===== */
+  .channels {
+    margin: 0 0.5in;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.14in;
+  }
+  .ch {
+    border: 1px solid var(--rule); border-top: 2px solid var(--gold);
+    padding: 0.08in 0.12in; border-radius: 2pt; background: #fff;
+  }
+  .ch .ch-label {
+    font-family: 'Cinzel', serif; color: var(--navy);
+    font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 3pt;
+  }
+  .ch .ch-head {
+    font-family: 'Cinzel', serif; color: var(--gold);
+    font-size: 7pt; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 2pt;
+  }
+  .ch p { font-size: 8pt; margin: 0; color: var(--ink); line-height: 1.4; }
+
+  /* ===== BENEFITS GRID ===== */
+  .benefits {
+    margin: 0.12in 0.5in 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.04in 0.28in;
+  }
+  .benefits .b-title {
+    grid-column: 1 / -1;
+    font-family: 'Cinzel', serif; color: var(--navy);
+    font-size: 10pt; letter-spacing: 0.1em; text-transform: uppercase;
+    padding-bottom: 3pt; border-bottom: 1px solid var(--navy); margin-bottom: 4pt;
+  }
+  .benefits .item {
+    font-size: 8pt; line-height: 1.35; padding: 1pt 0 1pt 12pt;
+    position: relative; color: var(--ink);
+  }
+  .benefits .item::before {
+    content: "◆"; position: absolute; left: 0; top: 2pt;
+    color: var(--gold); font-size: 6pt;
+  }
+  .benefits .item b { color: var(--navy); font-weight: 600; }
+
+  /* ===== CTA ===== */
+  .cta {
+    margin: 0.12in 0.5in 0;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #fff;
+    border-radius: 3pt;
+    padding: 0.12in 0.24in;
+    display: grid; grid-template-columns: 1fr auto; gap: 0.2in; align-items: center;
+    border: 1px solid var(--gold);
+  }
+  .cta h3 {
+    font-family: 'Cinzel', serif; color: #fff; font-size: 12pt; margin-bottom: 3pt;
+    letter-spacing: 0.02em;
+  }
+  .cta .cta-sub { font-size: 8.5pt; color: rgba(255,255,255,0.78); line-height: 1.35; margin: 0 0 3pt; }
+  .cta .url {
+    font-family: 'Cinzel', serif; color: var(--gold-soft);
+    font-size: 10.5pt; letter-spacing: 0.08em;
+  }
+  .cta .url a { color: var(--gold-soft); text-decoration: none; }
+  .cta .btn {
+    background: var(--gold); color: var(--navy-deep);
+    font-family: 'Cinzel', serif; font-weight: 700;
+    padding: 8pt 12pt; border-radius: 3pt;
+    text-align: center; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 8.5pt; line-height: 1.2;
+  }
+  .cta .btn .big { display: block; font-size: 10.5pt; margin-bottom: 2pt; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    margin-top: auto;
+    padding: 0.1in 0.5in 0.12in;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 6.5pt; color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    letter-spacing: 0.08em;
+  }
+  .footer .contact { color: var(--navy); font-weight: 600; letter-spacing: 0.1em; }
+  .footer .legal { max-width: 4.5in; text-align: right; line-height: 1.35; }
+
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+    @page { size: 8.5in 11in; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+
+  <!-- HEADER -->
+  <header class="header-band">
+    <div class="header-row">
+      <img class="cdn-logo" src="cdn-logo.jpg" alt="Creative Design Networks" />
+      <div class="relation">
+        <div>Parent Company</div>
+        <span class="arrow">▸</span>
+        <div class="owns">Owner &amp; Developer</div>
+        <span class="arrow">▾</span>
+        <div>Flagship Product</div>
+      </div>
+      <img class="sok-logo" src="sok-logo.png" alt="Sphere of Kings — 7 in 1" />
+    </div>
+    <div class="eyebrow-row">
+      <span>Creative Design Networks</span>
+      <span>Premier Sponsorship Invitation · 2026</span>
+      <span>Sphere of Kings™</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="kicker">An Invitation to Become an Official Sponsor</div>
+    <h1>Partner With the Sphere of Kings Launch</h1>
+    <p class="deck">
+      Creative Design Networks, developer and owner of <b>Sphere of Kings</b> — the premium 3D spherical chess and
+      7-in-1 gaming system — invites qualified businesses to join as official sponsors of our global
+      Kickstarter launch on <b>November&nbsp;19, 2026</b>.
+    </p>
+  </div>
+
+  <!-- OFFER -->
+  <div class="offer">
+    <div class="offer-amount">
+      <div class="label">Sponsorship</div>
+      <div class="price">$5,000</div>
+      <div class="name">Premier Sponsorship</div>
+      <div class="slots">Only 10 total slots available</div>
+    </div>
+    <div class="offer-body">
+      <h2>One flat $5,000 · one complete promotional partnership</h2>
+      <p>
+        A multi-channel promotional partnership backed by a <b>1,000,000 combined promotional-view commitment</b>
+        across professional Kickstarter advertising with <b>Jellop</b>, targeted retail outreach through
+        <b>PostcardMania</b>, and Sphere of Kings' own social channels.
+      </p>
+      <span class="term">90–120 Day Campaign Term</span>
+    </div>
+  </div>
+
+  <!-- CHANNEL STRIP -->
+  <div class="channels">
+    <div class="ch">
+      <div class="ch-head">Channel 01</div>
+      <div class="ch-label">Jellop · Paid Advertising</div>
+      <p>Meta, Google Search &amp; Display, YouTube, Reddit, and permission-based email — targeted at gaming, tabletop, family and crowdfunding audiences.</p>
+    </div>
+    <div class="ch">
+      <div class="ch-head">Channel 02</div>
+      <div class="ch-label">PostcardMania · Retail Outreach</div>
+      <p>Direct-mail campaigns to toy, hobby, board-game, puzzle, educational-toy and specialty retailers, plus distributors and wholesale buyers.</p>
+    </div>
+    <div class="ch">
+      <div class="ch-head">Channel 03</div>
+      <div class="ch-label">Sphere of Kings · Owned Social</div>
+      <p>Up to three posts per day across Facebook, Instagram, TikTok and YouTube — plus Kickstarter campaign updates and creator collaborations.</p>
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="benefits">
+    <div class="b-title">What Our $5,000 Sponsors Receive</div>
+    <div class="item"><b>1,000,000 promotional-view commitment</b> across the agreed measurement metric; the campaign continues until the commitment is met.</div>
+    <div class="item"><b>90–120 days</b> of continuous multi-channel marketing exposure through our planned campaign activities.</div>
+    <div class="item"><b>Official sponsor recognition</b> on the Sphere of Kings website, in promotional content and in campaign placements as agreed.</div>
+    <div class="item"><b>Exposure opportunities</b> across our digital, social, Kickstarter and direct-mail strategy — one coordinated program.</div>
+    <div class="item"><b>Audience introductions</b> to gamers, families, crowdfunding supporters and prospective retail partners.</div>
+    <div class="item"><b>Transparent reporting</b> on measurable promotional performance, including reported content views and advertising metrics.</div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div>
+      <h3>Secure Your Sponsorship Online</h3>
+      <p class="cta-sub">Review the full opportunity, select your sponsorship, and complete payment securely through our official partner portal.</p>
+      <div class="url"><a href="https://sphereofkings.com/sponsorship">sphereofkings.com/sponsorship</a></div>
+    </div>
+    <div class="btn">
+      <span class="big">Become a Sponsor</span>
+      Visit · Review · Sponsor
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="contact">James Scott Bowser · Founder · Creative Design Networks</div>
+    <div class="legal">
+      Sphere of Kings™ is owned and developed by Creative Design Networks. Specific sponsor placements,
+      advertising budgets, schedules and measurement methods are set out in the written sponsorship
+      agreement delivered after payment. Retail outreach does not guarantee retail placement.
+    </div>
+  </footer>
+
+</section>
+
+</body>
+</html>

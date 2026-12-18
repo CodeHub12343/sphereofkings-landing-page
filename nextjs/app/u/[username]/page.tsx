@@ -5,7 +5,11 @@ import { ACHIEVEMENTS } from "@/lib/achievements";
 import { currentPlayer } from "@/lib/auth/player-session";
 import FeaturePage from "@/components/feature/FeaturePage";
 import { FCard, FGrid, FSectionTitle, FChip } from "@/components/feature/primitives";
-import { ChallengeButton, ReportButton } from "./ProfileClient";
+import { BlockButton, ChallengeButton, ReportButton } from "./ProfileClient";
+import { isIdentityVerified } from "@/lib/trust/policy";
+import { loadTrustState } from "@/lib/trust/state";
+import { membershipBadge } from "@/lib/store/entitlements";
+import { hasMongo } from "@/lib/db/mongo";
 
 export const dynamic = "force-dynamic";
 
@@ -48,15 +52,42 @@ export default async function PublicProfile(
   const rankings = await listRankings(player.id);
   const earned = new Set(player.achievements ?? []);
 
+  // Trust signals: the verified mark and any club membership. Shown
+  // because a stranger deciding whether to accept a challenge or take a
+  // call has nothing else to go on.
+  const trust = await loadTrustState(player);
+  const verified = isIdentityVerified(trust);
+  const club = hasMongo() ? await membershipBadge(player.id).catch(() => null) : null;
+
   return (
     <FeaturePage
       eyebrow="Public profile"
       title={player.displayName}
-      subtitle={`@${player.username} · joined ${new Date(player.createdAt).toLocaleDateString()}`}
+      subtitle={
+        <>
+          @{player.username} · joined {new Date(player.createdAt).toLocaleDateString()}
+          {verified && (
+            <>
+              {" "}
+              <FChip $tone="success" title="Identity verified with a government ID">
+                ✓ Verified
+              </FChip>
+            </>
+          )}
+          {club && (
+            <>
+              {" "}
+              <FChip $tone="gold">{club}</FChip>
+            </>
+          )}
+        </>
+      }
       action={viewer && !isSelf ? (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <ChallengeButton opponentUsername={player.username} opponentDisplayName={player.displayName} />
           <ReportButton subjectKind="profile" subjectId={player.id} label="Report profile" />
+          <BlockButton username={player.username} playerId={player.id}
+                       displayName={player.displayName} />
         </div>
       ) : undefined}
     >

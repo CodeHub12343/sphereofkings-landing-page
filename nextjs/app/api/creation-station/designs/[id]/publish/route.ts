@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { currentPlayer } from "@/lib/auth/player-session";
 import { getCreation, updateCreation } from "@/lib/db/collections/creation-designs";
+import { guardPlayer } from "@/lib/trust/guard";
 
 export const runtime = "nodejs";
 
@@ -9,6 +10,13 @@ export const runtime = "nodejs";
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const me = await currentPlayer();
   if (!me) return NextResponse.json({ error: "not signed in" }, { status: 401 });
+
+  // child-safety.md §3: "Puzzle uploads to public gallery — Disabled,
+  // not available until 18". Unpublishing stays open to everyone, since
+  // taking your own work down is never the risky direction.
+  const g = await guardPlayer(me, "publish-creation");
+  if (!g.ok) return g.response;
+
   const { id } = await params;
   const c = await getCreation(id);
   if (!c || c.playerId !== me.id) return NextResponse.json({ error: "not found" }, { status: 404 });

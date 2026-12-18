@@ -9,6 +9,7 @@ import DispatchNotice from "@/components/emails/DispatchNotice";
 import AffiliatePayoutStatement from "@/components/emails/AffiliatePayoutStatement";
 import SponsorshipPitch from "@/components/emails/SponsorshipPitch";
 import SponsorshipInvite from "@/components/emails/SponsorshipInvite";
+import EducationalOutreach from "@/components/emails/EducationalOutreach";
 import {
   sendTestEmailAction,
   sendLiveEmailAction,
@@ -21,7 +22,8 @@ type Template =
   | "dispatch"
   | "payout"
   | "sponsorship-pitch"
-  | "sponsorship-invite";
+  | "sponsorship-invite"
+  | "educational-outreach";
 
 const Layout = styled.section`
   display: grid;
@@ -202,11 +204,18 @@ const TEMPLATES: Record<
     subject:
       "Partnership & Sponsorship Opportunity — Sphere of Kings · Starting at $1,000",
   },
+  "educational-outreach": {
+    title: "Educational outreach",
+    subtitle: "Prepared · one named organisation at a time · never broadcast",
+    subject: "What if your students invented the next revolutionary board game?",
+  },
 };
 
 function renderHtml(template: Template): string {
   const el = (() => {
     switch (template) {
+      case "educational-outreach":
+        return <EducationalOutreach organisation="Riverside STEM Academy" />;
       case "sponsorship-invite":
         return <SponsorshipInvite />;
       case "sponsorship-pitch":

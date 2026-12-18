@@ -100,7 +100,9 @@ const Body = styled.div`
   }
 `;
 
-const Name = styled.h3`
+/* h2: the product cards are the shop page's top-level sections and sit
+   directly under its h1, so an h3 skipped a level. Styling unchanged. */
+const Name = styled.h2`
   font-family: "Cinzel", serif;
   font-size: 1.1rem;
   line-height: 1.25;
