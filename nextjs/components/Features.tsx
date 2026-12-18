@@ -16,10 +16,20 @@ const Heading = styled(GoldTitle)`
   letter-spacing: -0.01em;
 `;
 
+/*
+ * Two across on a phone. minmax(230px) resolved to a single column at
+ * 375px, so six short feature cards became six full-width boxes — the
+ * longest, least informative stretch of the landing page.
+ */
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
 `;
 
 const Card = styled.div`
@@ -27,6 +37,8 @@ const Card = styled.div`
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 28px 24px;
+
+  @media (max-width: 560px) { padding: 16px 14px; }
   transition: border-color 0.2s, box-shadow 0.2s;
 
   &:hover {

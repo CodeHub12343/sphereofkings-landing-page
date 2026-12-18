@@ -38,8 +38,10 @@ const Grid = styled.div`
   @media (max-width: 980px) {
     grid-template-columns: repeat(2, 1fr);
   }
+  /* Stays two across on a phone. Dropping to one column turned four
+     short cards into four full-width boxes and a long scroll. */
   @media (max-width: 520px) {
-    grid-template-columns: 1fr;
+    gap: 10px;
   }
 `;
 

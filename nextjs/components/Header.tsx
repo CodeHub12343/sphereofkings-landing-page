@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { BtnGoldLink, Wrap } from "./shared";
 import CartIcon from "./cart/CartIcon";
+import { flag } from "@/lib/feature-flags";
 
 const HeaderEl = styled.header`
   position: fixed;
@@ -356,8 +357,16 @@ type NavItem =
   | { kind: "group"; label: string; children: { href: string; label: string }[] };
 
 const NAV: NavItem[] = [
+  // Owner instruction: the two contests must be reachable from the main
+  // navigation, not only from the home-page band.
+  { kind: "link",  href: "/contests",  label: "Contests", accent: true },
   { kind: "link",  href: "/create",    label: "Design your sphere", accent: true },
   { kind: "link",  href: "/creators",  label: "Creator Kingdom", accent: true },
+  { kind: "group", label: "Create", children: [
+    { href: "/influencers/boards", label: "Two videos, one board" },
+    { href: "/influencers/boards/leaderboard", label: "Creator leaderboard" },
+    { href: "/influencers",        label: "Creator Kingdom credits" },
+  ] },
   { kind: "group", label: "Play", children: [
     { href: "/play",         label: "Play online" },
     { href: "/how-to-play",  label: "How to play" },
@@ -365,14 +374,23 @@ const NAV: NavItem[] = [
   ]},
   { kind: "group", label: "Shop", children: [
     { href: "/shop",         label: "Rewards" },
-    { href: "/sweepstakes",  label: "Giveaway" },
+    { href: "/contests/vote",   label: "Vote for a board" },
+    { href: "/contests/invent", label: "Invention challenge" },
+    { href: "/contests/concepts", label: "Vote for an idea" },
+    // The giveaway is hidden while the two contests run. The page
+    // itself still resolves for anyone holding an old link.
+    ...(flag("giveawayVisible")
+      ? [{ href: "/sweepstakes", label: "Giveaway" }]
+      : []),
     { href: "/wholesale",    label: "Wholesale" },
   ]},
   { kind: "group", label: "About", children: [
+    { href: "/schools",      label: "For schools" },
     { href: "/company",      label: "Creative Design Networks" },
     { href: "/our-story",    label: "Our story" },
     { href: "/mission",      label: "Mission & giving" },
     { href: "/sponsorship",  label: "Sponsor" },
+    { href: "/licensing",    label: "Brand licensing" },
     { href: "/affiliate",    label: "Affiliate" },
     { href: "/donate",       label: "Donate" },
     { href: "/#contact",     label: "Contact" },

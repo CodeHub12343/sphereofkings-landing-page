@@ -63,6 +63,11 @@ const Preview = styled.p`
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+
+  @media (max-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
   gap: 18px;
 `;
 

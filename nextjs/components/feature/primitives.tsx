@@ -93,9 +93,21 @@ const inputBase = css`
   }
 `;
 
-export const FInput = styled.input`${inputBase}`;
-export const FTextarea = styled.textarea`${inputBase} resize: vertical; min-height: 120px;`;
-export const FSelect = styled.select`${inputBase}`;
+// `$invalid` marks the one field a server-side validation error names,
+// so a long form can point at the problem instead of only showing a
+// message at the bottom.
+const invalidRing = css<{ $invalid?: boolean }>`
+  ${(p) => p.$invalid && `
+    border-color: #a04545;
+    box-shadow: 0 0 0 3px rgba(160, 69, 69, 0.14);
+  `}
+`;
+
+export const FInput = styled.input<{ $invalid?: boolean }>`${inputBase}${invalidRing}`;
+export const FTextarea = styled.textarea<{ $invalid?: boolean }>`
+  ${inputBase}${invalidRing} resize: vertical; min-height: 120px;
+`;
+export const FSelect = styled.select<{ $invalid?: boolean }>`${inputBase}${invalidRing}`;
 
 export const FField = styled.div`
   display: flex;
@@ -190,7 +202,7 @@ export const FChip = styled.span<{ $tone?: "gold" | "muted" | "danger" | "succes
   }}
 `;
 
-export const FBanner = styled.div<{ $tone?: "info" | "success" | "danger" }>`
+export const FBanner = styled.div<{ $tone?: "info" | "success" | "danger" | "warn" }>`
   padding: 12px 14px;
   border-radius: 8px;
   font-size: 0.92rem;
@@ -201,6 +213,8 @@ export const FBanner = styled.div<{ $tone?: "info" | "success" | "danger" }>`
         return css`background:rgba(255,107,122,.08);color:var(--status-urgent,#ff6b7a);border:1px solid var(--status-urgent,#ff6b7a);`;
       case "success":
         return css`background:rgba(79,176,125,.08);color:var(--status-online,#4fb07d);border:1px solid var(--status-online,#4fb07d);`;
+      case "warn":
+        return css`background:rgba(201,162,39,.09);color:var(--text,#f5f0e8);border:1px solid var(--gold,#c9a227);`;
       default:
         return css`background:rgba(76,124,224,.08);color:var(--text,#f5f0e8);border:1px solid var(--minor-badge,#4c7ce0);`;
     }

@@ -6,17 +6,44 @@
 
 import Link from "next/link";
 import styled from "styled-components";
+import { GAMES as CATALOG, type CatalogGameId } from "@/lib/games/catalog";
+import { gameImage } from "@/lib/games/imagery";
 
+/** The catalog's photograph for a game id. */
+function imageFor(id: CatalogGameId): string {
+  const game = CATALOG.find((g) => g.id === id);
+  const src = game ? gameImage(game) : null;
+  // Every id used here is a real catalog entry with artwork; the
+  // fallback keeps a missing photograph from rendering a broken image.
+  return src ?? "/images/products/new-complete-7in1-game.jpg";
+}
+
+/*
+ * The real spherical product photography, not a drawing of a board.
+ *
+ * This band used to render a flat 8x6 CSS checkerboard as the artwork
+ * for both games. The brief is explicit that only spherical game board
+ * imagery may be shown and that square board imagery is to be avoided,
+ * and a square board was being drawn on the landing page — the single
+ * most-seen page on the site. It was missed by the earlier sweep
+ * because it was CSS, not an <img>, so nothing that scanned image
+ * files could see it.
+ *
+ * Paths come from lib/games/imagery.ts, which derives them from the
+ * catalog rather than a second hand-kept list.
+ */
 const GAMES = [
   {
     href: "/play/royal-checkers",
     name: "Royal Checkers",
     tag: "Draughts on the sphere",
+    id: "royal-checkers" as const,
   },
   {
     href: "/play/imperial-kings",
     name: "Imperial Kings",
     tag: "Chess with two kings",
+    id: "imperial-kings" as const,
   },
 ];
 
@@ -40,20 +67,14 @@ export default function PlayGamesBand() {
         <Cards>
           {GAMES.map((g) => (
             <GameCard key={g.href} href={g.href}>
-              <CardMedia aria-hidden="true">
-                {/* Lightweight CSS board preview — alternating squares
-                    behind a mini gold frame. Standalone from the real
-                    board so the band stays cheap to render. */}
-                <MiniBoard>
-                  {Array.from({ length: 48 }).map((_, i) => {
-                    const col = i % 8;
-                    const row = Math.floor(i / 8);
-                    const dark = (col + row) % 2 !== 0;
-                    return (
-                      <MiniSquare key={i} $dark={dark} />
-                    );
-                  })}
-                </MiniBoard>
+              <CardMedia>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <Shot
+                  src={imageFor(g.id)}
+                  alt={`${g.name} on the spherical board`}
+                  loading="lazy"
+                  decoding="async"
+                />
               </CardMedia>
               <CardBody>
                 <CardTag>{g.tag}</CardTag>
@@ -156,12 +177,22 @@ const Sub = styled.p`
   margin: 0;
 `;
 
+/*
+ * Two across on a phone, with the "Also in the app" panel taking the
+ * full width beneath. One column meant three full-width cards, so the
+ * two games alone filled most of a phone screen.
+ */
 const Cards = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+
   @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+
+    /* The third child is the text panel, not a game. */
+    > *:nth-child(3) { grid-column: 1 / -1; }
   }
 `;
 
@@ -189,28 +220,15 @@ const GameCard = styled(Link)`
 const CardMedia = styled.div`
   position: relative;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(180deg, #15110c 0%, #0a0806 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-`;
-
-const MiniBoard = styled.div`
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  grid-template-rows: repeat(6, 1fr);
-  gap: 0;
-  width: 80%;
-  aspect-ratio: 4 / 3;
-  border: 2px solid #c9a227;
-  border-radius: 4px;
+  background: #0a0806;
   overflow: hidden;
-  box-shadow: 0 0 24px rgba(240, 192, 64, 0.15);
 `;
 
-const MiniSquare = styled.div<{ $dark: boolean }>`
-  background: ${(p) => (p.$dark ? "#171310" : "#f1ecde")};
+const Shot = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 `;
 
 const CardBody = styled.div`
@@ -218,6 +236,11 @@ const CardBody = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  @media (max-width: 900px) {
+    padding: 11px 12px 14px;
+    gap: 5px;
+  }
 `;
 
 const CardTag = styled.span`
@@ -235,6 +258,12 @@ const CardName = styled.h3`
   color: #f5f0e8;
   margin: 0;
   font-weight: 800;
+
+  @media (max-width: 900px) {
+    font-size: 0.92rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
 `;
 
 const CardCta = styled.span`

@@ -2,6 +2,7 @@
 
 import styled from "styled-components";
 import { Wrap } from "./shared";
+import { flag } from "@/lib/feature-flags";
 
 const FooterEl = styled.footer`
   background: #0a0806;
@@ -49,7 +50,14 @@ const Col = styled.div`
   flex: 0 1 160px;
 `;
 
-const Heading = styled.h4`
+/* h2, not h4.
+   The footer renders on every page, so its level has to be right on all
+   of them. h4 skipped a level everywhere; h3 still skipped on the pages
+   whose body has no h2 at all (the leaderboard, the ballot, /blog).
+   h2 is safe in both cases: moving UP a level is never a skip, and the
+   footer's columns genuinely are top-level sections of the document.
+   Styling is unchanged — only the tag. */
+const Heading = styled.h2`
   font-family: 'Cinzel', serif;
   color: #f0c040;
   font-size: 0.78rem;
@@ -195,7 +203,12 @@ export default function Footer() {
             <Links>
               <Link href="/mission">Mission &amp; giving back</Link>
               <Link href="/wholesale">Wholesale &amp; retail (EDI-ready)</Link>
-              <Link href="/sweepstakes">Royal Sphere Giveaway</Link>
+              {/* Hidden while the giveaway is switched off; the page
+                  itself stays reachable for anyone holding an old link. */}
+              {flag("giveawayVisible") && (
+                <Link href="/sweepstakes">Royal Sphere Giveaway</Link>
+              )}
+              <Link href="/contests">The two contests</Link>
               <Link href="/me/referrals">Your referral link</Link>
               <Link href="/license">License your design</Link>
               <Link href="/blog">Blog</Link>

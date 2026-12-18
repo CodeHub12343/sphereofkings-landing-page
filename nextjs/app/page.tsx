@@ -16,12 +16,16 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import GiveawayBand from "@/components/GiveawayBand";
+import { flag } from "@/lib/feature-flags";
+import ContestBand from "@/components/ContestBand";
+import ContestRibbon from "@/components/ContestRibbon";
 import PlayGamesBand from "@/components/PlayGamesBand";
+import AllBoardsBand from "@/components/AllBoardsBand";
 import CreateAndEarnBand from "@/components/CreateAndEarnBand";
 import CompanyBand from "@/components/CompanyBand";
 
 // Section order (commerce-forward):
-// Hero → Collection → Early Bird promo → Features & Story → Seven-in-one
+// Hero → Contests → All 13 boards → Collection → Features & Story → Seven-in-one
 // Showcase → Video → Join the Kingdom (affiliate/wholesale/donate) →
 // Kickstarter chapter + signup → Countdown → Contact.
 export default function Home() {
@@ -29,8 +33,22 @@ export default function Home() {
     <>
       <SmoothScroll />
       <Header />
+      {/* Visible before any scrolling, including on a phone where the
+          hero fills the first screen. */}
+      <ContestRibbon />
       <Hero />
-      <GiveawayBand />
+      {/* Contests sit directly under the hero so a visitor sees both of
+          them the moment the site opens (owner instruction). */}
+      <ContestBand />
+      {/* Switched off while the two contests run — the flag lives in
+          lib/feature-flags.ts. The component and every entry it ever
+          collected are untouched; /sweepstakes still resolves. */}
+      {flag("giveawayVisible") && <GiveawayBand />}
+      {/* Every board in the catalog, so the home page shows the whole
+          collection rather than the four reward tiers (owner
+          instruction). Directly after the contests, because Contest #1
+          asks the visitor to pick one of these. */}
+      <AllBoardsBand />
       <PlayGamesBand />
       <CreateAndEarnBand />
       <KingdomCollection />

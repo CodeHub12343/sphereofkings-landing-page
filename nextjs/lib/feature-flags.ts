@@ -15,6 +15,11 @@ export const FEATURE_FLAGS = {
   // listed in ADR-0003 completes.
   paidTournaments: process.env.FEATURE_PAID_TOURNAMENTS === "1",
 
+  // Player-to-player video calling. content/policy/child-safety.md has
+  // no audio/video section yet. No A/V ships to a platform with minors
+  // on it until that policy is written and signed.
+  videoCalls: process.env.FEATURE_VIDEO_CALLS === "1",
+
   // F33 — public activity feed. Scoped out of Phase 8 (comments only
   // on official posts); re-enabled here when community moderation
   // ratio holds steady for 30 days.
@@ -31,10 +36,71 @@ export const FEATURE_FLAGS = {
   // value keeps the public /sweepstakes form live.
   sweepstakesEntries: process.env.FEATURE_SWEEPSTAKES_ENTRIES !== "0",
 
+  // Public entry to the two contests (the People's Choice board vote
+  // and the Spherical Game Invention Challenge).
+  //
+  // The official rules are NOT counsel-signed yet, so public entry is
+  // CLOSED in production until an operator sets FEATURE_CONTEST_ENTRIES=1.
+  // In local development it defaults open so the whole flow — register,
+  // confirm email, vote, submit an invention — can actually be exercised.
+  // Set FEATURE_CONTEST_ENTRIES=0 to force it closed anywhere.
+  //
+  // This is only the kill switch. Each contest ALSO has to be "open" in
+  // the database and inside its entry window; see lib/contests/service.ts.
+  contestEntries:
+    process.env.FEATURE_CONTEST_ENTRIES === "1" ||
+    (process.env.NODE_ENV !== "production" && process.env.FEATURE_CONTEST_ENTRIES !== "0"),
+
+  // Winner notification emails.
+  //
+  // Drawing the winners and telling them are deliberately separate
+  // switches. A rehearsal — of the cron, of the admin button, of the
+  // smoke test — must be able to run the draw end to end WITHOUT
+  // emailing anyone, so this defaults CLOSED outside production. The
+  // draw still records that notification was handled, so the "emailed
+  // once" guarantee is exercised either way.
+  //
+  // Set FEATURE_CONTEST_WINNER_EMAILS=1 to send from a local machine.
+  contestWinnerEmails:
+    process.env.FEATURE_CONTEST_WINNER_EMAILS === "1" ||
+    (process.env.NODE_ENV === "production" &&
+     process.env.FEATURE_CONTEST_WINNER_EMAILS !== "0"),
+
   // Designer licensing marketplace. The $5,000 Stripe charge + NDA
   // generation cannot fire until the license agreement template is
   // signed off by counsel.
   licensingMarketplace: process.env.FEATURE_LICENSING_MARKETPLACE === "1",
+
+  // The Royal Sphere Giveaway — the promotion that predates the two
+  // contests.
+  //
+  // Switched OFF while the contests run: it competes with them for the
+  // same visitor and the same screen. This HIDES it; it deletes
+  // nothing. The band, /sweepstakes, the AMOE form, the admin screen
+  // and every stored entry are all untouched, so bringing it back is
+  // one environment variable and nobody who already entered loses
+  // their entry.
+  //
+  // Set NEXT_PUBLIC_GIVEAWAY_VISIBLE=1 to show it again.
+  //
+  // NEXT_PUBLIC_, unlike every other flag here, because the footer link
+  // lives in a client component. A plain FEATURE_ variable is undefined
+  // in the browser, so the flag would hide the link and then never be
+  // able to bring it back — the band would return while the footer link
+  // stayed missing. FEATURE_GIVEAWAY_VISIBLE is still honoured so a
+  // server-only deployment can set either.
+  giveawayVisible:
+    process.env.NEXT_PUBLIC_GIVEAWAY_VISIBLE === "1" ||
+    process.env.FEATURE_GIVEAWAY_VISIBLE === "1",
+
+  // Public voting on the shortlisted invention concepts. Entry to the
+  // invention contest and voting on its concepts are separate switches:
+  // the gallery has to be reviewable before anyone can vote on it, and
+  // a concept is only public once an administrator publishes it.
+  conceptVoting:
+    process.env.FEATURE_CONCEPT_VOTING === "1" ||
+    (process.env.NODE_ENV !== "production" &&
+     process.env.FEATURE_CONCEPT_VOTING !== "0"),
 } as const;
 
 export type FeatureFlag = keyof typeof FEATURE_FLAGS;

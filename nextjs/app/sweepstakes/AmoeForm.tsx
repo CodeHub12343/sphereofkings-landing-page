@@ -40,11 +40,26 @@ export default function AmoeForm({ open }: { open: boolean }) {
 
   return (
     <Form onSubmit={submit}>
-      <FField><FLabel>Full name</FLabel><FInput name="fullName" required maxLength={80} /></FField>
-      <FField><FLabel>Email</FLabel><FInput name="email" type="email" required /></FField>
-      <FField><FLabel>Mailing address</FLabel><FTextarea name="mailingAddress" required rows={2} /></FField>
-      <FField><FLabel>State (2-letter)</FLabel><FInput name="state" required maxLength={2} minLength={2}
-             style={{ textTransform: "uppercase" }} placeholder="CA" /></FField>
+      {/* htmlFor + id on each: FLabel is a sibling of the control, not a
+          wrapper, so without them the label was visual only and a screen
+          reader announced four unnamed fields. */}
+      <FField>
+        <FLabel htmlFor="amoe-name">Full name</FLabel>
+        <FInput id="amoe-name" name="fullName" required maxLength={80} />
+      </FField>
+      <FField>
+        <FLabel htmlFor="amoe-email">Email</FLabel>
+        <FInput id="amoe-email" name="email" type="email" required />
+      </FField>
+      <FField>
+        <FLabel htmlFor="amoe-address">Mailing address</FLabel>
+        <FTextarea id="amoe-address" name="mailingAddress" required rows={2} />
+      </FField>
+      <FField>
+        <FLabel htmlFor="amoe-state">State (2-letter)</FLabel>
+        <FInput id="amoe-state" name="state" required maxLength={2} minLength={2}
+                style={{ textTransform: "uppercase" }} placeholder="CA" />
+      </FField>
       <CheckRow>
         <input type="checkbox" name="age13Plus" id="age13Plus" required />
         <label htmlFor="age13Plus">I am 13 years of age or older.</label>

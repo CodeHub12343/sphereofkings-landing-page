@@ -39,6 +39,13 @@ const Lede = styled.p`
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+  /* Two across on a phone: these carry product photographs, so a
+     single column made four very tall cards and a long scroll. */
+  @media (max-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
   gap: 18px;
   margin-bottom: 28px;
 `;

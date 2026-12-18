@@ -19,6 +19,16 @@ const RULES_VERSION = "1.0";
 const RULES_EFFECTIVE_DATE = "2026-10-20";
 
 export default function SweepstakesPage() {
+  /*
+   * The giveaway is switched off while the two contests run. The page
+   * stays reachable — the link is in print, in past emails and in
+   * people's history, and a 404 would strand them — but it stops
+   * soliciting entries and points at the contests instead. Flip
+   * FEATURE_GIVEAWAY_VISIBLE=1 to bring the whole promotion back; no
+   * entry data was touched.
+   */
+  if (!flag("giveawayVisible")) return <GiveawayRetired />;
+
   const open = flag("sweepstakesEntries");
   return (
     <FeaturePage
@@ -137,6 +147,55 @@ export default function SweepstakesPage() {
           </p>
         </FCard>
       </section>
+    </FeaturePage>
+  );
+}
+
+/** What /sweepstakes shows while the giveaway is switched off. */
+function GiveawayRetired() {
+  return (
+    <FeaturePage
+      eyebrow="Royal Sphere Giveaway"
+      title="This giveaway is not running right now."
+      subtitle={<>Two contests are open in its place, and both are free to enter.</>}
+      centered
+      narrow
+    >
+      <FBanner $tone="info" style={{ marginBottom: 24 }}>
+        <strong>The Royal Sphere Giveaway is paused.</strong> If you entered
+        while it was running, your entry is still on record — nothing has been
+        deleted, and we will contact entrants directly about any drawing that
+        was already under way.
+      </FBanner>
+
+      <FGrid $min="260px">
+        <FCard>
+          <FChip>Contest #1</FChip>
+          <h3 style={{ marginTop: 10 }}>Vote for your favourite board</h3>
+          <p>
+            Cast one vote. After entries close, 50 winners are drawn completely
+            at random from everyone who took part — each receives a free game board.
+          </p>
+          <p style={{ marginTop: 12 }}>
+            <Link href="/contests/vote" style={{ color: "var(--gold-light,#f0c040)", fontWeight: 600 }}>
+              Go to the ballot →
+            </Link>
+          </p>
+        </FCard>
+        <FCard>
+          <FChip>Contest #2</FChip>
+          <h3 style={{ marginTop: 10 }}>The invention challenge</h3>
+          <p>
+            Submit an original spherical game concept, or vote for the shortlisted
+            concepts other people have sent in.
+          </p>
+          <p style={{ marginTop: 12 }}>
+            <Link href="/contests" style={{ color: "var(--gold-light,#f0c040)", fontWeight: 600 }}>
+              See both contests →
+            </Link>
+          </p>
+        </FCard>
+      </FGrid>
     </FeaturePage>
   );
 }
