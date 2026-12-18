@@ -31,6 +31,11 @@ type Props = {
   onCellClick?: (cell: SphereCell) => void;
   // Viewer plays the side whose home rows are the high row numbers.
   flipped?: boolean;
+  // The board's own colours, so each title renders as the ball on its
+  // box rather than one shared default. See lib/games/shared/skins.ts.
+  darkSquare?: string;
+  lightSquare?: string;
+  seam?: string;
 };
 
 // Once dismissed, the "turn sideways" tip stays away.
@@ -62,6 +67,9 @@ export default function BoardViewToggle({
   legalDests,
   onCellClick,
   flipped,
+  darkSquare,
+  lightSquare,
+  seam,
 }: Props) {
   // null until the capability check has run on the client; the sphere
   // renders meanwhile, behind its own dynamic-import loading state.
@@ -118,6 +126,9 @@ export default function BoardViewToggle({
             legalDests={legalDests}
             onCellClick={onCellClick}
             flipped={flipped}
+            darkSquare={darkSquare}
+            lightSquare={lightSquare}
+            seam={seam}
           />
           <SphereHint className="sok-sphere-hint">
             Tap a piece, then a highlighted square. Drag to turn the

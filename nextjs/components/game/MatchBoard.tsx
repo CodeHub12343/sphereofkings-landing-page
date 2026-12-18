@@ -18,6 +18,7 @@ import {
   Square as SkinSquare,
 } from "./BoardSkin";
 import BoardViewToggle from "./BoardViewToggle";
+import { ROYAL_CHECKERS_SPHERE, IMPERIAL_KINGS_SPHERE } from "@/lib/games/shared/skins";
 import type { SpherePiece } from "./SphereBoardView";
 import ResignButton from "./ResignButton";
 import MatchChat from "./MatchChat";
@@ -399,6 +400,9 @@ function RcMatchBoard({
       legalDests={sphereLegalDests}
       onCellClick={(cell) => squareClick(cell.col, cell.row)}
       flipped={myColor === "black"}
+      lightSquare={ROYAL_CHECKERS_SPHERE.light}
+      darkSquare={ROYAL_CHECKERS_SPHERE.dark}
+      seam={ROYAL_CHECKERS_SPHERE.seam}
     >
     <BoardChrome>
       <svg viewBox={`0 0 ${boardW} ${boardH}`}>
@@ -543,6 +547,9 @@ function IkMatchBoard({
       legalDests={sphereLegalDests}
       onCellClick={(cell) => squareClick(cell.col, cell.row)}
       flipped={myColor === "black"}
+      lightSquare={IMPERIAL_KINGS_SPHERE.light}
+      darkSquare={IMPERIAL_KINGS_SPHERE.dark}
+      seam={IMPERIAL_KINGS_SPHERE.seam}
     >
     <BoardChrome>
       <svg viewBox={`0 0 ${boardW} ${boardH}`}>

@@ -240,6 +240,13 @@ function PieceOnSphere({
             <torusGeometry args={[r * 0.72, r * 0.06, 8, 32]} />
             <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.25} />
           </mesh>
+          {/* The steel rivet in the middle of the physical checker. It
+              also keeps a red piece legible on a red square, which the
+              board's own colours otherwise make hard. */}
+          <mesh position={[0, r * 0.12 + height + r * 0.01, 0]} raycast={noRaycast}>
+            <cylinderGeometry args={[r * 0.34, r * 0.34, r * 0.05, 24]} />
+            <meshStandardMaterial color="#e6eaf0" metalness={0.95} roughness={0.16} />
+          </mesh>
         </>
       )}
       {/* Generous invisible hit volume so thin chess pieces are easy to tap */}

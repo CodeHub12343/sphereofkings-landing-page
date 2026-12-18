@@ -105,3 +105,34 @@ export const MAZE_SKIN: Skin = {
   surfaceAlt: "#1b63ff", // the electric-blue glow
   sides: [{ id: "marble", name: "Marble", colour: "#cfd3d8", dark: "#73777d" }],
 };
+
+/* ===================== the two sphere game boards =================== *
+ *
+ * SphereBoardView renders the playable 3D board for Royal Checkers and
+ * Imperial Kings. Both used to share one ivory-and-onyx default, so
+ * Royal Checkers rendered as a chess sphere — nothing like the red and
+ * black ball on its own box. These are that box's colours.
+ * ==================================================================== */
+
+export interface BoardSphereSkin {
+  /** The pale square. */
+  light: string;
+  /** The dark square. */
+  dark: string;
+  /** The gold band where column 14 meets column 1. */
+  seam: string;
+}
+
+/** Royal Checkers™ — the red-and-black board on the box. */
+export const ROYAL_CHECKERS_SPHERE: BoardSphereSkin = {
+  light: "#c4222c",
+  dark: "#15110d",
+  seam: "#f0c040",
+};
+
+/** Imperial Kings™ — the black-and-ivory chess board on the box. */
+export const IMPERIAL_KINGS_SPHERE: BoardSphereSkin = {
+  light: "#efe7d4",
+  dark: "#1b1611",
+  seam: "#f0c040",
+};

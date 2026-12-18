@@ -25,6 +25,7 @@ import {
   Square as SkinSquare,
 } from "./BoardSkin";
 import BoardViewToggle from "./BoardViewToggle";
+import { IMPERIAL_KINGS_SPHERE } from "@/lib/games/shared/skins";
 import type { SpherePiece } from "./SphereBoardView";
 import PromotionPicker from "./PromotionPicker";
 import FirstTimeWelcome from "./FirstTimeWelcome";
@@ -273,6 +274,9 @@ export default function ImperialKingsBoard() {
         legalDests={sphereLegalDests}
         onCellClick={onSquareClick}
         flipped={humanColor === "black"}
+        lightSquare={IMPERIAL_KINGS_SPHERE.light}
+        darkSquare={IMPERIAL_KINGS_SPHERE.dark}
+        seam={IMPERIAL_KINGS_SPHERE.seam}
       >
       <BoardChrome>
         <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid meet"

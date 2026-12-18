@@ -34,6 +34,7 @@ import {
   Square as SkinSquare,
 } from "./BoardSkin";
 import BoardViewToggle from "./BoardViewToggle";
+import { ROYAL_CHECKERS_SPHERE } from "@/lib/games/shared/skins";
 import type { SpherePiece } from "./SphereBoardView";
 import FirstTimeWelcome from "./FirstTimeWelcome";
 import PostGameModal from "./PostGameModal";
@@ -324,6 +325,9 @@ export default function RoyalCheckersBoard() {
         legalDests={sphereLegalDests}
         onCellClick={onSquareClick}
         flipped={humanColor === "black"}
+        lightSquare={ROYAL_CHECKERS_SPHERE.light}
+        darkSquare={ROYAL_CHECKERS_SPHERE.dark}
+        seam={ROYAL_CHECKERS_SPHERE.seam}
       >
       <BoardChrome>
         <svg
