@@ -5,10 +5,13 @@ import Footer from "@/components/Footer";
 import { Wrap } from "@/components/shared";
 import SponsorDashboard from "@/components/sponsor/SponsorDashboard";
 import { getSponsorSession } from "@/lib/auth/sponsor-session";
+import SponsorBoards from "@/components/sponsor/SponsorBoards";
+import { ballot } from "@/lib/contests/config";
 import {
   CAMPAIGN_DAYS,
   COMMITMENTS,
   KICKSTARTER_LAUNCH_DATE,
+  SPONSOR_BOARD_COUNT,
   tier as tierOf,
 } from "@/lib/sponsorship";
 
@@ -54,6 +57,24 @@ export default async function SponsorPage() {
               brandAssets={row.brandAssets ?? {}}
               existingWebsite={row.businessWebsite}
             />
+
+            <div style={{ marginTop: 24 }}>
+              <SponsorBoards
+                boards={ballot().map((b) => ({
+                  id: b.boardId, name: b.name, tagline: b.tagline,
+                }))}
+                chosen={row.boardChoices ?? []}
+                count={SPONSOR_BOARD_COUNT}
+                shipped={row.boardFulfilment
+                  ? {
+                      recordedISO: row.boardFulfilment.recordedISO,
+                      carrier: row.boardFulfilment.carrier,
+                      tracking: row.boardFulfilment.tracking,
+                    }
+                  : undefined}
+                paid={row.state === "paid"}
+              />
+            </div>
           </Wrap>
         </section>
       </main>

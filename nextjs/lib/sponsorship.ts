@@ -37,6 +37,20 @@ export type SponsorshipTier = {
 
 export const KICKSTARTER_LAUNCH_DATE = "January 19, 2027";
 
+/**
+ * Game boards included with the Official Annual Sponsorship.
+ *
+ * Added 2026-12-17 on the owner's instruction: three boards of the
+ * sponsor's choice, IN ADDITION to everything the package already
+ * carried. No existing benefit was removed to make room for it.
+ *
+ * The sponsor picks them in the sponsor portal after payment; the
+ * choice is stored on the sponsorship row so fulfilment knows what to
+ * ship. Like every other physical item on this site, the boards follow
+ * a successful campaign and manufacturing — no date is promised.
+ */
+export const SPONSOR_BOARD_COUNT = 3;
+
 // The one live tier. The internal id stays "silver" to keep legacy rows
 // compatible. Everything the shopper sees is the $1,500 Official Annual
 // Sponsorship branding, price and benefits.
@@ -50,8 +64,9 @@ const ANNUAL: SponsorshipTier = {
   openEnrollment: true,
   tagline: "$1,500 / year · 12-month promotional partnership",
   summary:
-    "Become an official Sphere of Kings Game Boards sponsor for one flat $1,500 a year — about $4.11 a day. A 12-month promotional partnership: your logo and business on our website and sponsor directory, year-round social media and video promotion, and recognition through our January 19, 2027 Kickstarter campaign.",
+    "Become an official Sphere of Kings Game Boards sponsor for one flat $1,500 a year — about $4.11 a day. A 12-month promotional partnership: three game boards of your choice, your logo and business on our website and sponsor directory, year-round social media and video promotion, and recognition through our January 19, 2027 Kickstarter campaign.",
   highlights: [
+    "Three Sphere of Kings game boards of your choice",
     "Official sponsor recognition for a full 12 months",
     "Your logo, business description and clickable link on our website",
     "Listing in the official Sphere of Kings sponsor directory",
@@ -64,6 +79,7 @@ const ANNUAL: SponsorshipTier = {
     {
       heading: "What You Receive for $1,500 / Year",
       items: [
+        "Three Sphere of Kings game boards of your choice, yours to keep — select them in your sponsor portal after payment. Boards are manufactured and shipped after a successful Kickstarter campaign.",
         "Official Sponsor recognition as a supporter of Sphere of Kings Game Boards.",
         "Your business logo displayed on our official website and designated promotional materials.",
         "A dedicated business description introducing your products and services to our audience.",
@@ -79,6 +95,7 @@ const ANNUAL: SponsorshipTier = {
     {
       heading: "Proposed Annual Deliverables (Minimum Commitments)",
       items: [
+        "Game boards of your choice — 3.",
         "Website logo placement — 365 days.",
         "Business description and website link — 365 days.",
         "Promotional videos — 4 per year.",
@@ -124,6 +141,7 @@ const ANNUAL: SponsorshipTier = {
       heading: "Sponsorship Terms",
       items: [
         "Annual sponsorship: $1,500 USD · duration 12 months · approximately $4.11 per day.",
+        "The three included game boards are selected by the sponsor and shipped after a successful Kickstarter campaign and manufacturing. No delivery date is promised, and if the campaign does not fund the boards are not produced.",
         "Sponsorship is a promotional partnership, not an equity investment.",
         "Advertising reach, sales and campaign results are not guaranteed.",
         "Proposed deliverable quantities above are minimum commitments for the program; specific scheduling and content approvals are confirmed after payment.",

@@ -20,6 +20,20 @@ export default async function InfluencersHome() {
       title="Earn Sphere of Kings by creating"
       subtitle="Join the influencer program. Complete content assignments scaled to your audience, earn Creator Credits, and redeem them for real Sphere of Kings products shipped to your door."
     >
+      <div style={{
+        background: "rgba(201,162,39,.08)", border: "1px solid var(--gold,#c9a227)",
+        borderRadius: 8, padding: "12px 14px", marginBottom: 24,
+        color: "var(--text,#f5f0e8)", fontSize: 14, lineHeight: 1.6,
+      }}>
+        <strong>There is a second way in.</strong> The{" "}
+        <Link href="/influencers/boards" style={{ color: "var(--gold-light,#f0c040)" }}>
+          two-videos-one-board programme
+        </Link>{" "}
+        gives you a spherical board of your choice for two videos, with no follower
+        minimum. It runs alongside Creator Kingdom — your credits, tier and assignments
+        here are untouched, and you can do both.
+      </div>
+
       <section style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", marginBottom: 32 }}>
         {[
           ["1. Apply", "Register, connect your socials, accept the Creator Agreement."],
