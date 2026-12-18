@@ -58,6 +58,18 @@ export default function SponsorshipConfirmationEmail({
         Open my dashboard
       </Button>
 
+      <h2 style={H2}>Choose your three game boards</h2>
+      <p style={Lead}>
+        Your sponsorship includes <strong>three Sphere of Kings game boards of your
+        choice</strong>, yours to keep. Pick them in your dashboard whenever you like —
+        you can change your mind right up until they ship.
+      </p>
+      <p style={Muted}>
+        Boards are manufactured and shipped after a successful Kickstarter campaign, so we
+        are not giving you a delivery date yet. We will email you when yours are on
+        their way.
+      </p>
+
       <h2 style={H2}>What happens next</h2>
       <p style={Lead}>
         Our sponsorship coordinator will reach out within one business day to

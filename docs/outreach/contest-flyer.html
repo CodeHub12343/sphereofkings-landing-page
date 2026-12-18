@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sphere of Kings — The Ultimate Spherical Game Board Challenge (flyer)</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0a0a0a; color: #f5f0e8;
+    font-family: "Trebuchet MS", Helvetica, Arial, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet {
+    width: 210mm; height: 297mm; padding: 14mm 14mm 12mm;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(120% 70% at 50% -10%, #241c0d 0%, #0a0a0a 62%),
+      #0a0a0a;
+    position: relative; overflow: hidden;
+  }
+  .sheet::after {
+    content: ""; position: absolute; inset: 7mm;
+    border: 1px solid rgba(201,162,39,.35); pointer-events: none;
+  }
+
+  .brand {
+    text-align: center; letter-spacing: .34em; text-transform: uppercase;
+    font-size: 9pt; color: #c9a227; font-weight: 700; margin-bottom: 7mm;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 33pt; line-height: 1.04; text-align: center; margin: 0 0 4mm;
+    background: linear-gradient(180deg,#f7e39b,#c9a227);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub {
+    text-align: center; font-size: 12pt; color: #d8cdb6; margin: 0 0 8mm;
+    line-height: 1.45;
+  }
+
+  .two { display: flex; gap: 6mm; margin-bottom: 7mm; }
+  .card {
+    flex: 1; border: 1px solid rgba(201,162,39,.4); border-radius: 3mm;
+    padding: 6mm 6mm 6.5mm; background: rgba(201,162,39,.055);
+    display: flex; flex-direction: column;
+  }
+  .tag {
+    font-size: 8pt; letter-spacing: .2em; text-transform: uppercase;
+    color: #c9a227; margin-bottom: 2.5mm;
+  }
+  .card h2 {
+    font-family: Georgia, serif; font-size: 16pt; color: #f0c040;
+    margin: 0 0 3mm; line-height: 1.2;
+  }
+  .card p { font-size: 10pt; line-height: 1.5; color: #cdbfa6; margin: 0 0 3mm; }
+  .big {
+    font-family: Georgia, serif; font-size: 40pt; line-height: 1;
+    color: #f5f0e8; margin: auto 0 1mm;
+  }
+  .big small {
+    display: block; font-family: "Trebuchet MS", sans-serif; font-size: 9pt;
+    letter-spacing: .14em; text-transform: uppercase; color: #a89880; margin-top: 2mm;
+  }
+
+  .how {
+    border-top: 1px solid rgba(201,162,39,.3);
+    border-bottom: 1px solid rgba(201,162,39,.3);
+    padding: 5mm 0; margin-bottom: 6mm;
+  }
+  .how h3 {
+    font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+    color: #c9a227; margin: 0 0 3mm; text-align: center;
+  }
+  .steps { display: flex; gap: 5mm; }
+  .steps div { flex: 1; text-align: center; }
+  .steps b {
+    display: block; font-family: Georgia, serif; font-size: 13pt;
+    color: #f0c040; margin-bottom: 1.5mm;
+  }
+  .steps p { font-size: 9.5pt; line-height: 1.45; color: #cdbfa6; margin: 0; }
+
+  .fair {
+    text-align: center; font-size: 10.5pt; line-height: 1.55; color: #e6dcc6;
+    background: rgba(201,162,39,.09); border: 1px solid rgba(201,162,39,.35);
+    border-radius: 2.5mm; padding: 4.5mm 6mm; margin-bottom: 6mm;
+  }
+  .fair strong { color: #f0c040; }
+
+  .cta { margin-top: auto; text-align: center; }
+  .url {
+    font-family: Georgia, serif; font-size: 23pt; color: #f5f0e8;
+    letter-spacing: .01em; margin: 0 0 2mm;
+  }
+  .cta p { font-size: 10pt; color: #a89880; margin: 0 0 4mm; }
+  .slogan {
+    font-family: Georgia, serif; font-size: 13pt; color: #c9a227;
+    letter-spacing: .06em; margin: 0 0 5mm;
+  }
+  .fine {
+    font-size: 7.6pt; line-height: 1.5; color: #8a7c66; text-align: center;
+    border-top: 1px solid rgba(201,162,39,.22); padding-top: 3mm; margin: 0;
+  }
+</style>
+</head>
+<body>
+<section class="sheet">
+  <div class="brand">Sphere of Kings Game Boards</div>
+
+  <h1>The Ultimate Spherical<br>Game Board Challenge</h1>
+  <p class="sub">Two contests. Sixty winners. Free to enter,<br>and no purchase is necessary.</p>
+
+  <div class="two">
+    <div class="card">
+      <div class="tag">Contest One</div>
+      <h2>Vote for your favourite game board</h2>
+      <p>Explore every Sphere of Kings board and cast one vote for the one that deserves
+         to be crowned People&rsquo;s Choice Champion.</p>
+      <div class="big">50<small>free game boards</small></div>
+    </div>
+    <div class="card">
+      <div class="tag">Contest Two</div>
+      <h2>Invent the next Sphere of Kings</h2>
+      <p>Send us your own original spherical game idea. Winning concepts are designed,
+         engineered and 3D printed as real prototypes.</p>
+      <div class="big">10<small>inventions built free</small></div>
+    </div>
+  </div>
+
+  <div class="how">
+    <h3>How to take part</h3>
+    <div class="steps">
+      <div><b>1</b><p>Visit the website and choose a contest.</p></div>
+      <div><b>2</b><p>Vote for a board, or describe your invention.</p></div>
+      <div><b>3</b><p>Confirm your email — that is what makes it count.</p></div>
+    </div>
+  </div>
+
+  <div class="fair">
+    <strong>Everyone has the same chance.</strong> After entries close, the fifty board
+    winners are drawn <strong>completely at random from every eligible entrant</strong>.
+    Entering early does not help you, and neither does voting for the board that wins.
+  </div>
+
+  <div class="cta">
+    <p class="url">SphereOfKings.com</p>
+    <p>Entries close on the day our Kickstarter campaign ends.<br>
+       Winners are selected fifteen days later.</p>
+    <p class="slogan">Vote. Create. Win. Shape the future of gaming.</p>
+    <p class="fine">
+      No purchase necessary. Open to entrants aged 13 and over; an entrant under 18 needs a
+      parent or guardian&rsquo;s agreement. One entry per person per contest. Eligibility,
+      geographic restrictions, any shipping charges, prize fulfilment and all other terms are
+      governed by the official rules at SphereOfKings.com/contests/rules, which prevail over
+      anything on this sheet. Prize fulfilment depends on the campaign funding and on
+      manufacturing. Void where prohibited. Sphere of Kings Game Boards is a brand of
+      Creative Design Networks.
+    </p>
+  </div>
+</section>
+</body>
+</html>

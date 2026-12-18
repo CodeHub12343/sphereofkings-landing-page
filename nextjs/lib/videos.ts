@@ -1,5 +1,6 @@
 export type VideoChapter =
   | "trailer"
+  | "contest"
   | "gameplay"
   | "instructions"
   | "behind-the-scenes";
@@ -28,7 +29,38 @@ export const TRAILER_SRC =
 const TRAILER_SRC_OCT13 =
   "https://res.cloudinary.com/dctvil2gu/video/upload/v1791922144/WhatsApp_Video_2026-10-13_at_7.03.01_PM_itshl0.mp4";
 
+/**
+ * The contest promotional video, supplied by the owner 2026-12-17.
+ *
+ * Served from public/ like sok-kickstarter-video.mp4. At 9 MB it is
+ * small enough for that; if more videos follow, move them to the
+ * Cloudinary account the trailers already use rather than growing the
+ * repository.
+ *
+ * ONE THING TO SETTLE BEFORE THIS IS ADVERTISED WIDELY (Q2): the
+ * promotional script supplied with the video states the superseded
+ * "first 50 eligible voters" mechanic, while the official rules say the
+ * fifty winners are drawn at random from every eligible entrant. The
+ * pages that show the video carry a line naming the rules as the
+ * governing document, so nobody is misled on the site — but the video's
+ * own narration is the thing to correct.
+ */
+export const CONTEST_VIDEO_SRC: string | undefined = "/videos/contest-challenge.mp4";
+
 export const VIDEOS: VideoEntry[] = [
+  {
+    id: "contest-challenge",
+    chapter: "contest",
+    title: "The Ultimate Spherical Game Board Challenge",
+    description:
+      "Two contests, sixty winners: vote for the board that deserves the crown, or invent " +
+      "a spherical game and have it built. Free to enter, no purchase necessary.",
+    src: CONTEST_VIDEO_SRC,
+    // A new-logo image at roughly 16:9. The previous poster still
+    // carried the retired "7 IN 1" lockup, which sat oddly beside the
+    // Game Boards rebrand on the contest card.
+    poster: "/images/products/new-complete-7in1-game.jpg",
+  },
   {
     id: "trailer-october-20",
     chapter: "trailer",
@@ -93,6 +125,7 @@ export const VIDEOS: VideoEntry[] = [
 
 export const CHAPTER_LABEL: Record<VideoChapter, string> = {
   trailer: "Trailer",
+  contest: "The Challenge",
   gameplay: "Gameplay",
   instructions: "Instructions",
   "behind-the-scenes": "Behind the scenes",
@@ -103,6 +136,7 @@ export const CHAPTER_TONE: Record<
   "gold" | "crim" | "royal" | "muted"
 > = {
   trailer: "gold",
+  contest: "gold",
   gameplay: "crim",
   instructions: "royal",
   "behind-the-scenes": "muted",

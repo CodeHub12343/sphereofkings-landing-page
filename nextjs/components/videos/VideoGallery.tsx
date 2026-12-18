@@ -344,6 +344,7 @@ export default function VideoGallery() {
     return {
       all: rest.length,
       trailer: rest.filter((v) => v.chapter === "trailer").length,
+      contest: rest.filter((v) => v.chapter === "contest").length,
       gameplay: rest.filter((v) => v.chapter === "gameplay").length,
       instructions: rest.filter((v) => v.chapter === "instructions").length,
       "behind-the-scenes": rest.filter(
@@ -446,6 +447,9 @@ export default function VideoGallery() {
       <Filters role="group" aria-label="Filter videos by chapter">
         <F $on={filter === "all"} onClick={() => setFilter("all")}>
           All <span className="count">{counts.all}</span>
+        </F>
+        <F $on={filter === "contest"} onClick={() => setFilter("contest")}>
+          The Challenge <span className="count">{counts.contest}</span>
         </F>
         <F
           $on={filter === "gameplay"}

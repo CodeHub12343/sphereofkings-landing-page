@@ -43,12 +43,23 @@ export default function AdminEmailsPage() {
         <Head>
           <h1>Email templates</h1>
           <p>
-            Four templates ready to pass to your email provider: launch
+            Templates ready to pass to your email provider: launch
             announcement, order confirmation, dispatch notice, affiliate
-            payout statement. Table-based with inline styles so Outlook,
+            payout statement, sponsorship outreach and the educational
+            outreach letter. Table-based with inline styles so Outlook,
             Gmail, Apple Mail and Yahoo all render them the same. Use{" "}
             <code>renderToStaticMarkup</code> (or React Email) on the
             server to produce the HTML the provider sends.
+          </p>
+          <p style={{ marginTop: 10 }}>
+            <strong style={{ color: "#e0a94a" }}>
+              The educational outreach letter is never broadcast.
+            </strong>{" "}
+            It is addressed to organisations you choose, one at a time, and the
+            broadcast button refuses it. The 516-contact educational list is a
+            campaign you run deliberately from your own mail client or provider
+            — nothing in this application sends to it, on a schedule or
+            otherwise.
           </p>
         </Head>
         <EmailPreview />

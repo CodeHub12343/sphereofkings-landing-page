@@ -61,3 +61,11 @@ SOK_INTERNAL_NOTES_PRIVATE/
 # shared. The decisions drawn from it live in
 # SPHERE_OF_KINGS_CLIENT_REQUIREMENTS.md instead.
 chat*.md
+
+# Two promotional masters that cannot go in git: 150 MB and 46 MB.
+# GitHub refuses any file over 100 MB outright and warns above 50 MB,
+# and a binary that large is in every clone for ever. Host them on a
+# CDN or Vercel Blob and point lib/videos.ts at the URL. The smaller
+# renders, and the contest video the site actually embeds, are tracked.
+nextjs/public/videos/sok-kickstarter-video.mp4
+nextjs/public/videos/sok-kickstarter-promo-2026.mp4

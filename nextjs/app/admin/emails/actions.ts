@@ -10,6 +10,7 @@ import DispatchNotice from "@/components/emails/DispatchNotice";
 import AffiliatePayoutStatement from "@/components/emails/AffiliatePayoutStatement";
 import SponsorshipPitch from "@/components/emails/SponsorshipPitch";
 import SponsorshipInvite from "@/components/emails/SponsorshipInvite";
+import EducationalOutreach from "@/components/emails/EducationalOutreach";
 
 export type EmailTemplate =
   | "launch"
@@ -17,7 +18,8 @@ export type EmailTemplate =
   | "dispatch"
   | "payout"
   | "sponsorship-pitch"
-  | "sponsorship-invite";
+  | "sponsorship-invite"
+  | "educational-outreach";
 
 export type SendTestResult =
   | { ok: true; id: string; to: string }
@@ -32,6 +34,8 @@ const SUBJECTS: Record<EmailTemplate, string> = {
     "[TEST] James Scott Bowser · SOK massive Kickstarter campaign!",
   "sponsorship-invite":
     "[TEST] Partnership & Sponsorship Opportunity — Sphere of Kings · Starting at $1,000",
+  "educational-outreach":
+    "[TEST] What if your students invented the next revolutionary board game?",
 };
 
 /** Live subjects (no [TEST] prefix) used by sendLiveEmailAction. */
@@ -44,7 +48,20 @@ const LIVE_SUBJECTS: Record<EmailTemplate, string> = {
     "James Scott Bowser · SOK massive Kickstarter campaign!",
   "sponsorship-invite":
     "Partnership & Sponsorship Opportunity — Sphere of Kings · Starting at $1,000",
+  "educational-outreach":
+    "What if your students invented the next revolutionary board game?",
 };
+
+/**
+ * Templates that must never go to the subscriber list.
+ *
+ * The educational outreach letter is addressed to named organisations
+ * an operator chooses, not to people who signed up for product news.
+ * Broadcasting it to consented subscribers would be the wrong message
+ * to the wrong audience, so the broadcast path refuses it outright
+ * rather than relying on an operator not to pick it.
+ */
+const NEVER_BROADCAST: EmailTemplate[] = ["educational-outreach"];
 
 export async function sendTestEmailAction(
   template: EmailTemplate,
@@ -98,6 +115,15 @@ export async function broadcastTemplateToConsentedAction(
 ): Promise<BroadcastTemplateResult> {
   const subject = LIVE_SUBJECTS[template];
   if (!subject) return { ok: false, error: "Unknown template." };
+  if (NEVER_BROADCAST.includes(template)) {
+    return {
+      ok: false,
+      error:
+        "This template is not for the subscriber list. The educational outreach letter " +
+        "goes to organisations you choose, one at a time — send it from your own mail " +
+        "client, or use the test-send box to reach a single named address.",
+    };
+  }
 
   const { listSubscribers } = await import("@/lib/store/subscribers-store");
   const subs = await listSubscribers().catch(() => []);
@@ -183,6 +209,10 @@ export async function sendLiveEmailAction(
 
 function sampleFor(template: EmailTemplate) {
   switch (template) {
+    case "educational-outreach":
+      return createElement(EducationalOutreach, {
+        siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sphereofkings.com",
+      });
     case "sponsorship-invite":
       return createElement(SponsorshipInvite, {});
     case "sponsorship-pitch":
