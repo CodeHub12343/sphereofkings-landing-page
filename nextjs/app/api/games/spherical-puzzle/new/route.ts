@@ -37,9 +37,18 @@ export async function GET(req: Request) {
     );
   }
 
-  // The daily rotates through the available designs so everyone builds
-  // the same picture on the same day; practice lets you choose.
-  let design = available[dailyDesignIndex(new Date(), available.length)];
+  // The daily rotates through the PRODUCT artwork so everyone builds the
+  // same picture on the same day; practice lets you choose.
+  //
+  // The code-drawn patterns are stand-ins until that artwork lands, not
+  // product designs, so they stay out of the rotation. Including them
+  // meant the daily could open on Night Sphere — a near-black star field
+  // whose pieces are hard to tell apart — simply because of the date.
+  // With no artwork installed the daily now shows the default sphere.
+  const rotation = available.filter((d) => d.kind === "artwork");
+  let design = rotation.length > 0
+    ? rotation[dailyDesignIndex(new Date(), rotation.length)]
+    : available.find((d) => d.slug === DEFAULT_DESIGN_SLUG) ?? available[0];
   if (mode === "practice") {
     const asked = url.searchParams.get("design");
     const chosen = asked ? await resolveDesign(asked) : null;
