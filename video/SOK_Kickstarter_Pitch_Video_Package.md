@@ -281,7 +281,7 @@ be legible at phone size — minimum 42px at 1080p.
 **Need:**
 - [ ] **Founder piece to camera** (beat 5) — blocking, nothing else substitutes
 - [ ] **Real numbers** for beat 6 — prototypes, playtesters, manufacturing status
-- [ ] Licensed music bed, ~3:20 (or ~2:35 if the runtime is trimmed)
+- [ ] Licensed music bed, ~3:25 (or ~2:40 if the runtime is trimmed)
 - [ ] VO recording
 - [ ] Captions / SRT
 
@@ -293,134 +293,124 @@ be legible at phone size — minimum 42px at 1080p.
 
 ## What the assembled cut actually contains
 
-`nextjs/public/videos/sok-kickstarter-promo-2026.mp4` - **3:20, 1920x1080, 30fps, 58 MB,
+`nextjs/public/videos/sok-kickstarter-promo-2026.mp4` - **3:25, 1920x1080, 30fps, 77 MB,
 -16.3 LUFS, -1.4 dBTP, clean decode.**
 
-**35 shots: 25 motion-graphic cards and 10 footage or render shots.** No frame of the old
-5-minute catalog video survives; `KS5` and `CARDS` are gone from the `SRC` map in `build.js`
-so a later edit cannot reintroduce them.
+**36 shots: 12 Three.js renders, 21 motion-graphic cards, 3 pieces of footage.** No frame of
+the old 5-minute catalog video survives, and the three earlier renders are gone from the `SRC`
+map in `build.js` along with it.
 
-### Runtime is the open question
+### The 3D is now the backbone
 
-At **3:20 this is long for a Kickstarter hero slot**, where 2:00-2:30 converts best. Every
-shot earns its place on its own, but the cut as a whole now says more than a first-time
-visitor will sit through. The fastest 50 seconds to recover, in the order I would cut them:
+Nine scenes are built and shot in `video/render/scenes3d.html`: a studio stage, a keyframed
+camera rig and, for the burst, real rigid-body physics. **Six of the seven games now have a
+render of their own**; only Takeover still runs on a card, for want of a model.
+
+| Render | Carries | What it replaced |
+|---|---|---|
+| chessHero | 4 shots: the open, the reveal, Imperial Kings, the closing date | the old 12s chess render |
+| checkersHero | Royal Checkers | the old checkers render |
+| assemble | *"what happens when the board wraps all the way around?"* | the old exploded render |
+| burst | *"nowhere to hide"* - **Rapier physics** | the old exploded render |
+| risk | Risk It All | frame-escape card |
+| strateo | Strateosphere | magazine-cover card |
+| maze | Marble Maze | zoom-portal card |
+| canvas | Canvas Sphere | paper-cutout card |
+| mind | MindSphere Quest - **a new beat** | - |
+
+Only **one new voiceover line** was written (48, MindSphere Quest). The four replaced cards
+hand their existing lines straight to the renders, so every claim is identical and only the
+picture changed. That is why the cut grew by about seven seconds rather than a minute.
+
+Review reel, each scene labelled on screen: `video/SOK_3D_Scene_Reel.mp4` (66s).
+
+### Which of the five tools in the reference are actually in use
+
+The reference (a TikTok listing five free 3D repos) names Three.js, Blender, a 3D-Animator
+skill, Ammo.js and FFmpeg. Three are real here:
+
+| Tool | Status |
+|---|---|
+| Three.js | **In use** - 0.186.1, the whole scene system |
+| FFmpeg | **In use** - 9.1, every encode |
+| Ammo.js | **Substituted with Rapier 0.12.** Ammo is a 2015 Emscripten port of Bullet and is not a dependency here; Rapier is current, deterministic and already installed |
+| Blender | Not installed - a ~3 GB install against 4.8 GB free |
+| 3D-Animator skill | Not present, and it is for humanoid rigs, motion capture and lip sync |
+
+### Runtime is still the open question
+
+At **3:25 this is long for a Kickstarter hero slot**, where 2:00-2:30 converts best. The
+fastest 50 seconds to recover, in the order I would cut them:
 
 | Cut | Saves | What is lost |
 |---|---|---|
-| annotated diagram (0:44, 9.0s) | 9s | the parts breakdown - better on the campaign page than in the film |
-| checklist tally (1:06, 10.1s) | 10s | the enumeration; the mode names still appear on five other cards |
-| piece sets (2:20, 7.3s) | 7s | a second craft beat after the diagram already made the point |
-| magazine cover (1:38, 7.1s) | 7s | Strateosphere's own beat; it survives on the deck card |
+| annotated diagram (0:45, 9.0s) | 9s | the parts breakdown - better on the page than in the film |
+| checklist tally (1:07, 10.1s) | 10s | the enumeration; six games now have a render that names them |
+| piece sets (2:25, 7.3s) | 7s | a second craft beat after the diagram made the point |
 | split compare (1:00, 7.0s) | 7s | restates the hook |
-| liquid glass (2:55, 6.8s) | 7s | $750 Imperial; the prompt bar still carries that price |
+| liquid glass (3:00, 6.8s) | 7s | $750 Imperial; the prompt bar still carries that price |
+| the whole range (2:03, 6.2s) | 6s | the boxed sets; the renders now cover the same products |
 
-Cutting all six gives **2:33** without touching a claim that is not made somewhere else.
-I have left them in because you asked for all fifteen, but this is the decision to make
-before the campaign goes live.
-
-### The three scene sets
-
-| Set | File | Cards | Reference effects |
-|---|---|---|---|
-| I | `scenes/scenes.html` | 8 | house style: statement, smash, checklist, price, compare, modes, counter, tiers |
-| II | `scenes/scenes2.html` | 10 | image-composited: wall, morph, diagram, carousel, pieces, roadmap, masked type, fan, sweep, build |
-| III | `scenes/scenes3.html` | 15 | the named effects from your three TikTok references |
-
-Review reels, each labelled on screen: `video/SOK_Scene_Style_Reel.mp4` (set I),
-`SOK_Scene_Style_Reel_II.mp4` (set II), `SOK_Scene_Style_Reel_III.mp4` (set III).
-
-### Set III and the reference effects
-
-Your three references are effect catalogues from three creators - @tenfoldmarc (19 effects),
-@jesseeisenbart (18) and @justyn.ai (18), all vertical TikTok. Between them they name the
-vocabulary. Twenty of those effects are carried across the fifteen set-III cards:
-
-| Card | Effects | Images used |
-|---|---|---|
-| kinetic hook | kinetic hook, giant captions | type only |
-| checklist tally | checklist tally, checklist pop | type only |
-| frame escape | frame escape, frame break | Risk It All set, earth sphere |
-| zoom portal | zoom portal, zoom through cut | Marble Maze set and sphere |
-| phone mockup | phone mockup, video card | app founder card |
-| magazine cover | magazine cover | Strateosphere set |
-| headline storm | headline storm | chess sphere inset |
-| paper cutout | paper cutout, word pile | Canvas Sphere set |
-| orbit | orbit, icon strike | Takeover set |
-| growth curve | growth curve | type only |
-| storyboard deck | storyboard deck, gravity drop | all five boxed sets |
-| liquid glass | liquid glass | Imperial $750 card |
-| prompt bar | prompt bar, chat takeover | Patron and Imperial cards |
-| digital zoom | digital zoom, snap zoom | earth puzzle sphere |
-| title card | blackout, title card, film look | Tournament Series card |
-
-**Tournament Series is back.** It was the one claim dropped from the previous cut for lack of
-an asset; `card-tournament.webp` restores it, and it opens the closing title card.
-
-### Eight earlier cards retired
-
-Each is superseded by a set-III card that makes the same claim better, so nothing is said twice:
-
-| Retired | Superseded by |
-|---|---|
-| stat counter, mode strip | checklist tally (counts *and* names all seven) |
-| product wall, orbit carousel | storyboard deck |
-| campaign roadmap | growth curve |
-| pledge fan, tier ladder | prompt bar |
-| image-filled type | title card |
+Cutting all six gives **2:39** without touching a claim made nowhere else.
 
 ### The timeline
 
 | # | In | Len | Source | Kind |
 |---|---|---|---|---|
-| 01 | 0:00 | 3.7s | 3D render (chess) | slow push |
+| 01 | 0:00 | 3.7s | **render** chessHero | hero orbit |
 | 02 | 0:03 | 3.0s | card | statement |
 | 03 | 0:06 | 6.9s | attached clip, desaturated, 1.3x | creep |
-| 04 | 0:12 | 5.2s | 3D exploded | pull-out |
+| 04 | 0:12 | 5.2s | **render** assemble | pieces fly in and seat |
 | 05 | 0:17 | 3.4s | card | display smash |
 | 06 | 0:21 | 4.1s | card | flat to sphere |
-| 07 | 0:24 | 2.7s | 3D render (chess) | fast push |
-| 08 | 0:27 | 6.2s | card | **kinetic hook** |
-| 09 | 0:33 | 7.5s | commercial clip | slow push |
-| 10 | 0:40 | 4.3s | card | feature checklist |
-| 11 | 0:44 | 9.0s | card | annotated diagram |
-| 12 | 0:53 | 6.8s | 3D exploded | slow push |
+| 07 | 0:24 | 2.7s | **render** chessHero | the reveal |
+| 08 | 0:27 | 6.2s | card | kinetic hook |
+| 09 | 0:33 | 8.4s | commercial clip | slow push |
+| 10 | 0:41 | 4.3s | card | feature checklist |
+| 11 | 0:45 | 9.0s | card | annotated diagram |
+| 12 | 0:54 | 6.8s | **render** burst - *Rapier physics* | pieces thrown, tumbling, landing |
 | 13 | 1:00 | 7.0s | card | split compare |
-| 14 | 1:06 | 10.1s | card | **checklist tally** |
-| 15 | 1:16 | 5.5s | 3D render (chess) | drift up |
-| 16 | 1:21 | 5.5s | 3D render (checkers) | slow push |
-| 17 | 1:27 | 5.5s | card | **frame escape** |
-| 18 | 1:32 | 6.2s | card | **orbit** |
-| 19 | 1:38 | 7.1s | card | **magazine cover** |
-| 20 | 1:45 | 6.6s | card | **zoom portal** |
-| 21 | 1:51 | 6.2s | card | **paper cutout** |
-| 22 | 1:57 | 6.2s | card | **storyboard deck** |
-| 23 | 2:03 | 6.6s | card | photo morph |
-| 24 | 2:09 | 6.4s | card | **digital zoom** |
-| 25 | 2:15 | 4.5s | card | three-step build |
-| 26 | 2:20 | 7.3s | card | piece sets |
-| 27 | 2:27 | 4.3s | people playing | creep |
-| 28 | 2:31 | 6.8s | card | **headline storm** |
-| 29 | 2:38 | 6.6s | card | **growth curve** |
-| 30 | 2:44 | 7.3s | card | **phone mockup** |
-| 31 | 2:51 | 3.9s | card | price callout |
-| 32 | 2:55 | 6.8s | card | **liquid glass** |
-| 33 | 3:01 | 9.0s | card | **prompt bar** |
-| 34 | 3:10 | 6.3s | 3D render (chess) | slow push |
-| 35 | 3:16 | 3.9s | card | **title card** |
+| 14 | 1:07 | 10.1s | card | checklist tally |
+| 15 | 1:17 | 5.5s | **render** chessHero | Imperial Kings |
+| 16 | 1:22 | 5.5s | **render** checkersHero | Royal Checkers |
+| 17 | 1:27 | 5.1s | **render** risk | Risk It All |
+| 18 | 1:32 | 6.2s | card | Takeover - orbit |
+| 19 | 1:38 | 6.8s | **render** strateo | Strateosphere |
+| 20 | 1:44 | 6.2s | **render** maze | Marble Maze |
+| 21 | 1:50 | 7.3s | **render** mind | MindSphere Quest |
+| 22 | 1:57 | 5.8s | **render** canvas | Canvas Sphere |
+| 23 | 2:03 | 6.2s | card | storyboard deck |
+| 24 | 2:09 | 6.6s | card | photo morph |
+| 25 | 2:15 | 6.4s | card | digital zoom |
+| 26 | 2:21 | 4.5s | card | three-step build |
+| 27 | 2:25 | 7.3s | card | piece sets |
+| 28 | 2:32 | 4.3s | people playing | creep |
+| 29 | 2:37 | 6.8s | card | headline storm |
+| 30 | 2:43 | 6.6s | card | growth curve |
+| 31 | 2:50 | 7.3s | card | phone mockup |
+| 32 | 2:57 | 3.9s | card | price callout |
+| 33 | 3:00 | 6.8s | card | liquid glass |
+| 34 | 3:07 | 9.0s | card | prompt bar |
+| 35 | 3:16 | 6.3s | **render** chessHero | the ask |
+| 36 | 3:22 | 3.9s | card | title card |
 
-**Pacing.** Total dead air 34% of runtime, longest single gap 1.77s. Every gap is a narration
+**Pacing.** Total dead air 33% of runtime, longest single gap 1.77s. Every gap is a narration
 breath; there are no holes. The music bed will fill them.
+
+**One knowing compromise:** chessHero carries four shots (01, 07, 15, 35). It is rendered at
+14s rather than its authored 8s so the slices stop colliding, but shots 01 and 35 still draw on
+overlapping stretches of it. They sit more than three minutes apart, so the repeat is not
+visible in play - but if you re-cut, do not move them closer together.
 
 ### Price claims are tied to what is visible
 
-Every price on screen appears on a card that states what it buys, and the card art itself
-corroborates it: the prompt bar shows $10 Early Access, $79 Game Board, $300 Patron and $750
-Imperial, each above its own product still; the Patron card reads $300, the Imperial card reads
-$750 and "limited to only 10 backers", and the liquid-glass card states the same. A price
-caption over the wrong product is the kind of error backers screenshot and post in comments -
-two earlier cuts had exactly that fault ("$179 complete set" over the 20-Pack, which is $1,719)
-and were corrected. **If you re-order shots, re-check this.**
+Every price on screen appears on a card that states what it buys, and the card art corroborates
+it: the prompt bar shows $10 Early Access, $79 Game Board, $300 Patron and $750 Imperial, each
+above its own product still; the Patron card reads $300, the Imperial card reads $750 and
+"limited to only 10 backers". A price caption over the wrong product is the kind of error
+backers screenshot into the comments - two earlier cuts had exactly that fault ("$179 complete
+set" over the 20-Pack, which is $1,719) and were corrected. **If you re-order shots, re-check
+this.**
 
 ### To finish it
 
@@ -429,7 +419,7 @@ and were corrected. **If you re-order shots, re-check this.**
    voice, but a real person is still the stronger choice for a crowdfunding page.
 3. **Add a licensed music bed** and duck it ~8dB under the VO.
 4. **Add the founder beat.** The cut still has no human voice of ownership; nothing in the
-   asset set substitutes for it. Around 2:27, next to the table shot, is where it belongs.
+   asset set substitutes for it. Around 2:32, next to the table shot, is where it belongs.
 5. Burn in captions.
 
 ### Rebuilding it
@@ -437,38 +427,43 @@ and were corrected. **If you re-order shots, re-check this.**
 ```
 python gen_vo_new.py en-US-AndrewNeural -4% -2Hz   # generates ONLY lines not already on disk
 bash proc_vo.sh <ffmpeg>                           # broadcast VO chain -> vo_proc/
-SCENE_FILE=scenes3.html node ../scenes/capture_scenes.js [a,comma,list]
+SCENE_FILE=scenes3d.html node render/capture3d.js [a,comma,list]   # the Three.js scenes
+SCENE_FILE=scenes3.html node scenes/capture_scenes.js [a,comma,list] # the cards
 node build.js                                      # re-times every shot, applies motion + text
 node assemble.js                                   # transitions, VO placement, master encode
 ```
 
 **Everything re-times itself.** `build.js` sets each shot to `its voiceover line + 0.8s`, pulls
-the in-point earlier when a source clip is too short, and scales the on-screen text cues to
-match. Each card is a pure function of time, so `scenes/scene_durs.json` gives it a target
-runtime and `capture_scenes.js` time-scales the whole animation to fit rather than trimming it.
-Current scales run 0.69x to 1.55x.
+the in-point earlier when a source is too short, and scales the on-screen text cues to match.
+Cards and renders alike are pure functions of time, so a durations file gives each a target
+runtime and the capture script time-scales the whole animation to fit rather than trimming it.
 
-Two cards are deliberately stretched past the usual clamp because their lines earn the length:
-the **checklist tally** at 10.10s (0.69x) names all seven games, and the **prompt bar** at 9.00s
-(0.78x) names all four tiers. Stretching the card was the right call; trimming the claim was not.
+Two scenes are deliberately stretched past the usual clamp because their lines earn the length:
+the **checklist tally** at 10.10s names all seven games, and the **prompt bar** at 9.00s names
+all four tiers. Stretching was the right call; trimming the claim was not.
+
+Four renders are **sliced** rather than fitted - chessHero, checkersHero, burst and assemble
+are rendered long and cut into shots, so they are listed in `render/scene3d_durs.json` at
+14 / 11 / 11 / 9 seconds. The other five are fitted to their own line.
 
 **Use `gen_vo_new.py`, not `gen_vo.py`, for an incremental change.** Regenerating an unchanged
-line produces audio of a slightly different length, which shifts that card's fitted runtime and
-forces a pointless re-render. The incremental script leaves existing lines byte-for-byte alone
-and merges only the new word timings.
+line produces audio of a slightly different length, which shifts that shot's fitted runtime and
+forces a pointless re-render. The incremental script leaves existing lines byte-for-byte alone.
 
-### A note on the render pipeline
+### Notes on the render pipeline
 
-`capture_scenes.js` pipes frames straight from the browser into ffmpeg; they are never written
-to disk. The earlier version wrote 1080p PNGs at ~1.8 MB a frame, which cost ~300 MB a scene and
-**filled the drive twice mid-render**. If you change it, keep the pipe.
+- **Frames are piped straight into ffmpeg and never written to disk.** The earlier version wrote
+  1080p PNGs at ~1.8 MB a frame, cost ~300 MB a scene and **filled the drive twice mid-render.**
+  If you change the capture scripts, keep the pipe.
+- **A render already contains its own camera move.** Shots that use one are marked `r3d` in the
+  shot table, which skips the zoompan; without it the motion doubles.
+- Headless WebGL needs `--use-gl=angle --use-angle=d3d11 --enable-unsafe-swiftshader`.
 
-Other voices worth trying (all verified working): `en-US-GuyNeural` (passion, trailer-style),
-`en-US-ChristopherNeural` (authority, documentary), `en-US-BrianNeural` (casual, sincere),
-`en-GB-OliverNeural` (British). Pass one as the first argument.
+Other voices worth trying (all verified working): `en-US-GuyNeural` (trailer), 
+`en-US-ChristopherNeural` (documentary), `en-US-BrianNeural` (casual), `en-GB-OliverNeural`.
 
-Edit the `T` table in `build.js` to change any shot's source, in-point, camera move or text.
-Line text lives in `vo_lines.json`; card layout lives in the three `scenes*.html` files.
+Edit the `T` table in `build.js` to change any shot. Line text lives in `vo_lines.json`; card
+layout in the three `scenes*.html` files; the 3D scenes in `render/scenes3d.html`.
 
 ---
 

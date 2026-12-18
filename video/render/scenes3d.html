@@ -928,13 +928,13 @@ define('maze', 7.5, () => {
 });
 
 /* ---- 6. Risk It All: the globe is claimed, territory by territory ------- */
-define('risk', 8.0, () => {
+define('risk', 6.4, () => {
   const P = riskGlobe();
   stage.add(P.root);
   const order = P.markers.map((m, i) => ({ m, t0: 0.16 + (i / P.markers.length) * 0.56 }));
   return {
     frame(t) {
-      const p = cl(t / 8.0);
+      const p = cl(t / 6.4);
       P.body.rotation.y = -p * Math.PI * 1.25;
       for (const { m, t0 } of order) {
         const u = cl((p - t0) / 0.10);
@@ -949,10 +949,10 @@ define('risk', 8.0, () => {
       rimCool.intensity = 0.7 + p * 0.5;
       renderer.toneMappingExposure = 1.16 + Math.max(0, 0.2 - p) * 1.2;
       shots(t, [
-        { len: 2.1, fn: u => orbit(u, { az0: 160, az1: 104, el0: -6, el1: 10, d0: 18.6, d1: 12.2, fov0: 36, fov1: 31, ease: 'out' }) },
-        { len: 2.4, fn: u => orbit(u, { az0: 104, az1: 18, el0: 10, el1: 22, d0: 12.2, d1: 10.4, ease: 'inout' }) },
-        { len: 2.0, fn: u => orbit(u, { az0: 18, az1: -56, el0: 22, el1: 6, d0: 10.4, d1: 8.0, fov0: 31, fov1: 27, ease: 'inout' }) },
-        { len: 1.5, fn: u => orbit(u, { az0: -56, az1: -112, el0: 6, el1: 18, d0: 8.0, d1: 15.4, fov0: 27, fov1: 34, ease: 'out' }) },
+        { len: 1.68, fn: u => orbit(u, { az0: 160, az1: 104, el0: -6, el1: 10, d0: 18.6, d1: 12.2, fov0: 36, fov1: 31, ease: 'out' }) },
+        { len: 1.92, fn: u => orbit(u, { az0: 104, az1: 18, el0: 10, el1: 22, d0: 12.2, d1: 10.4, ease: 'inout' }) },
+        { len: 1.60, fn: u => orbit(u, { az0: 18, az1: -56, el0: 22, el1: 6, d0: 10.4, d1: 8.0, fov0: 31, fov1: 27, ease: 'inout' }) },
+        { len: 1.20, fn: u => orbit(u, { az0: -56, az1: -112, el0: 6, el1: 18, d0: 8.0, d1: 15.4, fov0: 27, fov1: 34, ease: 'out' }) },
       ]);
     },
     dispose() { stage.remove(P.root); resetLights(); }
