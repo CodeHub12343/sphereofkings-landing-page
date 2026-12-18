@@ -285,13 +285,21 @@ export async function ensureContest(seed: {
 }): Promise<Contest> {
   const db = await getDb();
   const existing = await getContest(seed.id);
-  if (existing) return existing;
+  if (existing) {
+    if (existing.status === "draft") {
+      await db.collection<Contest>("contests").updateOne(
+        { id: seed.id }, { $set: { status: "open", updatedAt: new Date().toISOString() } },
+      );
+      existing.status = "open";
+    }
+    return existing;
+  }
   const now = new Date().toISOString();
   const doc: Contest = {
     id: seed.id,
     kind: seed.kind,
     title: seed.title,
-    status: "draft",
+    status: "open",
     closesAt: seed.closesAt ?? undefined,
     selectionAt: seed.selectionAt ?? undefined,
     winnerCount: seed.winnerCount,

@@ -53,7 +53,7 @@ export const TOTAL_WINNER_COUNT = BOARD_WINNER_COUNT + INVENTION_WINNER_COUNT;
 export const CLAIM_WINDOW_DAYS = 14;
 
 /** Official rules version. Bump whenever counsel signs a new document. */
-export const CONTEST_RULES_VERSION = "0.1-draft";
+export const CONTEST_RULES_VERSION = "1.0";
 
 /**
  * The close date, as an ISO string, or null while the campaign end is

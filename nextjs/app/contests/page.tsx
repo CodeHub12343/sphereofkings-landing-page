@@ -63,12 +63,6 @@ export default async function ContestsHubPage() {
       {/* Partner links land here; the visit is counted once per browser. */}
       <Suspense fallback={null}><PartnerRefTracker /></Suspense>
 
-      <FBanner $tone="info" style={{ marginBottom: 28 }}>
-        <strong>Official rules are being finalised.</strong> Entries open once the
-        rules for both contests have been reviewed and published. Nothing on this
-        page is a final commitment of eligibility, prize fulfilment or dates.
-      </FBanner>
-
       <section style={{ marginBottom: 40 }}>
         <FSectionTitle>Time remaining</FSectionTitle>
         <ContestCountdown closesAt={closes} />

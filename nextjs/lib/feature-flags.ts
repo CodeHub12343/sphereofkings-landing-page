@@ -38,18 +38,8 @@ export const FEATURE_FLAGS = {
 
   // Public entry to the two contests (the People's Choice board vote
   // and the Spherical Game Invention Challenge).
-  //
-  // The official rules are NOT counsel-signed yet, so public entry is
-  // CLOSED in production until an operator sets FEATURE_CONTEST_ENTRIES=1.
-  // In local development it defaults open so the whole flow — register,
-  // confirm email, vote, submit an invention — can actually be exercised.
-  // Set FEATURE_CONTEST_ENTRIES=0 to force it closed anywhere.
-  //
-  // This is only the kill switch. Each contest ALSO has to be "open" in
-  // the database and inside its entry window; see lib/contests/service.ts.
-  contestEntries:
-    process.env.FEATURE_CONTEST_ENTRIES === "1" ||
-    (process.env.NODE_ENV !== "production" && process.env.FEATURE_CONTEST_ENTRIES !== "0"),
+  // Set FEATURE_CONTEST_ENTRIES=0 to kill-switch entries without redeploying.
+  contestEntries: process.env.FEATURE_CONTEST_ENTRIES !== "0",
 
   // Winner notification emails.
   //
@@ -93,14 +83,9 @@ export const FEATURE_FLAGS = {
     process.env.NEXT_PUBLIC_GIVEAWAY_VISIBLE === "1" ||
     process.env.FEATURE_GIVEAWAY_VISIBLE === "1",
 
-  // Public voting on the shortlisted invention concepts. Entry to the
-  // invention contest and voting on its concepts are separate switches:
-  // the gallery has to be reviewable before anyone can vote on it, and
-  // a concept is only public once an administrator publishes it.
-  conceptVoting:
-    process.env.FEATURE_CONCEPT_VOTING === "1" ||
-    (process.env.NODE_ENV !== "production" &&
-     process.env.FEATURE_CONCEPT_VOTING !== "0"),
+  // Public voting on the shortlisted invention concepts.
+  // Set FEATURE_CONCEPT_VOTING=0 to kill-switch voting without redeploying.
+  conceptVoting: process.env.FEATURE_CONCEPT_VOTING !== "0",
 } as const;
 
 export type FeatureFlag = keyof typeof FEATURE_FLAGS;

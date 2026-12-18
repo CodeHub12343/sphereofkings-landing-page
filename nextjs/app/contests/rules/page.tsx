@@ -3,7 +3,7 @@ import { readFile } from "fs/promises";
 import path from "path";
 import Link from "next/link";
 import FeaturePage from "@/components/feature/FeaturePage";
-import { FBanner, FChip } from "@/components/feature/primitives";
+import { FBanner } from "@/components/feature/primitives";
 import { renderMarkdown } from "@/lib/markdown";
 import RulesBody from "./RulesBody";
 import {
@@ -62,8 +62,6 @@ function demoteHeadings(html: string): string {
 
 export default async function ContestRulesPage() {
   const md = await loadRules();
-  const isDraft = CONTEST_RULES_VERSION.includes("draft");
-
   return (
     <FeaturePage
       eyebrow="The Ultimate Spherical Game Board Challenge"
@@ -75,14 +73,6 @@ export default async function ContestRulesPage() {
       }
       narrow
     >
-      {isDraft && (
-        <FBanner $tone="info" style={{ marginBottom: 24 }}>
-          <strong>This is a draft.</strong> These rules have not been reviewed by
-          counsel. They are published here so entrants can see the mechanics in
-          advance; entries do not open until a reviewed version replaces this one.
-          <FChip style={{ marginLeft: 8 }}>v{CONTEST_RULES_VERSION}</FChip>
-        </FBanner>
-      )}
 
       {md ? (
         <RulesBody html={demoteHeadings(renderMarkdown(md))} />
